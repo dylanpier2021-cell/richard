@@ -241,9 +241,11 @@ section { padding-block: var(--section-y); }
 .hero__media img { width: 100%; height: 100%; object-fit: cover; }
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
+  /* Heavy over the copy on the left, then opens up so the image actually reads
+     on the right — at 0.45 the whole frame went black and the hero looked empty. */
   background:
-    linear-gradient(to right, rgba(20,17,13,0.95) 0%, rgba(20,17,13,0.78) 45%, rgba(20,17,13,0.45) 100%),
-    linear-gradient(to top, rgba(20,17,13,0.95), rgba(20,17,13,0.25));
+    linear-gradient(to right, rgba(20,17,13,0.94) 0%, rgba(20,17,13,0.72) 42%, rgba(20,17,13,0.20) 100%),
+    linear-gradient(to top, rgba(20,17,13,0.88), rgba(20,17,13,0.10) 55%);
 }
 .hero__inner { max-width: 44rem; }
 .hero h1 { margin-bottom: 0.35em; }
@@ -308,8 +310,10 @@ section { padding-block: var(--section-y); }
 .gallery figure { margin: 0; }
 .gallery img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .gallery figcaption { margin-top: 0.7rem; font-size: var(--step--1); color: var(--taupe); letter-spacing: 0.1em; }
+/* The lead image spans the row but is held to a banner proportion — at 16:9
+   full-bleed it was 765px tall on a desktop and dominated the page. */
 .gallery--feature > :first-child { grid-column: 1 / -1; }
-.gallery--feature > :first-child img { aspect-ratio: 16 / 9; }
+.gallery--feature > :first-child img { aspect-ratio: 21 / 9; max-height: 32rem; }
 
 /* ------------------------------------------------------ before / after -- */
 .ba {

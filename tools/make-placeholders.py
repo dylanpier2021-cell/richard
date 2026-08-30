@@ -53,6 +53,32 @@ def base_field(h, w, rng):
     return field.astype(np.float32), u, v
 
 
+
+def add_planes(field, u, v, rng):
+    """Soft-edged tonal planes — a wall meeting a floor, a corner, a reveal.
+
+    Pure light-on-gradient looked fine at card size but dissolved into an empty
+    field when shown full-width. A horizon and a vertical break give the frame
+    structure that survives being enlarged, without implying it is a photograph.
+    """
+    # Horizon: the floor plane sits darker than the wall above it.
+    horizon = rng.uniform(0.58, 0.78)
+    softness = rng.uniform(0.010, 0.045)
+    below = smoothstep((v - horizon) / softness)
+    field = field * (1.0 - below * rng.uniform(0.16, 0.30))[..., None]
+    # A hairline of reflected light catches along the join.
+    join = np.exp(-(((v - horizon) / 0.0022) ** 2))
+    field = field + GOLD[None, None, :] * (join * rng.uniform(0.10, 0.22))[..., None]
+
+    # Vertical break: a corner, a door reveal, the edge of a joinery run.
+    if rng.random() < 0.75:
+        edge = rng.uniform(0.18, 0.82)
+        side = smoothstep((u - edge) / rng.uniform(0.006, 0.05))
+        shade = rng.uniform(0.10, 0.22)
+        field = field * (1.0 - (side if rng.random() < 0.5 else 1 - side) * shade)[..., None]
+    return field
+
+
 def add_light(field, u, v, rng, cx, cy, radius, strength, colour=BRASS):
     """A soft elliptical pool of warm light — the single most important move:
     it is what makes the frame feel like a photographed room rather than a fill."""
@@ -131,6 +157,7 @@ def compose(slug, ratio, width, variant=0, dim=1.0):
 
     field, u, v = base_field(h, width, rng)
     field = field + WARM_DEEP[None, None, :] * (smoothstep(1 - v) * 0.28)[..., None]
+    field = add_planes(field, u, v, rng)
 
     if mood == "light-pool":
         field = add_light(field, u, v, rng, rng.uniform(0.25, 0.75),
@@ -204,7 +231,12 @@ def main():
         if (OUT / f"{slug}.jpg").exists() and not force:
             continue
         img = compose(slug, spec.get("ratio", "3:2"), max(widths))
-        check_exposure(slug, img)
+        # Hero images sit behind a gradient that clears on the right, so they
+        # can run brighter than a card image without hurting text contrast.
+        if slug.startswith("hero-"):
+            img = Image.fromarray(
+                np.clip(np.asarray(img, np.float32) * 1.45, 0, 255).astype(np.uint8), "RGB")
+        check_exposure(slug, img, max_mean=130)
         save_variants(img, slug, widths)
         made += 1
 
