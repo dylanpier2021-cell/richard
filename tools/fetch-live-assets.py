@@ -33,8 +33,15 @@ REPORT = ROOT / "tools" / "downloaded-assets.json"
 
 SEED_PATHS = [
     "/", "/about/", "/projects/", "/testimonials/", "/contact/",
-    "/projectposts/sushiritto/", "/projectposts/bronze-owl/",
-    "/veggie-grill/", "/projectposts/ongi/",
+    "/projects/projects-commercial/", "/projects/projects-residential/",
+    "/projectposts/bom/", "/projectposts/bronze-owl/", "/projectposts/ess-a-bagel/",
+    "/projectposts/lets-meat-bbq/", "/projectposts/metro-marche/",
+    "/projectposts/mulberry-vine/", "/projectposts/murrays-cheese/",
+    "/projectposts/oiji/", "/projectposts/ongi/", "/projectposts/sushiritto/",
+    "/veggie-grill/",
+    "/projectposts/coventry/", "/projectposts/green/", "/projectposts/ironwood/",
+    "/projectposts/3647/", "/projectposts/pulaski/", "/projectposts/3642/",
+    "/projectposts/mulberry/", "/projectposts/bradford/",
 ]
 
 UA = "Mozilla/5.0 (compatible; RDI-site-migration/1.0)"

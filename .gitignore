@@ -4,3 +4,4 @@ package.json
 shots/
 *.log
 .DS_Store
+tools/rdi-photos/

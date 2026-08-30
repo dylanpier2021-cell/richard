@@ -65,14 +65,25 @@ python3 tools/build_site.py             # re-render the HTML
 `tools/image-manifest.json` is the single source of truth: each entry's `slug`
 is the filename the HTML expects, and `alt` is the alt text that ships.
 
-If you want the photos off the old WordPress site, `tools/fetch-live-assets.py`
-crawls and downloads them. **It could not be run here — `rdiluxuryinteriors.com`
-is blocked by this build environment's network egress policy (HTTP 403 on
-CONNECT).** Run it from any machine with normal internet access:
+**Getting the photos off the old WordPress site** (the recommended flow —
+`rdiluxuryinteriors.com` is blocked by this build environment's egress policy,
+so run these on your own machine):
 
 ```bash
-python3 tools/fetch-live-assets.py --optimize
+python3 tools/download_rdi_photos.py       # WP media API + page crawl -> tools/rdi-photos/
+python3 tools/ingest-photos.py --scan      # writes tools/photo-mapping.json
+# fill in the "file" for each slot you want backed by a real photo, then:
+python3 tools/ingest-photos.py --apply     # copies, optimises, rebuilds
 ```
+
+The downloader pulls the *entire* media library, which covers far more projects
+than the four pages built so far — Ess-a-Bagel, Murray's Cheese, Oiji, BOM,
+Let's Meat BBQ, Metro Marché, Mulberry & Vine, plus the residential posts
+(Coventry, Green, Ironwood, Pulaski, Bradford and others). Say the word and
+those can become project pages too.
+
+`tools/fetch-live-assets.py` is the older alt-text-aware crawler; it still
+works but the downloader above is the primary path.
 
 ### 4. Real "before" photos + Google review text
 
