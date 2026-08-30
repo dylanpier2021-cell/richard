@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Nothing here is private; crawl freely.
+Sitemap: https://rdiluxuryinteriors.com/sitemap.xml

@@ -1,0 +1,48 @@
+{
+  "_comment": "Single source of truth for site imagery. tools/fetch-live-assets.py writes real photos here from the WordPress crawl; tools/make-placeholders.py fills any slot the crawl has not populated yet. Keep 'slug' stable — the HTML references these filenames.",
+  "images": [
+    {"slug": "hero-champaign-living-room",     "alt": "Layered neutral living room in a Champaign, Illinois home with brass accents and floor-to-ceiling drapery", "ratio": "16:9", "label": "Residential",  "title": "Champaign Residence"},
+    {"slug": "hero-detail-brass",              "alt": "Close-up of a brass inlay detail on custom millwork by RDI Luxury Interiors", "ratio": "16:9", "label": "Detail", "title": "Brass Inlay"},
+    {"slug": "richard-portrait",               "alt": "Richard, founder and principal designer of RDI Luxury Interiors in Champaign, Illinois", "ratio": "4:5", "label": "Founder", "title": "Richard"},
+    {"slug": "studio-champaign",               "alt": "The RDI Luxury Interiors design studio in Champaign, Illinois with material samples laid out", "ratio": "3:2", "label": "The Studio", "title": "Champaign Studio"},
+
+    {"slug": "residential-kitchen",            "alt": "Custom kitchen with stone waterfall island and warm oak cabinetry in Central Illinois", "ratio": "3:2", "label": "Residential", "title": "Kitchen"},
+    {"slug": "residential-living",             "alt": "Formal living room with bespoke seating and a sculptural brass chandelier", "ratio": "3:2", "label": "Residential", "title": "Living Room"},
+    {"slug": "residential-primary-suite",      "alt": "Primary bedroom suite with upholstered headboard wall and layered lighting", "ratio": "3:2", "label": "Residential", "title": "Primary Suite"},
+    {"slug": "residential-bath",               "alt": "Marble primary bathroom with freestanding tub and antique brass fittings", "ratio": "3:2", "label": "Residential", "title": "Bath"},
+    {"slug": "commercial-hospitality",         "alt": "Hospitality dining room designed by RDI Luxury Interiors with banquette seating", "ratio": "3:2", "label": "Commercial", "title": "Hospitality"},
+    {"slug": "custom-furniture",               "alt": "Custom walnut console table fabricated for an RDI Luxury Interiors client", "ratio": "3:2", "label": "Bespoke", "title": "Custom Furniture"},
+
+    {"slug": "sushiritto-dining-room",  "project": "sushiritto", "alt": "Dining room at Sushiritto with warm timber slat ceiling and pendant lighting", "ratio": "3:2", "label": "Sushiritto", "title": "Dining Room"},
+    {"slug": "sushiritto-sushi-bar",    "project": "sushiritto", "alt": "Sushi bar counter at Sushiritto with backlit stone and bar seating", "ratio": "3:2", "label": "Sushiritto", "title": "Sushi Bar"},
+    {"slug": "sushiritto-booth-seating","project": "sushiritto", "alt": "Upholstered booth seating at Sushiritto with custom banquettes", "ratio": "3:2", "label": "Sushiritto", "title": "Booth Seating"},
+    {"slug": "sushiritto-entry",        "project": "sushiritto", "alt": "Entry and host stand at Sushiritto with signage and feature wall", "ratio": "3:2", "label": "Sushiritto", "title": "Entry"},
+    {"slug": "sushiritto-detail",       "project": "sushiritto", "alt": "Material and lighting detail at Sushiritto", "ratio": "3:2", "label": "Sushiritto", "title": "Detail"},
+
+    {"slug": "bronze-owl-bar",       "project": "bronze-owl", "alt": "Back bar at The Bronze Owl with antique brass shelving and bottle display", "ratio": "3:2", "label": "Bronze Owl", "title": "The Bar"},
+    {"slug": "bronze-owl-lounge",    "project": "bronze-owl", "alt": "Lounge seating at The Bronze Owl with leather club chairs and low tables", "ratio": "3:2", "label": "Bronze Owl", "title": "Lounge"},
+    {"slug": "bronze-owl-dining",    "project": "bronze-owl", "alt": "Dining area at The Bronze Owl with moody lighting and dark millwork", "ratio": "3:2", "label": "Bronze Owl", "title": "Dining"},
+    {"slug": "bronze-owl-entry",     "project": "bronze-owl", "alt": "Entrance vestibule at The Bronze Owl with signage and patterned floor", "ratio": "3:2", "label": "Bronze Owl", "title": "Entry"},
+    {"slug": "bronze-owl-detail",    "project": "bronze-owl", "alt": "Brass and leather detail at The Bronze Owl", "ratio": "3:2", "label": "Bronze Owl", "title": "Detail"},
+
+    {"slug": "veggie-grill-counter", "project": "veggie-grill", "alt": "Order counter at Veggie Grill with warm wood and menu board", "ratio": "3:2", "label": "Veggie Grill", "title": "Counter"},
+    {"slug": "veggie-grill-dining",  "project": "veggie-grill", "alt": "Dining room at Veggie Grill with communal table and greenery", "ratio": "3:2", "label": "Veggie Grill", "title": "Dining Room"},
+    {"slug": "veggie-grill-seating", "project": "veggie-grill", "alt": "Window seating at Veggie Grill with natural light and planting", "ratio": "3:2", "label": "Veggie Grill", "title": "Seating"},
+    {"slug": "veggie-grill-facade",  "project": "veggie-grill", "alt": "Storefront facade of Veggie Grill", "ratio": "3:2", "label": "Veggie Grill", "title": "Facade"},
+    {"slug": "veggie-grill-detail",  "project": "veggie-grill", "alt": "Finish and planting detail at Veggie Grill", "ratio": "3:2", "label": "Veggie Grill", "title": "Detail"},
+
+    {"slug": "ongi-broadway-dining",      "project": "ongi-broadway", "alt": "Main dining room at ONGI Broadway with sculptural lighting", "ratio": "3:2", "label": "ONGI Broadway", "title": "Dining Room"},
+    {"slug": "ongi-broadway-bar",         "project": "ongi-broadway", "alt": "Bar at ONGI Broadway with stone counter and brass rail", "ratio": "3:2", "label": "ONGI Broadway", "title": "Bar"},
+    {"slug": "ongi-broadway-private-room","project": "ongi-broadway", "alt": "Private dining room at ONGI Broadway with textile wall treatment", "ratio": "3:2", "label": "ONGI Broadway", "title": "Private Room"},
+    {"slug": "ongi-broadway-entry",       "project": "ongi-broadway", "alt": "Entry sequence at ONGI Broadway with screen partition", "ratio": "3:2", "label": "ONGI Broadway", "title": "Entry"},
+    {"slug": "ongi-broadway-detail",      "project": "ongi-broadway", "alt": "Custom joinery detail at ONGI Broadway", "ratio": "3:2", "label": "ONGI Broadway", "title": "Detail"}
+  ],
+  "before_after": [
+    {"slug": "ba-champaign-residence", "label": "Champaign Residence", "before_alt": "The Champaign residence living room before renovation by RDI Luxury Interiors", "after_alt": "The same Champaign residence living room after renovation by RDI Luxury Interiors"},
+    {"slug": "ba-sushiritto",     "project": "sushiritto",     "label": "Sushiritto",     "before_alt": "The Sushiritto dining room before the RDI Luxury Interiors build-out", "after_alt": "The Sushiritto dining room after the RDI Luxury Interiors build-out"},
+    {"slug": "ba-bronze-owl",     "project": "bronze-owl",     "label": "The Bronze Owl", "before_alt": "The Bronze Owl bar area before the RDI Luxury Interiors renovation", "after_alt": "The Bronze Owl bar area after the RDI Luxury Interiors renovation"},
+    {"slug": "ba-veggie-grill",   "project": "veggie-grill",   "label": "Veggie Grill",   "before_alt": "The Veggie Grill dining area before the RDI Luxury Interiors fit-out", "after_alt": "The Veggie Grill dining area after the RDI Luxury Interiors fit-out"},
+    {"slug": "ba-ongi-broadway",  "project": "ongi-broadway",  "label": "ONGI Broadway",  "before_alt": "The ONGI Broadway dining room before the RDI Luxury Interiors renovation", "after_alt": "The ONGI Broadway dining room after the RDI Luxury Interiors renovation"}
+  ],
+  "widths": [1600, 1200, 800, 400]
+}
