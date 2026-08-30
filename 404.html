@@ -30,17 +30,13 @@
 <meta name="twitter:description" content="The page you requested could not be found.">
 <meta name="twitter:image" content="https://rdiluxuryinteriors.com/assets/images/og-default.jpg">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap">
-<link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap"
-      media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap"></noscript>
-
-<link rel="stylesheet" href="assets/css/main.css">
+<!-- Self-hosted fonts: no third-party connection on the critical path.
+     The two faces that set the page's first impression are preloaded. -->
+<link rel="preload" as="font" type="font/woff2" crossorigin
+      href="assets/fonts/cormorant-garamond-300-latin.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin
+      href="assets/fonts/jost-300-latin.woff2">
+<link rel="stylesheet" href="assets/css/site.min.css">
 
 <script type="application/ld+json">
 {
@@ -511,7 +507,7 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.min.js" defer></script>
   
 </body>
 </html>

@@ -30,17 +30,15 @@
 <meta name="twitter:description" content="Family-owned luxury interior design in Champaign, IL. Residential, commercial and hospitality interiors across Central Illinois. Timeless elegance, crafted for you. Call (217) 512-0502.">
 <meta name="twitter:image" content="https://rdiluxuryinteriors.com/assets/images/og-default.jpg">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap">
-<link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap"
-      media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap"></noscript>
-
-<link rel="stylesheet" href="assets/css/main.css">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high"
+      imagesrcset="assets/images/hero-champaign-living-room.webp 1600w, assets/images/hero-champaign-living-room-1200.webp 1200w, assets/images/hero-champaign-living-room-800.webp 800w, assets/images/hero-champaign-living-room-400.webp 400w" imagesizes="100vw">
+<!-- Self-hosted fonts: no third-party connection on the critical path.
+     The two faces that set the page's first impression are preloaded. -->
+<link rel="preload" as="font" type="font/woff2" crossorigin
+      href="assets/fonts/cormorant-garamond-300-latin.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin
+      href="assets/fonts/jost-300-latin.woff2">
+<link rel="stylesheet" href="assets/css/site.min.css">
 
 <script type="application/ld+json">
 {
@@ -767,7 +765,7 @@
         <span class="rating-summary__meta">27 Google reviews</span>
       </div>
     </div>
-    <div class="grid grid--3" style="margin-top:clamp(2rem,5vw,3.5rem)"><article class="card review reveal">
+    <div class="grid--balanced" style="margin-top:clamp(2rem,5vw,3.5rem)"><article class="card review reveal">
         <span class="stars" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span>
         <p class="review__text">&ldquo;Richard notices the things nobody else does — the way a door swings, where the light lands at four in the afternoon. Every detail was considered before we ever picked a fabric.&rdquo;</p>
         <p class="review__author">Sarah<br><span class="review__source">Champaign, IL</span></p>
@@ -1009,9 +1007,9 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js" defer></script>
-  <script src="assets/js/video.js" defer></script>
-  <script src="assets/js/before-after.js" defer></script>
-  <script src="assets/js/form.js" defer></script>
+<script src="assets/js/main.min.js" defer></script>
+  <script src="assets/js/video.min.js" defer></script>
+  <script src="assets/js/before-after.min.js" defer></script>
+  <script src="assets/js/form.min.js" defer></script>
 </body>
 </html>

@@ -97,7 +97,7 @@ a:hover { color: var(--gold); }
   position: absolute; left: 0; top: -100%;
   z-index: 200; padding: 0.9rem 1.4rem;
   background: var(--gold); color: var(--ink);
-  font: 500 var(--step--1)/1 var(--sans);
+  font: 400 var(--step--1)/1 var(--sans);
   letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none;
 }
 .skip-link:focus { top: 0; }
@@ -183,10 +183,10 @@ section { padding-block: var(--section-y); }
 }
 .brand { display: inline-flex; align-items: center; gap: 0.9rem; text-decoration: none; }
 .brand svg { width: clamp(2.4rem, 5vw, 3rem); height: auto; flex: none; }
-.brand__text { display: flex; flex-direction: column; line-height: 1.1; }
+.brand__text { display: flex; flex-direction: column; gap: 0.25rem; line-height: 1.15; }
 .brand__name {
   font-family: var(--serif); font-size: clamp(1.05rem, 2.2vw, 1.35rem);
-  color: var(--ivory); letter-spacing: 0.06em;
+  color: var(--ivory); letter-spacing: 0.06em; line-height: 1;
 }
 .brand__tag {
   font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold);
@@ -257,8 +257,13 @@ section { padding-block: var(--section-y); }
 
 /* ------------------------------------------------------------- grids ---- */
 .grid { display: grid; gap: clamp(1.25rem, 3vw, 2.25rem); }
-.grid--2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
-.grid--3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+/* Explicitly two-up rather than auto-fit: the project grids hold four cards,
+   and auto-fit packed them 3 + 1 orphan on a wide desktop. */
+.grid--2 { grid-template-columns: 1fr; }
+@media (min-width: 52rem) { .grid--2 { grid-template-columns: repeat(2, 1fr); } }
+.grid--3 { grid-template-columns: 1fr; }
+@media (min-width: 40rem) { .grid--3 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64rem) { .grid--3 { grid-template-columns: repeat(3, 1fr); } }
 .grid--4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
 
 .split { display: grid; gap: clamp(2rem, 6vw, 4.5rem); align-items: center; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
@@ -472,6 +477,12 @@ body.is-locked { overflow: hidden; }
 .rating-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 1.75rem; }
 .rating-summary__score { font-family: var(--serif); font-size: var(--step-3); line-height: 1; color: var(--brass-light); }
 .rating-summary__meta { font-size: var(--step--1); letter-spacing: 0.18em; text-transform: uppercase; color: var(--taupe); }
+.grid--balanced {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+}
+.grid--balanced > * { flex: 1 1 20rem; max-width: 26rem; }
+
 .review { display: flex; flex-direction: column; gap: 1rem; }
 .review__text { font-family: var(--serif); font-size: var(--step-1); font-style: italic; line-height: 1.45; color: var(--cream); margin: 0; }
 .review__author { margin-top: auto; padding-top: 0.5rem; font-size: var(--step--1); letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
@@ -501,9 +512,16 @@ body.is-locked { overflow: hidden; }
 .map-legend li::before { content: ""; width: 0.35rem; height: 0.35rem; border-radius: 50%; background: var(--gold); }
 
 /* -------------------------------------------------------------- form ---- */
-.lead { background: var(--charcoal); border: 1px solid var(--rule-soft); padding: clamp(1.6rem, 4vw, 3rem); }
+/* Held to a comfortable reading width and paired two-up: a four-across form
+   left a half-empty row on desktop and read as a database entry screen. */
+.lead {
+  max-width: 54rem; margin-inline: auto;
+  background: var(--charcoal); border: 1px solid var(--rule-soft);
+  padding: clamp(1.6rem, 4vw, 3rem);
+}
 .section--alt .lead { background: var(--ink); }
-.form-grid { display: grid; gap: 1.25rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.form-grid { display: grid; gap: 1.25rem 1.5rem; grid-template-columns: 1fr; }
+@media (min-width: 40rem) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
 .field { display: flex; flex-direction: column; gap: 0.5rem; }
 .field--full { grid-column: 1 / -1; }
 .field label { font-size: var(--step--1); letter-spacing: 0.2em; text-transform: uppercase; color: var(--taupe); }

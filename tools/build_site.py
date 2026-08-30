@@ -5,7 +5,7 @@ Emits plain HTML5 files (no runtime framework, no build step for the visitor).
 The generator exists only so the header, footer, lead form, map and schema stay
 identical across all pages. Run:  python3 tools/build_site.py
 """
-import json, pathlib, html, datetime
+import json, pathlib, html, datetime, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MANIFEST = json.loads((ROOT / "tools" / "image-manifest.json").read_text())
@@ -481,7 +481,7 @@ def reviews_section(depth, level=2, alt=True):
         <span class="rating-summary__meta">{REVIEW_COUNT} Google reviews</span>
       </div>
     </div>
-    <div class="grid grid--3" style="margin-top:clamp(2rem,5vw,3.5rem)">{cards}</div>
+    <div class="grid--balanced" style="margin-top:clamp(2rem,5vw,3.5rem)">{cards}</div>
   </div>
 </section>'''
 
@@ -638,7 +638,7 @@ def breadcrumbs(trail):
 # --------------------------------------------------------------------------
 def page(*, path, title, description, body, depth=0, current="index.html",
          og_image="assets/images/og-default.jpg", extra_schema=None,
-         scripts=(), og_type="website", trail=None, css_extra=""):
+         scripts=(), og_type="website", trail=None, css_extra="", lcp_image=None):
     canonical = f"{SITE}/{path}" if path != "index.html" else f"{SITE}/"
     graph = [local_business_schema(),
              {"@type": "WebSite", "@id": f"{SITE}/#website", "url": SITE + "/",
@@ -656,8 +656,20 @@ def page(*, path, title, description, body, depth=0, current="index.html",
                         indent=2, ensure_ascii=False)
 
     script_tags = "\n  ".join(
-        f'<script src="{rel(depth, "assets/js/" + s)}" defer></script>' for s in scripts)
+        f'<script src="{rel(depth, "assets/js/" + s.replace(".js", ".min.js"))}" defer></script>'
+        for s in scripts)
     a = lambda p: rel(depth, p)
+
+    # Preload the hero: it is the Largest Contentful Paint on every page that
+    # has one, and the browser would otherwise not discover it until layout.
+    lcp_preload = ""
+    if lcp_image:
+        srcset = ", ".join(
+            f"{a('assets/images/')}{lcp_image}{'' if w == 1600 else f'-{w}'}.webp {w}w"
+            for w in MANIFEST["widths"])
+        lcp_preload = (
+            f'<link rel="preload" as="image" type="image/webp" fetchpriority="high"\n'
+            f'      imagesrcset="{srcset}" imagesizes="100vw">\n')
 
     return f'''<!DOCTYPE html>
 <html lang="en-US">
@@ -691,17 +703,13 @@ def page(*, path, title, description, body, depth=0, current="index.html",
 <meta name="twitter:description" content="{e(description)}">
 <meta name="twitter:image" content="{SITE}/{og_image}">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap">
-<link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap"
-      media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap"></noscript>
-
-<link rel="stylesheet" href="{a('assets/css/main.css')}">{css_extra}
+{lcp_preload}<!-- Self-hosted fonts: no third-party connection on the critical path.
+     The two faces that set the page's first impression are preloaded. -->
+<link rel="preload" as="font" type="font/woff2" crossorigin
+      href="{a('assets/fonts/cormorant-garamond-300-latin.woff2')}">
+<link rel="preload" as="font" type="font/woff2" crossorigin
+      href="{a('assets/fonts/jost-300-latin.woff2')}">
+<link rel="stylesheet" href="{a('assets/css/site.min.css')}">{css_extra}
 
 <script type="application/ld+json">
 {schema}
@@ -716,7 +724,7 @@ def page(*, path, title, description, body, depth=0, current="index.html",
 
 {footer(depth)}
 
-<script src="{a('assets/js/main.js')}" defer></script>
+<script src="{a('assets/js/main.min.js')}" defer></script>
   {script_tags}
 </body>
 </html>
@@ -992,6 +1000,7 @@ def build_home():
                      "and hospitality interiors across Central Illinois. Timeless elegance, crafted "
                      "for you. Call (217) 512-0502."),
         scripts=("video.js", "before-after.js", "form.js"),
+        lcp_image="hero-champaign-living-room",
         trail=[("Home", "")],
     )
 
@@ -1231,6 +1240,7 @@ def build_project(p):
         title=p["title"], description=p["description"], og_type="article",
         og_image=f"assets/images/{p['hero']}.jpg",
         scripts=("before-after.js", "form.js"), extra_schema=schema,
+        lcp_image=p["hero"],
         trail=[("Home", ""), ("Projects", "projects/index.html"),
                (p["name"], f"projects/{p['slug']}.html")],
     )
@@ -1372,6 +1382,10 @@ def build_404():
 
 # --------------------------------------------------------------- writer ---
 def main():
+    # Emit the production CSS/JS first: the HTML links the .min files.
+    import subprocess
+    subprocess.run([sys.executable, str(ROOT / "tools" / "minify.py")], check=True)
+
     pages = {
         "index.html": build_home(),
         "about.html": build_about(),

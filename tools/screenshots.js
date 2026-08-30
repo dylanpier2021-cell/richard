@@ -1,0 +1,37 @@
+const { chromium } = require(require('path').join(process.cwd(),'node_modules','playwright'));
+const B = 'http://127.0.0.1:8099';
+(async () => {
+  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
+  const p = await b.newPage({ viewport: { width: 1440, height: 1000 } });
+  const go = async (u, wait=1200) => { await p.goto(B+u, {waitUntil:'networkidle'}); await p.waitForTimeout(wait); };
+  const at = async (sel, name, wait=1300) => {
+    await p.evaluate(s => document.querySelector(s)?.scrollIntoView(), sel);
+    await p.waitForTimeout(wait); await p.screenshot({ path: 'shots/'+name });
+  };
+  await go('/', 1700);
+  await p.screenshot({ path: 'shots/01-welcome-modal.png' });
+  await p.click('.modal__skip'); await p.waitForTimeout(800);
+  await p.screenshot({ path: 'shots/02-hero.png' });
+  await at('#intro-heading','02b-intro.png');
+  await at('#services-heading','02c-services.png');
+  await at('#ba-heading','03-before-after.png');
+  await at('#work-heading','03b-projects.png');
+  await at('#video-heading','04-video-grid.png');
+  await at('#quotes-heading','05b-quotes.png');
+  await at('#reviews-heading','06-reviews.png');
+  await at('#map-heading','05-service-map.png');
+  await go('/contact.html'); await at('#lead-form-heading','07-lead-form.png');
+  await go('/projects/bronze-owl.html'); await p.screenshot({ path:'shots/08-project-hero.png' });
+  await at('#gallery-heading','08b-gallery.png');
+  await go('/about.html'); await p.screenshot({ path:'shots/12-about.png' });
+  await go('/testimonials.html');
+  await p.locator('.video-card').first().click(); await p.waitForTimeout(1000);
+  await p.screenshot({ path: 'shots/09-lightbox.png' });
+  const m = await b.newPage({ viewport: { width: 390, height: 844 } });
+  await m.goto(B+'/', {waitUntil:'networkidle'}); await m.waitForTimeout(1700);
+  await m.evaluate(()=>document.querySelector('#welcome-modal .modal__skip')?.click());
+  await m.waitForTimeout(800); await m.screenshot({ path:'shots/10-mobile-hero.png' });
+  await m.click('.nav-toggle'); await m.waitForTimeout(700);
+  await m.screenshot({ path:'shots/11-mobile-nav.png' });
+  await b.close(); console.log('done');
+})();
