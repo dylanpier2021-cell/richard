@@ -12,6 +12,14 @@ MANIFEST = json.loads((ROOT / "tools" / "image-manifest.json").read_text())
 IMG = {i["slug"]: i for i in MANIFEST["images"]}
 BA = {b["slug"]: b for b in MANIFEST["before_after"]}
 
+# Real photography, ingested by tools/ingest-projects.py. Keys are image slugs
+# ({project}-{nn}); values carry true dimensions and reviewed alt text. When
+# empty (photos not yet ingested) the site builds from the manifest art alone.
+_reg_path = ROOT / "tools" / "photo-registry.json"
+REGISTRY = json.loads(_reg_path.read_text()) if _reg_path.exists() else {}
+_inv_path = ROOT / "tools" / "photo-inventory.json"
+INVENTORY = json.loads(_inv_path.read_text()) if _inv_path.exists() else {}
+
 SITE = "https://rdiluxuryinteriors.com"
 PHONE_DISPLAY = "(217) 512-0502"
 PHONE_E164 = "+12175120502"
@@ -41,19 +49,31 @@ def rel(depth, path):
 
 def picture(slug, cls="", sizes="100vw", lazy=True, width=1600, ratio="3:2", depth=0, alt=None):
     """<picture> with WebP + JPG fallback, responsive srcset and explicit
-    intrinsic size so nothing shifts while loading."""
+    intrinsic size so nothing shifts while loading. Serves both manifest art
+    and registry photos — a registry entry carries the photo's true pixel
+    dimensions and its reviewed alt text, which win over the ratio guess."""
+    reg = REGISTRY.get(slug)
     spec = IMG.get(slug) or {}
-    alt_text = alt if alt is not None else spec.get("alt", "")
-    rw, rh = {"16:9": (16, 9), "3:2": (3, 2), "4:5": (4, 5), "1:1": (1, 1)}[
-        spec.get("ratio", ratio)]
-    h = round(width * rh / rw)
-    widths = [w for w in MANIFEST["widths"] if w <= width]
+    alt_text = alt if alt is not None else (
+        reg["alt"] if reg else spec.get("alt", ""))
+    if reg:
+        width = min(width, reg["width"])
+        h = round(reg["height"] * width / reg["width"])
+        widths = [w for w in MANIFEST["widths"] if w <= reg["width"]]
+    else:
+        rw, rh = {"16:9": (16, 9), "3:2": (3, 2), "4:5": (4, 5), "1:1": (1, 1)}[
+            spec.get("ratio", ratio)]
+        h = round(width * rh / rw)
+        widths = [w for w in MANIFEST["widths"] if w <= width]
 
     def srcset(ext):
         parts = []
         for w in widths:
             suffix = "" if w == max(MANIFEST["widths"]) else f"-{w}"
             parts.append(f"{rel(depth, 'assets/images/')}{slug}{suffix}.{ext} {w}w")
+        if reg and reg["width"] < max(MANIFEST["widths"]) and ext == "jpg":
+            # The un-suffixed master is the largest JPG for a sub-1600 photo.
+            parts.append(f"{rel(depth, 'assets/images/')}{slug}.jpg {reg['width']}w")
         return ", ".join(parts)
 
     loading = 'loading="lazy" decoding="async"' if lazy else 'decoding="async" fetchpriority="high"'
@@ -664,9 +684,11 @@ def page(*, path, title, description, body, depth=0, current="index.html",
     # has one, and the browser would otherwise not discover it until layout.
     lcp_preload = ""
     if lcp_image:
+        _reg = REGISTRY.get(lcp_image)
+        _ws = [w for w in MANIFEST["widths"] if not _reg or w <= _reg["width"]]
         srcset = ", ".join(
             f"{a('assets/images/')}{lcp_image}{'' if w == 1600 else f'-{w}'}.webp {w}w"
-            for w in MANIFEST["widths"])
+            for w in _ws)
         lcp_preload = (
             f'<link rel="preload" as="image" type="image/webp" fetchpriority="high"\n'
             f'      imagesrcset="{srcset}" imagesizes="100vw">\n')
@@ -839,6 +861,93 @@ PROJECTS = [
     },
 ]
 
+# Full portfolio. Pages are generated for every project that has ingested
+# photos (tools/photo-registry.json); until then, only the four projects above
+# with their manifest art exist. Location/year appear only where known — no
+# invented facts on the newer entries until Richard supplies them.
+CATALOG = [
+    # slug, name, category, location ("" = unknown, omitted from the page)
+    ("ruthrauff", "Ruthrauff", "Residential", ""),
+    ("pulaski", "Pulaski", "Residential", ""),
+    ("mulberry", "Mulberry", "Residential", ""),
+    ("macadamia", "Macadamia", "Residential", ""),
+    ("kendall", "Kendall", "Residential", ""),
+    ("ironwood", "Ironwood", "Residential", ""),
+    ("green", "Green", "Residential", ""),
+    ("coventry", "Coventry", "Residential", ""),
+    ("bradford", "Bradford", "Residential", ""),
+    ("bom", "BOM", "Commercial & Hospitality", ""),
+    ("bronze-owl", "The Bronze Owl", "Commercial & Hospitality", ""),
+    ("ess-a-bagel", "Ess-a-Bagel", "Commercial & Hospitality", ""),
+    ("lets-meat-bbq", "Let's Meat BBQ", "Commercial & Hospitality", ""),
+    ("metro-marche", "Metro Marché", "Commercial & Hospitality", ""),
+    ("mulberry-vine", "Mulberry & Vine", "Commercial & Hospitality", ""),
+    ("murrays-cheese", "Murray's Cheese", "Commercial & Hospitality", ""),
+    ("oiji", "Oiji", "Commercial & Hospitality", ""),
+    ("oiji-mi-nyc", "Oiji Mi NYC", "Commercial & Hospitality", "New York, NY"),
+    ("ongi-broadway", "ONGI Broadway", "Commercial & Hospitality", ""),
+    ("sea-lab", "Sea Lab", "Commercial & Hospitality", ""),
+    ("sushiritto", "Sushiritto", "Commercial & Hospitality", ""),
+    ("sushiritto-nyc", "Sushiritto NYC", "Commercial & Hospitality", "New York, NY"),
+    ("arabica", "Arabica", "Commercial & Hospitality", ""),
+    ("dr-smood", "Dr Smood", "Commercial & Hospitality", ""),
+    ("oath-pizza", "Oath Pizza", "Commercial & Hospitality", ""),
+    ("salad-box", "Salad Box", "Commercial & Hospitality", ""),
+    ("jungsik", "Jungsik", "Commercial & Hospitality", ""),
+    ("veggie-grill", "Veggie Grill", "Commercial & Hospitality", ""),
+]
+
+# The four flagship case studies keep their written copy from the static era.
+RICH_COPY = {pr["slug"]: pr for pr in PROJECTS}
+FLAGSHIPS = ["sushiritto", "bronze-owl", "veggie-grill", "ongi-broadway"]
+
+
+def registry_gallery(slug):
+    """Ingested photo slugs for a project, in gallery order."""
+    import re as _re
+    pat = _re.compile(_re.escape(slug) + r"-(\d{2})$")
+    hits = [(int(m.group(1)), k) for k in REGISTRY if (m := pat.match(k))]
+    return [k for _, k in sorted(hits)]
+
+
+def load_projects():
+    """One record per project with photos; static fallback until ingest runs."""
+    records, have_photos = [], False
+    for slug, name, category, location in CATALOG:
+        gallery = registry_gallery(slug)
+        rich = RICH_COPY.get(slug, {})
+        if not gallery:
+            # No real photos yet: only the four flagships (manifest art) exist.
+            if rich:
+                records.append(rich)
+            continue
+        have_photos = True
+        kind = ("private residence" if category == "Residential"
+                else "restaurant and hospitality space")
+        loc_phrase = f" in {location}" if location else ""
+        records.append({
+            "slug": slug, "name": name, "type": category,
+            "location": location or rich.get("location", ""),
+            "year": rich.get("year", ""),
+            "summary": rich.get("summary",
+                f"A {kind}{loc_phrase} designed by RDI Luxury Interiors."),
+            "title": rich.get("title",
+                f"{name} | {category} Interior Design | RDI Luxury Interiors"),
+            "description": rich.get("description",
+                f"{name} — a {kind} designed by RDI Luxury Interiors, the "
+                f"family-owned luxury interior design studio in Champaign, IL. "
+                f"View the project gallery."),
+            "hero": gallery[0], "gallery": gallery,
+            "ba": rich.get("ba"),
+            "brief": rich.get("brief"), "approach": rich.get("approach"),
+            "outcome": rich.get("outcome"),
+        })
+    return records, have_photos
+
+
+PROJECTS, HAVE_PHOTOS = load_projects()
+
+
 SERVICES = [
     ("Residential Design", "Whole homes and single rooms, from first drawings to the last cushion. "
      "We handle procurement, trades and installation so you live through it, not around it."),
@@ -852,12 +961,13 @@ SERVICES = [
 
 
 def project_card(p, depth):
+    meta = " &middot; ".join(x for x in (e(p.get("location", "")), p.get("year", "")) if x)
     return f'''<a class="project-card reveal" href="{rel(depth, 'projects/' + p['slug'] + '.html')}">
       <span class="project-card__media">{picture(p['hero'], sizes="(min-width:60rem) 38rem, 100vw", width=1200, depth=depth)}</span>
       <span class="project-card__body">
         <span class="eyebrow">{p['type']}</span>
         <h3>{e(p['name'])}</h3>
-        <span class="project-card__meta">{e(p['location'])} &middot; {p['year']}</span>
+        <span class="project-card__meta">{meta}</span>
       </span>
     </a>'''
 
@@ -878,7 +988,9 @@ def build_home():
     services = "".join(f'''<article class="card reveal">
         <p class="card__num">{i+1:02d}</p><h3>{name}</h3><p>{copy}</p>
       </article>''' for i, (name, copy) in enumerate(SERVICES))
-    projects = "".join(project_card(p, 0) for p in PROJECTS)
+    by_slug = {p["slug"]: p for p in PROJECTS}
+    featured = [by_slug[sl] for sl in FLAGSHIPS if sl in by_slug] or PROJECTS[:4]
+    projects = "".join(project_card(p, 0) for p in featured)
 
     body = f'''<section class="hero">
   <div class="hero__media">{picture('hero-champaign-living-room', sizes="100vw", lazy=False, width=1600)}</div>
@@ -1094,6 +1206,28 @@ def build_about():
 
 # -------------------------------------------------------------- projects --
 def build_projects_index():
+    res = [p for p in PROJECTS if p["type"] == "Residential"]
+    com = [p for p in PROJECTS if p["type"] != "Residential"]
+
+    def block(title, plist, blurb):
+        if not plist:
+            return ""
+        cards = "".join(project_card(p, 1) for p in plist)
+        hid = title.lower().split()[0]
+        return f"""<section class="section--alt" aria-labelledby="{hid}-heading">
+  <div class="wrap--wide">
+    <div class="center stack reveal" style="max-width:42rem">
+      <p class="eyebrow">{title}</p>
+      <h2 id="{hid}-heading">{blurb}</h2>
+    </div>
+    <div class="grid grid--2" style="margin-top:clamp(2rem,5vw,3.5rem)">{cards}</div>
+  </div>
+</section>"""
+
+    grouped = (
+        block("Commercial &amp; Hospitality", com,
+              "Restaurants, bars and retail") +
+        block("Residential", res, "Private residences"))
     cards = "".join(project_card(p, 1) for p in PROJECTS)
     schema = [{
         "@type": "CollectionPage",
@@ -1111,12 +1245,7 @@ def build_projects_index():
   </div>
 </section>
 
-<section class="section--alt" aria-labelledby="all-projects-heading">
-  <div class="wrap--wide">
-    <h2 class="visually-hidden" id="all-projects-heading">All projects</h2>
-    <div class="grid grid--2">{cards}</div>
-  </div>
-</section>
+{grouped}
 
 {cta_band(1, "Could your space be next?",
           "Tell us what you are working with and we will tell you honestly what it could become.")}
@@ -1135,21 +1264,68 @@ def build_projects_index():
 
 
 def build_project(p):
+    meta_bits = " &middot; ".join(x for x in (e(p.get("location", "")), p.get("year", "")) if x)
+    meta_line = (f'<p class="project-card__meta reveal">{meta_bits}</p>' if meta_bits else "")
+
     approach = "".join(f'''<article class="card reveal">
         <p class="card__num">{i+1:02d}</p><h3>{n}</h3><p>{c}</p></article>'''
-        for i, (n, c) in enumerate(p["approach"]))
+        for i, (n, c) in enumerate(p.get("approach") or []))
 
+    brief_section = f'''<section aria-labelledby="brief-heading">
+  <div class="wrap stack reveal" style="max-width:46rem">
+    <p class="eyebrow">The Brief</p>
+    <h2 id="brief-heading">What they came to us with</h2>
+    <p class="lede">{p['brief']}</p>
+  </div>
+</section>''' if p.get("brief") else ""
+
+    approach_section = f'''<section class="section--alt" aria-labelledby="approach-heading">
+  <div class="wrap--wide">
+    <div class="center stack reveal" style="max-width:40rem">
+      <p class="eyebrow">Our Approach</p>
+      <h2 id="approach-heading">How we solved it</h2>
+    </div>
+    <div class="grid grid--3" style="margin-top:clamp(2rem,5vw,3.5rem)">{approach}</div>
+  </div>
+</section>''' if approach else ""
+
+    ba_section = f'''<section aria-labelledby="ba-heading">
+  <div class="wrap">
+    <div class="center stack reveal" style="max-width:40rem">
+      <p class="eyebrow">Before &amp; After</p>
+      <h2 id="ba-heading">{e(p['name'])}, transformed</h2>
+    </div>
+    <div class="reveal" style="margin-top:clamp(2rem,5vw,3rem)">
+      {before_after(p['ba'], 1, caption=f"{e(p['name'])} &mdash; drag to compare before and after.")}
+    </div>
+  </div>
+</section>''' if p.get("ba") else ""
+
+    outcome_section = f'''<section aria-labelledby="outcome-heading">
+  <div class="wrap center stack reveal" style="max-width:42rem">
+    <p class="eyebrow">The Outcome</p>
+    <h2 id="outcome-heading">Where it landed</h2>
+    <p class="lede">{p['outcome']}</p>
+  </div>
+</section>''' if p.get("outcome") else ""
+
+    def caption(sl):
+        if sl in IMG:
+            return f"{e(IMG[sl]['title'])} &mdash; {e(p['name'])}"
+        n = sl.rsplit("-", 1)[-1]
+        return f"{e(p['name'])} &mdash; view {int(n) if n.isdigit() else n}"
     figs = "".join(f'''<figure>{picture(s, sizes="(min-width:60rem) 32rem, 100vw", width=1200, depth=1)}
-      <figcaption>{e(IMG[s]['title'])} &mdash; {e(p['name'])}</figcaption></figure>'''
+      <figcaption>{caption(s)}</figcaption></figure>'''
         for s in p["gallery"])
 
-    others = "".join(project_card(o, 1) for o in PROJECTS if o["slug"] != p["slug"])
+    siblings = [o for o in PROJECTS if o["slug"] != p["slug"] and o["type"] == p["type"]]
+    others = "".join(project_card(o, 1) for o in (siblings or PROJECTS)[:3])
 
     schema = [{
         "@type": "CreativeWork",
         "name": p["name"],
         "about": p["type"],
-        "dateCreated": p["year"],
+        **({"dateCreated": p["year"]} if p.get("year") else {}),
         "creator": {"@id": f"{SITE}/#business"},
         "locationCreated": {"@type": "Place", "name": p["location"]},
         "description": p["summary"],
@@ -1168,39 +1344,15 @@ def build_project(p):
     <p class="eyebrow reveal">{p['type']}</p>
     <h1 class="reveal">{e(p['name'])}</h1>
     <p class="hero__sub reveal">{p['summary']}</p>
-    <p class="project-card__meta reveal">{e(p['location'])} &middot; {p['year']}</p>
+    {meta_line}
   </div>
 </section>
 
-<section aria-labelledby="brief-heading">
-  <div class="wrap stack reveal" style="max-width:46rem">
-    <p class="eyebrow">The Brief</p>
-    <h2 id="brief-heading">What they came to us with</h2>
-    <p class="lede">{p['brief']}</p>
-  </div>
-</section>
+{brief_section}
 
-<section class="section--alt" aria-labelledby="approach-heading">
-  <div class="wrap--wide">
-    <div class="center stack reveal" style="max-width:40rem">
-      <p class="eyebrow">Our Approach</p>
-      <h2 id="approach-heading">How we solved it</h2>
-    </div>
-    <div class="grid grid--3" style="margin-top:clamp(2rem,5vw,3.5rem)">{approach}</div>
-  </div>
-</section>
+{approach_section}
 
-<section aria-labelledby="ba-heading">
-  <div class="wrap">
-    <div class="center stack reveal" style="max-width:40rem">
-      <p class="eyebrow">Before &amp; After</p>
-      <h2 id="ba-heading">{e(p['name'])}, transformed</h2>
-    </div>
-    <div class="reveal" style="margin-top:clamp(2rem,5vw,3rem)">
-      {before_after(p['ba'], 1, caption=f"{e(p['name'])} &mdash; drag to compare before and after.")}
-    </div>
-  </div>
-</section>
+{ba_section}
 
 <section class="section--alt" aria-labelledby="gallery-heading">
   <div class="wrap--wide">
@@ -1212,16 +1364,11 @@ def build_project(p):
   </div>
 </section>
 
-<section aria-labelledby="outcome-heading">
-  <div class="wrap center stack reveal" style="max-width:42rem">
-    <p class="eyebrow">The Outcome</p>
-    <h2 id="outcome-heading">Where it landed</h2>
-    <p class="lede">{p['outcome']}</p>
-  </div>
-</section>
+{outcome_section}
 
 {cta_band(1, f"Planning something like {e(p['name'])}?",
-          "We take on a limited number of commercial fit-outs each year. Tell us your timeline.")}
+          ("We take on a limited number of projects each year so every one gets "
+           "the principal designer. Tell us your timeline."))}
 
 <section class="section--alt" aria-labelledby="more-heading">
   <div class="wrap--wide">
@@ -1239,7 +1386,8 @@ def build_project(p):
         path=f"projects/{p['slug']}.html", current="projects/index.html", depth=1, body=body,
         title=p["title"], description=p["description"], og_type="article",
         og_image=f"assets/images/{p['hero']}.jpg",
-        scripts=("before-after.js", "form.js"), extra_schema=schema,
+        scripts=(("before-after.js", "form.js") if p.get("ba") else ("form.js",)),
+        extra_schema=schema,
         lcp_image=p["hero"],
         trail=[("Home", ""), ("Projects", "projects/index.html"),
                (p["name"], f"projects/{p['slug']}.html")],
