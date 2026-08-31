@@ -97,21 +97,17 @@ works but the downloader above is the primary path.
 
 ---
 
-## Deploying to Vercel
+## Deployment (Vercel)
 
-The repo is Vercel-ready (`vercel.json` carries the cache and security
-headers; no build step is needed — the HTML in the repo root is the site).
-Deploying could not be done from the build environment (`api.vercel.com` is
-blocked by its egress policy), so connect it once from a browser:
+Live at **https://richard-zeta.vercel.app** (project `pierson-digital/richard`).
+`vercel.json` carries the cache and security headers; there is no build step —
+the HTML in the repo root is the site.
 
-1. Go to [vercel.com/new](https://vercel.com/new) and import
-   `dylanpier2021-cell/richard` from GitHub.
-2. Framework preset: **Other**. Build command: **none**. Output directory: **`./`**.
-3. Under the project's Git settings, set the production branch to
-   `claude/rdi-luxury-interiors-site-6mguna` (or merge to main first).
-
-Every push then deploys automatically. Alternatively, from your machine:
-`npx vercel --prod` in the repo root.
+Vercel's production tracks the **`main`** branch: day-to-day work happens on
+`claude/rdi-luxury-interiors-site-6mguna`, and pushing `main` to the same
+commit releases it. To cut over the real domain, add
+`rdiluxuryinteriors.com` under the project's Domains tab — the canonical tags
+already point there.
 
 ## Structure
 
