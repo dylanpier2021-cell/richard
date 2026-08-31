@@ -181,7 +181,7 @@ const ok = (n, c, d='') => { results.push([c, n, d]); };
   ok('header gains is-stuck class', stick.stuck === true);
 
   // touch drag on the slider
-  await mob.goto(BASE + '/projects/sushiritto.html', { waitUntil: 'networkidle' });
+  await mob.goto(BASE + '/projects/ironwood.html', { waitUntil: 'networkidle' });
   const mba = mob.locator('.ba').first();
   await mba.scrollIntoViewIfNeeded();
   const mbox = await mba.boundingBox();

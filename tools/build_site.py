@@ -586,6 +586,43 @@ def before_after(slug, depth, caption=None, sizes="(min-width:60rem) 60rem, 100v
   {f'<p class="ba__caption">{caption}</p>' if caption else ''}'''
 
 
+def real_before_after(pair, depth, sizes="(min-width:60rem) 60rem, 100vw"):
+    '''Before/after slider built from two real registry photos.'''
+    img_dir = rel(depth, "assets/images/")
+
+    def half(slug, cls):
+        r = REGISTRY[slug]
+        widths = [w for w in MANIFEST["widths"] if w <= r["width"]]
+        def srcset(ext):
+            parts = [f"{img_dir}{slug}{'' if w == max(MANIFEST['widths']) else f'-{w}'}.{ext} {w}w"
+                     for w in widths]
+            if r["width"] < max(MANIFEST["widths"]) and ext == "jpg":
+                parts.append(f"{img_dir}{slug}.jpg {r['width']}w")
+            return ", ".join(parts)
+        return f'''<picture>
+      <source type="image/webp" srcset="{srcset('webp')}" sizes="{sizes}">
+      <img class="{cls}" src="{img_dir}{slug}.jpg" srcset="{srcset('jpg')}" sizes="{sizes}"
+           width="{r['width']}" height="{r['height']}" loading="lazy" decoding="async" alt="{e(r['alt'])}">
+    </picture>'''
+
+    return f'''<div class="ba" data-ba style="--pos:50%">
+    {half(pair['before'], 'ba__before')}
+    {half(pair['after'], 'ba__after')}
+    <span class="ba__label ba__label--before">Before</span>
+    <span class="ba__label ba__label--after">After</span>
+    <div class="ba__handle">
+      <span class="ba__grip" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg>
+      </span>
+    </div>
+    <input class="ba__range" type="range" min="0" max="100" value="50" step="1"
+           aria-label="Reveal the before and after comparison"
+           title="Drag to compare before and after">
+  </div>
+  <p class="ba__caption">{pair['caption']}</p>'''
+
+
 # --------------------------------------------------------------------------
 # structured data
 # --------------------------------------------------------------------------
@@ -907,17 +944,29 @@ CATALOG = [
     ("veggie-grill", "Veggie Grill", "Commercial & Hospitality", ""),
 ]
 
-# The four flagship case studies keep their written copy from the static era.
-RICH_COPY = {pr["slug"]: pr for pr in PROJECTS}
-FLAGSHIPS = ["sushiritto", "bronze-owl", "veggie-grill", "ongi-broadway"]
+# The earlier written case studies described rooms invented before any real
+# photography existed; with the actual photos on the pages they read as false,
+# so every project is now gallery-led and factual.
+RICH_COPY = {}
+FLAGSHIPS = ["bronze-owl", "oiji-mi-nyc", "ongi-broadway", "murrays-cheese"]
+
+_cur_path = ROOT / "tools" / "photo-curation.json"
+CURATION = json.loads(_cur_path.read_text()) if _cur_path.exists() else {}
+REAL_BA = CURATION.get("ba", {})
 
 
 def registry_gallery(slug):
-    """Ingested photo slugs for a project, in gallery order."""
+    """Ingested photo slugs for a project: the curated hero first, hidden
+    images (workers in frame, mid-demolition shots) excluded."""
     import re as _re
     pat = _re.compile(_re.escape(slug) + r"-(\d{2})$")
     hits = [(int(m.group(1)), k) for k in REGISTRY if (m := pat.match(k))]
-    return [k for _, k in sorted(hits)]
+    ordered = [k for _, k in sorted(hits) if not REGISTRY[k].get("hidden")]
+    hero = next((k for k in ordered if REGISTRY[k].get("hero")), None)
+    if hero:
+        ordered.remove(hero)
+        ordered.insert(0, hero)
+    return ordered
 
 
 def load_projects():
@@ -948,7 +997,7 @@ def load_projects():
                 f"family-owned luxury interior design studio in Champaign, IL. "
                 f"View the project gallery."),
             "hero": gallery[0], "gallery": gallery,
-            "ba": rich.get("ba"),
+            "real_ba": REAL_BA.get(slug),
             "brief": rich.get("brief"), "approach": rich.get("approach"),
             "outcome": rich.get("outcome"),
         })
@@ -1003,7 +1052,7 @@ def build_home():
     projects = "".join(project_card(p, 0) for p in featured)
 
     body = f'''<section class="hero">
-  <div class="hero__media">{picture('hero-champaign-living-room', sizes="100vw", lazy=False, width=1600)}</div>
+  <div class="hero__media">{picture('bronze-owl-01', sizes="100vw", lazy=False, width=1600)}</div>
   <div class="wrap hero__inner">
     <p class="eyebrow reveal">Champaign, Illinois</p>
     <h1 class="reveal">Timeless Elegance,<em>Crafted for You.</em></h1>
@@ -1048,12 +1097,12 @@ def build_home():
     <div class="center stack reveal" style="max-width:40rem">
       <p class="eyebrow">Before &amp; After</p>
       <h2 id="ba-heading">Drag to see the difference</h2>
-      <p class="muted">The same room, before we started and after we finished. Drag the gold
-        handle &mdash; or use the arrow keys.</p>
+      <p class="muted">The same room, before we started and after we finished &mdash; both
+        photographs from one of our renovation projects. Drag the gold handle, or use the
+        arrow keys.</p>
     </div>
     <div class="reveal" style="margin-top:clamp(2rem,5vw,3.5rem)">
-      {before_after('ba-champaign-residence', 0,
-                    caption="A Champaign residence &mdash; living room. Drag to compare.")}
+      {real_before_after(REAL_BA[CURATION.get("homepage_ba", "ironwood")], 0)}
     </div>
   </div>
 </section>
@@ -1131,7 +1180,7 @@ def build_home():
                      "and hospitality interiors across Central Illinois. Timeless elegance, crafted "
                      "for you. Call (217) 512-0502."),
         scripts=("video.js", "before-after.js", "form.js"),
-        lcp_image="hero-champaign-living-room",
+        lcp_image="bronze-owl-01",
         trail=[("Home", "")],
     )
 
@@ -1313,12 +1362,13 @@ def build_project(p):
     <div class="center stack reveal" style="max-width:40rem">
       <p class="eyebrow">Before &amp; After</p>
       <h2 id="ba-heading">{e(p['name'])}, transformed</h2>
+      <p class="muted">Both photographs are from this project. Drag the gold handle to compare.</p>
     </div>
     <div class="reveal" style="margin-top:clamp(2rem,5vw,3rem)">
-      {before_after(p['ba'], 1, caption=f"{e(p['name'])} &mdash; drag to compare before and after.")}
+      {real_before_after(p['real_ba'], 1)}
     </div>
   </div>
-</section>''' if p.get("ba") else ""
+</section>''' if p.get("real_ba") else ""
 
     outcome_section = f'''<section aria-labelledby="outcome-heading">
   <div class="wrap center stack reveal" style="max-width:42rem">
@@ -1405,7 +1455,7 @@ def build_project(p):
         path=f"projects/{p['slug']}.html", current="projects/index.html", depth=1, body=body,
         title=p["title"], description=p["description"], og_type="article",
         og_image=f"assets/images/{p['hero']}.jpg",
-        scripts=(("before-after.js", "form.js") if p.get("ba") else ("form.js",)),
+        scripts=(("before-after.js", "form.js") if p.get("real_ba") else ("form.js",)),
         extra_schema=schema,
         lcp_image=p["hero"],
         trail=[("Home", ""), ("Projects", "projects/index.html"),

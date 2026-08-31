@@ -44,7 +44,7 @@ PROJECTS = {
     "bradford":       ("Bradford",         "Residential", ["bradford"]),
     # Commercial & Hospitality
     "bom":            ("BOM",              "Commercial & Hospitality", ["bom"]),
-    "bronze-owl":     ("The Bronze Owl",   "Commercial & Hospitality", ["bronze-owl", "bronzeowl", "bronze"]),
+    "bronze-owl":     ("The Bronze Owl",   "Commercial & Hospitality", ["the-bronze-owl-interiors", "the-bronze-owl", "bronze-owl", "bronzeowl", "bronze"]),
     "ess-a-bagel":    ("Ess-a-Bagel",      "Commercial & Hospitality", ["ess-a-bagel", "essabagel", "ess"]),
     "lets-meat-bbq":  ("Let's Meat BBQ",   "Commercial & Hospitality", ["lets-meat-bbq", "lets-meat", "letsmeat"]),
     "metro-marche":   ("Metro Marché",     "Commercial & Hospitality", ["metro-marche", "metromarche", "metro"]),
@@ -130,6 +130,11 @@ def assign(kept):
     unmatched = []
     for f in kept:
         stem = norm(f.name)
+        # Brand marks ride along in the dump under project prefixes
+        # (Sushiritto-Logo.png); they are not gallery photographs.
+        if "logo" in stem:
+            unmatched.append(f.name)
+            continue
         for alias, slug in ALIAS_ORDER:
             if stem == alias or stem.startswith(alias + "-"):
                 groups[slug].append(f.name)

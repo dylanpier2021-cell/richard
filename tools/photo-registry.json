@@ -1,0 +1,1557 @@
+{
+  "ruthrauff-01": {
+    "source": "Ruthrauff-1-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Renovated kitchen at the Ruthrauff residence with grey cabinetry and new plank flooring",
+    "hero": true
+  },
+  "ruthrauff-02": {
+    "source": "Ruthrauff-2-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Custom cage-and-timber linear pendant installed at the Ruthrauff residence"
+  },
+  "ruthrauff-03": {
+    "source": "Ruthrauff-3-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Ruthrauff, residential interior designed by RDI Luxury Interiors, view 3"
+  },
+  "ruthrauff-04": {
+    "source": "Ruthrauff-4-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Ruthrauff, residential interior designed by RDI Luxury Interiors, view 4"
+  },
+  "ruthrauff-05": {
+    "source": "Ruthrauff-5-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Ruthrauff, residential interior designed by RDI Luxury Interiors, view 5"
+  },
+  "ruthrauff-06": {
+    "source": "Ruthrauff-6-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Ruthrauff, residential interior designed by RDI Luxury Interiors, view 6"
+  },
+  "ruthrauff-07": {
+    "source": "Ruthrauff-7-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Ruthrauff, residential interior designed by RDI Luxury Interiors, view 7"
+  },
+  "ruthrauff-08": {
+    "source": "Ruthrauff-8-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Ruthrauff, residential interior designed by RDI Luxury Interiors, view 8"
+  },
+  "ruthrauff-09": {
+    "source": "Ruthrauff-9-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Ruthrauff, residential interior designed by RDI Luxury Interiors, view 9"
+  },
+  "ruthrauff-10": {
+    "source": "Ruthrauff-10-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Ruthrauff, residential interior designed by RDI Luxury Interiors, view 10"
+  },
+  "ruthrauff-11": {
+    "source": "Ruthrauff-11-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Ruthrauff, residential interior designed by RDI Luxury Interiors, view 11",
+    "hidden": true
+  },
+  "ruthrauff-12": {
+    "source": "Ruthrauff-12-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Ruthrauff, residential interior designed by RDI Luxury Interiors, view 12",
+    "hidden": true
+  },
+  "ruthrauff-13": {
+    "source": "Ruthrauff-13-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Ruthrauff, residential interior designed by RDI Luxury Interiors, view 13"
+  },
+  "ruthrauff-14": {
+    "source": "Ruthrauff-14-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Ruthrauff, residential interior designed by RDI Luxury Interiors, view 14"
+  },
+  "pulaski-01": {
+    "source": "Pulaski-1-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Pulaski, residential interior designed by RDI Luxury Interiors, view 1"
+  },
+  "pulaski-02": {
+    "source": "Pulaski-2-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Pulaski, residential interior designed by RDI Luxury Interiors, view 2"
+  },
+  "pulaski-03": {
+    "source": "Pulaski-3-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Pulaski, residential interior designed by RDI Luxury Interiors, view 3"
+  },
+  "pulaski-04": {
+    "source": "Pulaski-4-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Pulaski, residential interior designed by RDI Luxury Interiors, view 4"
+  },
+  "pulaski-05": {
+    "source": "Pulaski-5-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Pulaski, residential interior designed by RDI Luxury Interiors, view 5",
+    "hidden": true
+  },
+  "pulaski-06": {
+    "source": "Pulaski-6-scaled.jpg",
+    "width": 1600,
+    "height": 1200,
+    "alt": "Pulaski, residential interior designed by RDI Luxury Interiors, view 6"
+  },
+  "pulaski-07": {
+    "source": "Pulaski-7-scaled.jpg",
+    "width": 1600,
+    "height": 1200,
+    "alt": "Pulaski, residential interior designed by RDI Luxury Interiors, view 7"
+  },
+  "pulaski-08": {
+    "source": "Pulaski-8-scaled.jpg",
+    "width": 1600,
+    "height": 1200,
+    "alt": "Pulaski, residential interior designed by RDI Luxury Interiors, view 8"
+  },
+  "pulaski-09": {
+    "source": "Pulaski-9-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Pulaski, residential interior designed by RDI Luxury Interiors, view 9"
+  },
+  "pulaski-10": {
+    "source": "Pulaski-10-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Pulaski, residential interior designed by RDI Luxury Interiors, view 10"
+  },
+  "pulaski-11": {
+    "source": "Pulaski-11-scaled.jpg",
+    "width": 1600,
+    "height": 1200,
+    "alt": "Pulaski, residential interior designed by RDI Luxury Interiors, view 11"
+  },
+  "pulaski-12": {
+    "source": "Pulaski-12-scaled.jpg",
+    "width": 1600,
+    "height": 1200,
+    "alt": "Pulaski, residential interior designed by RDI Luxury Interiors, view 12"
+  },
+  "pulaski-13": {
+    "source": "Pulaski-13-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Refinished built-in hutch cabinet at the Pulaski residence",
+    "hero": true
+  },
+  "pulaski-14": {
+    "source": "Pulaski-14-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Pulaski, residential interior designed by RDI Luxury Interiors, view 14"
+  },
+  "mulberry-01": {
+    "source": "Mulberry-1.webp",
+    "width": 1024,
+    "height": 683,
+    "alt": "Mulberry, residential interior designed by RDI Luxury Interiors, view 1"
+  },
+  "mulberry-02": {
+    "source": "Mulberry-2-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Mulberry, residential interior designed by RDI Luxury Interiors, view 2",
+    "hidden": true
+  },
+  "mulberry-03": {
+    "source": "Mulberry-3-scaled.jpg",
+    "width": 1441,
+    "height": 2560,
+    "alt": "Mulberry, residential interior designed by RDI Luxury Interiors, view 3"
+  },
+  "mulberry-04": {
+    "source": "Mulberry-4-scaled.jpg",
+    "width": 1600,
+    "height": 901,
+    "alt": "Original bay windows and trim preserved during the Mulberry renovation",
+    "hero": true
+  },
+  "mulberry-05": {
+    "source": "Mulberry-5-scaled.jpg",
+    "width": 1600,
+    "height": 901,
+    "alt": "Mulberry, residential interior designed by RDI Luxury Interiors, view 5"
+  },
+  "mulberry-06": {
+    "source": "Mulberry-10-scaled.jpg",
+    "width": 1600,
+    "height": 1200,
+    "alt": "Mulberry, residential interior designed by RDI Luxury Interiors, view 6"
+  },
+  "mulberry-07": {
+    "source": "Mulberry-11-scaled.jpg",
+    "width": 1441,
+    "height": 2560,
+    "alt": "Mulberry, residential interior designed by RDI Luxury Interiors, view 7"
+  },
+  "mulberry-08": {
+    "source": "Mulberry-12-scaled.jpg",
+    "width": 1441,
+    "height": 2560,
+    "alt": "Mulberry, residential interior designed by RDI Luxury Interiors, view 8",
+    "hidden": true
+  },
+  "mulberry-09": {
+    "source": "Mulberry-13-scaled.jpg",
+    "width": 1441,
+    "height": 2560,
+    "alt": "Mulberry, residential interior designed by RDI Luxury Interiors, view 9",
+    "hidden": true
+  },
+  "mulberry-10": {
+    "source": "Mulberry-14-scaled.jpg",
+    "width": 1441,
+    "height": 2560,
+    "alt": "Mulberry, residential interior designed by RDI Luxury Interiors, view 10"
+  },
+  "mulberry-11": {
+    "source": "Mulberry-15-scaled.jpg",
+    "width": 1441,
+    "height": 2560,
+    "alt": "Mulberry, residential interior designed by RDI Luxury Interiors, view 11"
+  },
+  "mulberry-12": {
+    "source": "Mulberry-16-scaled.jpg",
+    "width": 1441,
+    "height": 2560,
+    "alt": "Mulberry, residential interior designed by RDI Luxury Interiors, view 12"
+  },
+  "mulberry-13": {
+    "source": "Mulberry-17-scaled.jpg",
+    "width": 1441,
+    "height": 2560,
+    "alt": "Mulberry, residential interior designed by RDI Luxury Interiors, view 13",
+    "hidden": true
+  },
+  "mulberry-14": {
+    "source": "Mulberry-18-scaled.jpg",
+    "width": 1441,
+    "height": 2560,
+    "alt": "Mulberry, residential interior designed by RDI Luxury Interiors, view 14"
+  },
+  "macadamia-01": {
+    "source": "Macadamia-1-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "The Macadamia living space with subfloor exposed during demolition"
+  },
+  "macadamia-02": {
+    "source": "Macadamia-2-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Macadamia, residential interior designed by RDI Luxury Interiors, view 2"
+  },
+  "macadamia-03": {
+    "source": "Macadamia-3-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "The Macadamia living space with its new plank floor complete"
+  },
+  "macadamia-04": {
+    "source": "Macadamia-4-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Macadamia, residential interior designed by RDI Luxury Interiors, view 4"
+  },
+  "macadamia-05": {
+    "source": "Macadamia-5-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Sunlit new plank flooring across the Macadamia living space",
+    "hero": true
+  },
+  "macadamia-06": {
+    "source": "Macadamia-6-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Macadamia, residential interior designed by RDI Luxury Interiors, view 6"
+  },
+  "macadamia-07": {
+    "source": "Macadamia-7-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Macadamia, residential interior designed by RDI Luxury Interiors, view 7"
+  },
+  "macadamia-08": {
+    "source": "Macadamia-8-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Macadamia, residential interior designed by RDI Luxury Interiors, view 8"
+  },
+  "kendall-01": {
+    "source": "Kendall-1-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Kendall, residential interior designed by RDI Luxury Interiors, view 1"
+  },
+  "kendall-02": {
+    "source": "Kendall-2-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Kendall, residential interior designed by RDI Luxury Interiors, view 2"
+  },
+  "kendall-03": {
+    "source": "Kendall-3-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Kendall, residential interior designed by RDI Luxury Interiors, view 3"
+  },
+  "kendall-04": {
+    "source": "Kendall-4-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Kendall, residential interior designed by RDI Luxury Interiors, view 4"
+  },
+  "kendall-05": {
+    "source": "Kendall-5-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Kendall, residential interior designed by RDI Luxury Interiors, view 5"
+  },
+  "kendall-06": {
+    "source": "Kendall-6-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Kendall, residential interior designed by RDI Luxury Interiors, view 6"
+  },
+  "kendall-07": {
+    "source": "Kendall-7-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Kendall, residential interior designed by RDI Luxury Interiors, view 7"
+  },
+  "kendall-08": {
+    "source": "Kendall-8-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Kendall, residential interior designed by RDI Luxury Interiors, view 8",
+    "hidden": true
+  },
+  "kendall-09": {
+    "source": "Kendall-9-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Kendall, residential interior designed by RDI Luxury Interiors, view 9"
+  },
+  "kendall-10": {
+    "source": "Kendall-10-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "New vanity and tiled floor in the Kendall residence bathroom",
+    "hero": true
+  },
+  "kendall-11": {
+    "source": "Kendall-11-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Kendall, residential interior designed by RDI Luxury Interiors, view 11",
+    "hidden": true
+  },
+  "kendall-12": {
+    "source": "Kendall-12-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Kendall, residential interior designed by RDI Luxury Interiors, view 12"
+  },
+  "kendall-13": {
+    "source": "Kendall-13-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Kendall, residential interior designed by RDI Luxury Interiors, view 13"
+  },
+  "kendall-14": {
+    "source": "Kendall-14-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Kendall, residential interior designed by RDI Luxury Interiors, view 14"
+  },
+  "ironwood-01": {
+    "source": "Ironwood-1-1-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Ironwood, residential interior designed by RDI Luxury Interiors, view 1"
+  },
+  "ironwood-02": {
+    "source": "Ironwood-1-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Ironwood, residential interior designed by RDI Luxury Interiors, view 2"
+  },
+  "ironwood-03": {
+    "source": "Ironwood-10-1-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "The Ironwood foyer before renovation, with the original tile floor"
+  },
+  "ironwood-04": {
+    "source": "Ironwood-11-1-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Ironwood, residential interior designed by RDI Luxury Interiors, view 4",
+    "hidden": true
+  },
+  "ironwood-05": {
+    "source": "Ironwood-12-1-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Ironwood, residential interior designed by RDI Luxury Interiors, view 5",
+    "hidden": true
+  },
+  "ironwood-06": {
+    "source": "Ironwood-13-1-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Ironwood, residential interior designed by RDI Luxury Interiors, view 6"
+  },
+  "ironwood-07": {
+    "source": "Ironwood-14-1-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "New plank flooring through the entry hall and staircase at the Ironwood residence",
+    "hero": true
+  },
+  "ironwood-08": {
+    "source": "Ironwood-15-1-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Ironwood, residential interior designed by RDI Luxury Interiors, view 8"
+  },
+  "ironwood-09": {
+    "source": "Ironwood-16-1-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Ironwood, residential interior designed by RDI Luxury Interiors, view 9"
+  },
+  "ironwood-10": {
+    "source": "Ironwood-17-1-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Ironwood, residential interior designed by RDI Luxury Interiors, view 10"
+  },
+  "ironwood-11": {
+    "source": "Ironwood-18-1-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "The Ironwood foyer after renovation, with new plank flooring at the front entry"
+  },
+  "ironwood-12": {
+    "source": "Ironwood-19-1-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Ironwood, residential interior designed by RDI Luxury Interiors, view 12"
+  },
+  "ironwood-13": {
+    "source": "Ironwood-2-1-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Ironwood, residential interior designed by RDI Luxury Interiors, view 13"
+  },
+  "ironwood-14": {
+    "source": "Ironwood-20-1-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Ironwood, residential interior designed by RDI Luxury Interiors, view 14"
+  },
+  "green-01": {
+    "source": "Green-1-scaled.jpg",
+    "width": 1600,
+    "height": 1200,
+    "alt": "Green, residential interior designed by RDI Luxury Interiors, view 1"
+  },
+  "green-02": {
+    "source": "Green-2-scaled.jpg",
+    "width": 1441,
+    "height": 2560,
+    "alt": "The Green bathroom stripped to the substrate before tiling"
+  },
+  "green-03": {
+    "source": "Green-3-scaled.jpg",
+    "width": 1441,
+    "height": 2560,
+    "alt": "Green, residential interior designed by RDI Luxury Interiors, view 3"
+  },
+  "green-04": {
+    "source": "Green-4-scaled.jpg",
+    "width": 1600,
+    "height": 901,
+    "alt": "Green, residential interior designed by RDI Luxury Interiors, view 4"
+  },
+  "green-05": {
+    "source": "Green-5-scaled.jpg",
+    "width": 1441,
+    "height": 2560,
+    "alt": "Green, residential interior designed by RDI Luxury Interiors, view 5",
+    "hidden": true
+  },
+  "green-06": {
+    "source": "Green-6-scaled.jpg",
+    "width": 1441,
+    "height": 2560,
+    "alt": "Green, residential interior designed by RDI Luxury Interiors, view 6",
+    "hidden": true
+  },
+  "green-07": {
+    "source": "Green-7-scaled.jpg",
+    "width": 1441,
+    "height": 2560,
+    "alt": "Green, residential interior designed by RDI Luxury Interiors, view 7",
+    "hidden": true
+  },
+  "green-08": {
+    "source": "Green-8-scaled.jpg",
+    "width": 1441,
+    "height": 2560,
+    "alt": "Green, residential interior designed by RDI Luxury Interiors, view 8"
+  },
+  "green-09": {
+    "source": "Green-9-scaled.jpg",
+    "width": 1441,
+    "height": 2560,
+    "alt": "New pink wall tile set and sealed in the Green bathroom"
+  },
+  "green-10": {
+    "source": "Green-10-scaled.jpg",
+    "width": 1441,
+    "height": 2560,
+    "alt": "Green, residential interior designed by RDI Luxury Interiors, view 10"
+  },
+  "green-11": {
+    "source": "Green-11-scaled.jpg",
+    "width": 1441,
+    "height": 2560,
+    "alt": "Green, residential interior designed by RDI Luxury Interiors, view 11"
+  },
+  "green-12": {
+    "source": "Green-12-scaled.jpg",
+    "width": 1600,
+    "height": 901,
+    "alt": "Green, residential interior designed by RDI Luxury Interiors, view 12"
+  },
+  "green-13": {
+    "source": "Green-13-scaled.jpg",
+    "width": 1600,
+    "height": 901,
+    "alt": "Green, residential interior designed by RDI Luxury Interiors, view 13"
+  },
+  "green-14": {
+    "source": "Green-14-scaled.jpg",
+    "width": 1600,
+    "height": 901,
+    "alt": "The Green bathroom re-tiled floor to ceiling in blush pink",
+    "hero": true
+  },
+  "coventry-01": {
+    "source": "Coventry-1-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Coventry — entrance, residential interior designed by RDI Luxury Interiors"
+  },
+  "coventry-02": {
+    "source": "Coventry-2-scaled.jpg",
+    "width": 1600,
+    "height": 1200,
+    "alt": "Coventry — entrance, residential interior designed by RDI Luxury Interiors"
+  },
+  "coventry-03": {
+    "source": "Coventry-5-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Coventry — entrance, residential interior designed by RDI Luxury Interiors"
+  },
+  "coventry-04": {
+    "source": "Coventry-6-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Finished basement living space with new carpet at the Coventry residence",
+    "hero": true
+  },
+  "coventry-05": {
+    "source": "Coventry-7-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Coventry — entrance, residential interior designed by RDI Luxury Interiors"
+  },
+  "coventry-06": {
+    "source": "Coventry-8-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Coventry — entrance, residential interior designed by RDI Luxury Interiors",
+    "hidden": true
+  },
+  "coventry-07": {
+    "source": "Coventry-9-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Coventry — entrance, residential interior designed by RDI Luxury Interiors",
+    "hidden": true
+  },
+  "coventry-08": {
+    "source": "Coventry-10-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Coventry — entrance, residential interior designed by RDI Luxury Interiors"
+  },
+  "coventry-09": {
+    "source": "Coventry-11-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Coventry — entrance, residential interior designed by RDI Luxury Interiors"
+  },
+  "coventry-10": {
+    "source": "Coventry-12-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Coventry — entrance, residential interior designed by RDI Luxury Interiors"
+  },
+  "coventry-11": {
+    "source": "Coventry-13-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Coventry — entrance, residential interior designed by RDI Luxury Interiors"
+  },
+  "coventry-12": {
+    "source": "Coventry-14-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Coventry — entrance, residential interior designed by RDI Luxury Interiors"
+  },
+  "coventry-13": {
+    "source": "Coventry-15-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "New timber deck and black baluster railing at the Coventry residence"
+  },
+  "coventry-14": {
+    "source": "Coventry-16-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Coventry — entrance, residential interior designed by RDI Luxury Interiors"
+  },
+  "bradford-01": {
+    "source": "Bradford-1-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Bradford, residential interior designed by RDI Luxury Interiors, view 1",
+    "hidden": true
+  },
+  "bradford-02": {
+    "source": "Bradford-2-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Bradford, residential interior designed by RDI Luxury Interiors, view 2",
+    "hidden": true
+  },
+  "bradford-03": {
+    "source": "Bradford-3-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Bradford, residential interior designed by RDI Luxury Interiors, view 3"
+  },
+  "bradford-04": {
+    "source": "Bradford-4-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Bradford, residential interior designed by RDI Luxury Interiors, view 4"
+  },
+  "bradford-05": {
+    "source": "Bradford-5-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Bradford, residential interior designed by RDI Luxury Interiors, view 5"
+  },
+  "bradford-06": {
+    "source": "Bradford-6-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Bradford, residential interior designed by RDI Luxury Interiors, view 6"
+  },
+  "bradford-07": {
+    "source": "Bradford-7-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Bradford, residential interior designed by RDI Luxury Interiors, view 7"
+  },
+  "bradford-08": {
+    "source": "Bradford-8-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "Bradford, residential interior designed by RDI Luxury Interiors, view 8"
+  },
+  "bradford-09": {
+    "source": "Bradford-10-scaled.jpg",
+    "width": 1600,
+    "height": 1200,
+    "alt": "New wide-plank flooring installed at the Bradford residence",
+    "hero": true
+  },
+  "bradford-10": {
+    "source": "Bradford-11-scaled.jpg",
+    "width": 1600,
+    "height": 1200,
+    "alt": "Bradford, residential interior designed by RDI Luxury Interiors, view 10"
+  },
+  "bradford-11": {
+    "source": "Bradford-12-scaled.jpg",
+    "width": 1600,
+    "height": 1200,
+    "alt": "Bradford, residential interior designed by RDI Luxury Interiors, view 11"
+  },
+  "bradford-12": {
+    "source": "Bradford-13-scaled.jpg",
+    "width": 1600,
+    "height": 1200,
+    "alt": "Bradford, residential interior designed by RDI Luxury Interiors, view 12"
+  },
+  "bradford-13": {
+    "source": "Bradford-14-scaled.jpg",
+    "width": 1600,
+    "height": 1200,
+    "alt": "Bradford, residential interior designed by RDI Luxury Interiors, view 13"
+  },
+  "bradford-14": {
+    "source": "Bradford-15-scaled.jpg",
+    "width": 1600,
+    "height": 1200,
+    "alt": "Bradford, residential interior designed by RDI Luxury Interiors, view 14"
+  },
+  "bom-01": {
+    "source": "BOM-RDI-Luxury-Interiors.jpg",
+    "width": 1440,
+    "height": 959,
+    "alt": "Intimate counter dining under a vaulted timber ceiling at BOM"
+  },
+  "bom-02": {
+    "source": "BOM-1.jpg",
+    "width": 1440,
+    "height": 953,
+    "alt": "BOM, restaurant and hospitality interior designed by RDI Luxury Interiors, view 2"
+  },
+  "bom-03": {
+    "source": "BOM-2.jpg",
+    "width": 1440,
+    "height": 1800,
+    "alt": "BOM, restaurant and hospitality interior designed by RDI Luxury Interiors, view 3"
+  },
+  "bom-04": {
+    "source": "BOM-3.jpg",
+    "width": 1440,
+    "height": 959,
+    "alt": "BOM, restaurant and hospitality interior designed by RDI Luxury Interiors, view 4"
+  },
+  "bom-05": {
+    "source": "BOM-4.jpg",
+    "width": 1080,
+    "height": 1920,
+    "alt": "BOM, restaurant and hospitality interior designed by RDI Luxury Interiors, view 5"
+  },
+  "bom-06": {
+    "source": "BOM-5.jpg",
+    "width": 1440,
+    "height": 1800,
+    "alt": "Ring chandelier of paper globes above the marble counter in the private dining room at BOM",
+    "hero": true
+  },
+  "bom-07": {
+    "source": "BOM-6.jpg",
+    "width": 1440,
+    "height": 959,
+    "alt": "BOM, restaurant and hospitality interior designed by RDI Luxury Interiors, view 7"
+  },
+  "bronze-owl-01": {
+    "source": "Bronze-Owl-RDI.jpg",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Leather club chairs and framed portraits under the coffered ceiling at The Bronze Owl"
+  },
+  "bronze-owl-02": {
+    "source": "The-Bronze-Owl-Interiors-NY.jpg",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Curved banquette and cocktail tables with brass lamps at The Bronze Owl"
+  },
+  "bronze-owl-03": {
+    "source": "The-Bronze-Owl-Interiors-RDI-L.jpg",
+    "width": 1600,
+    "height": 1067,
+    "alt": "The Bronze Owl, restaurant and hospitality interior designed by RDI Luxury Interiors, view 3"
+  },
+  "bronze-owl-04": {
+    "source": "The-Bronze-Owl-Interiors-RDI-Luxury.jpg",
+    "width": 1600,
+    "height": 1067,
+    "alt": "The back bar at The Bronze Owl, bottles lit beneath a sculpted timber ceiling",
+    "hero": true
+  },
+  "bronze-owl-05": {
+    "source": "The-Bronze-Owl-Interiors-RDI.jpg",
+    "width": 1600,
+    "height": 1067,
+    "alt": "The Bronze Owl, restaurant and hospitality interior designed by RDI Luxury Interiors, view 5"
+  },
+  "bronze-owl-06": {
+    "source": "The-Bronze-Owl-Interiors-RDL-Luxury-Interios.jpg",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Marble-topped bar and leather stools at The Bronze Owl"
+  },
+  "bronze-owl-07": {
+    "source": "The-Bronze-Owl-Interiors.jpg",
+    "width": 1600,
+    "height": 1067,
+    "alt": "The Bronze Owl, restaurant and hospitality interior designed by RDI Luxury Interiors, view 7"
+  },
+  "ess-a-bagel-01": {
+    "source": "Ess-a-Bagel-1.jpg",
+    "width": 765,
+    "height": 1020,
+    "alt": "Service line with pale timber floors and pendant lighting at Ess-a-Bagel",
+    "hero": true
+  },
+  "ess-a-bagel-02": {
+    "source": "Ess-a-Bagel-2.jpg",
+    "width": 765,
+    "height": 1020,
+    "alt": "Ess-a-Bagel, restaurant and hospitality interior designed by RDI Luxury Interiors, view 2"
+  },
+  "ess-a-bagel-03": {
+    "source": "Ess-a-Bagel-3.jpg",
+    "width": 1000,
+    "height": 750,
+    "alt": "Ess-a-Bagel, restaurant and hospitality interior designed by RDI Luxury Interiors, view 3"
+  },
+  "ess-a-bagel-04": {
+    "source": "Ess-a-Bagel-4.jpg",
+    "width": 1000,
+    "height": 750,
+    "alt": "Ess-a-Bagel, restaurant and hospitality interior designed by RDI Luxury Interiors, view 4"
+  },
+  "ess-a-bagel-05": {
+    "source": "Ess-a-Bagel-5.jpg",
+    "width": 750,
+    "height": 1000,
+    "alt": "Ess-a-Bagel, restaurant and hospitality interior designed by RDI Luxury Interiors, view 5"
+  },
+  "ess-a-bagel-06": {
+    "source": "Ess-a-Bagel-6.jpg",
+    "width": 750,
+    "height": 1000,
+    "alt": "Gilded bagel signage over the bakery cases at Ess-a-Bagel"
+  },
+  "lets-meat-bbq-01": {
+    "source": "Lets-Meat-Bbq-1.jpg",
+    "width": 842,
+    "height": 1000,
+    "alt": "Let's Meat BBQ, restaurant and hospitality interior designed by RDI Luxury Interiors, view 1"
+  },
+  "lets-meat-bbq-02": {
+    "source": "Lets-Meat-Bbq-2.jpg",
+    "width": 1000,
+    "height": 750,
+    "alt": "NO MEAT NO LIFE marquee letters along the concrete bar at Let's Meat BBQ",
+    "hero": true
+  },
+  "lets-meat-bbq-03": {
+    "source": "Lets-Meat-Bbq-3.jpg",
+    "width": 750,
+    "height": 1000,
+    "alt": "Let's Meat BBQ, restaurant and hospitality interior designed by RDI Luxury Interiors, view 3"
+  },
+  "lets-meat-bbq-04": {
+    "source": "Lets-Meat-Bbq-4.jpg",
+    "width": 750,
+    "height": 1000,
+    "alt": "Let's Meat BBQ, restaurant and hospitality interior designed by RDI Luxury Interiors, view 4"
+  },
+  "lets-meat-bbq-05": {
+    "source": "Lets-Meat-Bbq-5.jpg",
+    "width": 750,
+    "height": 1000,
+    "alt": "Table-top grills and extraction canopies in the dining room at Let's Meat BBQ"
+  },
+  "lets-meat-bbq-06": {
+    "source": "Lets-Meat-Bbq-6.jpg",
+    "width": 1000,
+    "height": 562,
+    "alt": "Let's Meat BBQ, restaurant and hospitality interior designed by RDI Luxury Interiors, view 6"
+  },
+  "metro-marche-01": {
+    "source": "Metro-Mache-1.jpg",
+    "width": 1536,
+    "height": 1152,
+    "alt": "Metro Marché, restaurant and hospitality interior designed by RDI Luxury Interiors, view 1"
+  },
+  "metro-marche-02": {
+    "source": "Metro-Mache-2.jpg",
+    "width": 1000,
+    "height": 750,
+    "alt": "Metro Marché, restaurant and hospitality interior designed by RDI Luxury Interiors, view 2"
+  },
+  "metro-marche-03": {
+    "source": "Metro-Mache-3.jpeg",
+    "width": 1024,
+    "height": 768,
+    "alt": "Metro Marché, restaurant and hospitality interior designed by RDI Luxury Interiors, view 3"
+  },
+  "metro-marche-04": {
+    "source": "Metro-Mache-4.jpg",
+    "width": 750,
+    "height": 1000,
+    "alt": "Suspended floral installation above the marble-clad cafe at Metro Marché",
+    "hero": true
+  },
+  "metro-marche-05": {
+    "source": "Metro-Mache-5.jpg",
+    "width": 1349,
+    "height": 1687,
+    "alt": "Metro Marché storefront with gilded lettering"
+  },
+  "metro-marche-06": {
+    "source": "Metro-Mache-6.jpeg",
+    "width": 1024,
+    "height": 768,
+    "alt": "Metro Marché, restaurant and hospitality interior designed by RDI Luxury Interiors, view 6"
+  },
+  "mulberry-vine-01": {
+    "source": "Mulberry-Vine-RDI-Luxury-Interiors.jpg",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Exposed brick, banquette seating and cafe tables at Mulberry & Vine",
+    "hero": true
+  },
+  "mulberry-vine-02": {
+    "source": "Mulberry-Vine-1.jpg",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Mulberry & Vine, restaurant and hospitality interior designed by RDI Luxury Interiors, view 2"
+  },
+  "mulberry-vine-03": {
+    "source": "Mulberry-Vine-2.jpeg",
+    "width": 1024,
+    "height": 768,
+    "alt": "Mulberry & Vine, restaurant and hospitality interior designed by RDI Luxury Interiors, view 3"
+  },
+  "mulberry-vine-04": {
+    "source": "Mulberry-Vine-3.jpg",
+    "width": 750,
+    "height": 1000,
+    "alt": "Mulberry & Vine, restaurant and hospitality interior designed by RDI Luxury Interiors, view 4"
+  },
+  "mulberry-vine-05": {
+    "source": "Mulberry-Vine-4.jpg",
+    "width": 750,
+    "height": 1000,
+    "alt": "Mulberry & Vine, restaurant and hospitality interior designed by RDI Luxury Interiors, view 5"
+  },
+  "mulberry-vine-06": {
+    "source": "Mulberry-Vine-5.jpg",
+    "width": 750,
+    "height": 1000,
+    "alt": "Mulberry & Vine, restaurant and hospitality interior designed by RDI Luxury Interiors, view 6"
+  },
+  "mulberry-vine-07": {
+    "source": "Mulberry-Vine-6.jpeg",
+    "width": 1024,
+    "height": 768,
+    "alt": "Mulberry & Vine, restaurant and hospitality interior designed by RDI Luxury Interiors, view 7"
+  },
+  "mulberry-vine-08": {
+    "source": "Mulberry-Vine-7.jpg",
+    "width": 750,
+    "height": 1000,
+    "alt": "Mulberry & Vine, restaurant and hospitality interior designed by RDI Luxury Interiors, view 8"
+  },
+  "mulberry-vine-09": {
+    "source": "Mulberry-Vine-8.jpg",
+    "width": 420,
+    "height": 630,
+    "alt": "Mulberry & Vine, restaurant and hospitality interior designed by RDI Luxury Interiors, view 9"
+  },
+  "murrays-cheese-01": {
+    "source": "Murrays-Cheese-1.jpg",
+    "width": 1000,
+    "height": 1500,
+    "alt": "Murray's Cheese, restaurant and hospitality interior designed by RDI Luxury Interiors, view 1"
+  },
+  "murrays-cheese-02": {
+    "source": "Murrays-Cheese-2.jpg",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Murray's Cheese, restaurant and hospitality interior designed by RDI Luxury Interiors, view 2"
+  },
+  "murrays-cheese-03": {
+    "source": "Murrays-Cheese-3.jpg",
+    "width": 1335,
+    "height": 2000,
+    "alt": "Murray's Cheese, restaurant and hospitality interior designed by RDI Luxury Interiors, view 3"
+  },
+  "murrays-cheese-04": {
+    "source": "Murrays-Cheese-4.jpg",
+    "width": 1600,
+    "height": 1068,
+    "alt": "Murray's Cheese, restaurant and hospitality interior designed by RDI Luxury Interiors, view 4"
+  },
+  "murrays-cheese-05": {
+    "source": "Murrays-Cheese-5.jpeg",
+    "width": 869,
+    "height": 580,
+    "alt": "Retail cheese cases and shelving at Murray's Cheese"
+  },
+  "murrays-cheese-06": {
+    "source": "Murrays-Cheese-6.jpg",
+    "width": 750,
+    "height": 563,
+    "alt": "Bar seating with teal steel shelving and hanging glassware at Murray's Cheese",
+    "hero": true
+  },
+  "murrays-cheese-07": {
+    "source": "Murrays-Cheese-7.jpg",
+    "width": 512,
+    "height": 512,
+    "alt": "Murray's Cheese, restaurant and hospitality interior designed by RDI Luxury Interiors, view 7"
+  },
+  "murrays-cheese-08": {
+    "source": "Murrays-Cheese-8.jpg",
+    "width": 720,
+    "height": 720,
+    "alt": "Dining tables against the aubergine plaster wall at Murray's Cheese"
+  },
+  "murrays-cheese-09": {
+    "source": "Murrays-Cheese-9.jpg",
+    "width": 720,
+    "height": 720,
+    "alt": "Murray's Cheese, restaurant and hospitality interior designed by RDI Luxury Interiors, view 9"
+  },
+  "murrays-cheese-10": {
+    "source": "Murrays-Cheese-10.webp",
+    "width": 1335,
+    "height": 2000,
+    "alt": "Murray's Cheese, restaurant and hospitality interior designed by RDI Luxury Interiors, view 10"
+  },
+  "murrays-cheese-11": {
+    "source": "Murrays-Cheese-11.webp",
+    "width": 1335,
+    "height": 2000,
+    "alt": "Murray's Cheese, restaurant and hospitality interior designed by RDI Luxury Interiors, view 11"
+  },
+  "oiji-01": {
+    "source": "Oiji-3-scaled.jpeg",
+    "width": 1600,
+    "height": 2400,
+    "alt": "Bar seating with marble counter and amber back-bar light at Oiji"
+  },
+  "oiji-02": {
+    "source": "Oiji-7-scaled.jpeg",
+    "width": 1600,
+    "height": 2152,
+    "alt": "Lantern pendants over oxblood leather banquettes at Oiji",
+    "hero": true
+  },
+  "oiji-03": {
+    "source": "Oiji-8-scaled.jpeg",
+    "width": 1600,
+    "height": 2335,
+    "alt": "Oiji, restaurant and hospitality interior designed by RDI Luxury Interiors, view 3"
+  },
+  "oiji-mi-nyc-01": {
+    "source": "Oiji-Mi-NYC-scaled.jpeg",
+    "width": 1600,
+    "height": 2159,
+    "alt": "Oiji Mi NYC, restaurant and hospitality interior designed by RDI Luxury Interiors, view 1"
+  },
+  "oiji-mi-nyc-02": {
+    "source": "Oiji-Mi-NYC-1-scaled.jpeg",
+    "width": 1600,
+    "height": 2400,
+    "alt": "The marble bar at Oiji Mi with green-tiled front and brass shelving, New York",
+    "hero": true
+  },
+  "oiji-mi-nyc-03": {
+    "source": "Oiji-Mi-NYC-2.jpeg",
+    "width": 1600,
+    "height": 1075,
+    "alt": "Oiji Mi NYC, restaurant and hospitality interior designed by RDI Luxury Interiors, view 3"
+  },
+  "oiji-mi-nyc-04": {
+    "source": "Oiji-Mi-NYC-3.jpeg",
+    "width": 1600,
+    "height": 1182,
+    "alt": "Bottle display and velvet bar stools beneath the vaulted ceiling at Oiji Mi, New York"
+  },
+  "oiji-mi-nyc-05": {
+    "source": "Oiji-Mi-NYC-4.jpeg",
+    "width": 1600,
+    "height": 1095,
+    "alt": "Oiji Mi NYC, restaurant and hospitality interior designed by RDI Luxury Interiors, view 5"
+  },
+  "oiji-mi-nyc-06": {
+    "source": "Oiji-Mi-NYC-5.jpeg",
+    "width": 1465,
+    "height": 2048,
+    "alt": "Silk lantern above a velvet booth in the dining room of Oiji Mi, New York"
+  },
+  "ongi-broadway-01": {
+    "source": "ONGI-B.jpg",
+    "width": 1000,
+    "height": 1500,
+    "alt": "Backlit vessel artwork over pampas grass at the entry of ONGI Broadway",
+    "hero": true
+  },
+  "ongi-broadway-02": {
+    "source": "ONGI-Broadway-RDI-Luxury-Interiors.jpg",
+    "width": 1500,
+    "height": 1022,
+    "alt": "Communal oak tables and black steel stools under the slatted ceiling at ONGI Broadway"
+  },
+  "ongi-broadway-03": {
+    "source": "ONGI-Broadway-RDI-Luxury.jpg",
+    "width": 1500,
+    "height": 991,
+    "alt": "ONGI Broadway, restaurant and hospitality interior designed by RDI Luxury Interiors, view 3"
+  },
+  "ongi-broadway-04": {
+    "source": "ONGI-Broadway-RDI.jpg",
+    "width": 1500,
+    "height": 1000,
+    "alt": "ONGI Broadway, restaurant and hospitality interior designed by RDI Luxury Interiors, view 4"
+  },
+  "ongi-broadway-05": {
+    "source": "ONGI-RDI-Luxury-Interiors.jpg",
+    "width": 1500,
+    "height": 1022,
+    "alt": "ONGI Broadway, restaurant and hospitality interior designed by RDI Luxury Interiors, view 5"
+  },
+  "ongi-broadway-06": {
+    "source": "Ongi-Br.jpg",
+    "width": 1000,
+    "height": 1500,
+    "alt": "ONGI Broadway, restaurant and hospitality interior designed by RDI Luxury Interiors, view 6"
+  },
+  "ongi-broadway-07": {
+    "source": "Ongi-Broadway.jpg",
+    "width": 1000,
+    "height": 1500,
+    "alt": "ONGI Broadway, restaurant and hospitality interior designed by RDI Luxury Interiors, view 7"
+  },
+  "ongi-broadway-08": {
+    "source": "Ongi-2-scaled.jpg",
+    "width": 1600,
+    "height": 2133,
+    "alt": "ONGI Broadway, restaurant and hospitality interior designed by RDI Luxury Interiors, view 8"
+  },
+  "ongi-broadway-09": {
+    "source": "Ongi-3.jpg",
+    "width": 1410,
+    "height": 1536,
+    "alt": "Window banquette with fluted timber base and boucle cushion at ONGI Broadway"
+  },
+  "ongi-broadway-10": {
+    "source": "Ongi-7.jpg",
+    "width": 1000,
+    "height": 1500,
+    "alt": "ONGI Broadway, restaurant and hospitality interior designed by RDI Luxury Interiors, view 10"
+  },
+  "sea-lab-01": {
+    "source": "Sea-Lab-1.jpg",
+    "width": 1600,
+    "height": 1066,
+    "alt": "Teal tile, olive banquettes and exposed brick in the dining room at Sea Lab",
+    "hero": true
+  },
+  "sea-lab-02": {
+    "source": "Sea-Lab-2.jpg",
+    "width": 1000,
+    "height": 667,
+    "alt": "Sea Lab, restaurant and hospitality interior designed by RDI Luxury Interiors, view 2"
+  },
+  "sea-lab-03": {
+    "source": "Sea-Lab-3.jpg",
+    "width": 752,
+    "height": 1000,
+    "alt": "Sea Lab, restaurant and hospitality interior designed by RDI Luxury Interiors, view 3"
+  },
+  "sea-lab-04": {
+    "source": "Sea-Lab-4.jpg",
+    "width": 1600,
+    "height": 900,
+    "alt": "Rattan pendants over the timber bar at Sea Lab"
+  },
+  "sea-lab-05": {
+    "source": "Sea-Lab-6.jpg",
+    "width": 1600,
+    "height": 1066,
+    "alt": "Sea Lab, restaurant and hospitality interior designed by RDI Luxury Interiors, view 5"
+  },
+  "sea-lab-06": {
+    "source": "Sea-Lab-8.jpg",
+    "width": 1600,
+    "height": 1066,
+    "alt": "Sea Lab, restaurant and hospitality interior designed by RDI Luxury Interiors, view 6"
+  },
+  "sea-lab-07": {
+    "source": "Sea-Lab-9.jpg",
+    "width": 1600,
+    "height": 1066,
+    "alt": "Sea Lab, restaurant and hospitality interior designed by RDI Luxury Interiors, view 7"
+  },
+  "sea-lab-08": {
+    "source": "Sea-Lab-10.jpg",
+    "width": 1600,
+    "height": 1066,
+    "alt": "Sea Lab, restaurant and hospitality interior designed by RDI Luxury Interiors, view 8"
+  },
+  "sushiritto-01": {
+    "source": "Sushiritto-RDI.jpg",
+    "width": 1000,
+    "height": 666,
+    "alt": "Sushiritto, restaurant and hospitality interior designed by RDI Luxury Interiors, view 1"
+  },
+  "sushiritto-02": {
+    "source": "Sushiritto-1.jpg",
+    "width": 1600,
+    "height": 1036,
+    "alt": "Dining room at Sushiritto with timber-clad walls, navy cafe chairs and hexagonal mosaic flooring",
+    "hero": true
+  },
+  "sushiritto-03": {
+    "source": "Sushiritto-2.jpg",
+    "width": 1000,
+    "height": 666,
+    "alt": "Sushiritto, restaurant and hospitality interior designed by RDI Luxury Interiors, view 3"
+  },
+  "sushiritto-04": {
+    "source": "Sushiritto-3.jpg",
+    "width": 1000,
+    "height": 666,
+    "alt": "Sushiritto, restaurant and hospitality interior designed by RDI Luxury Interiors, view 4"
+  },
+  "sushiritto-05": {
+    "source": "Sushiritto-4.jpg",
+    "width": 1000,
+    "height": 666,
+    "alt": "Backlit Sushiritto logo above the service counter with bar seating"
+  },
+  "sushiritto-06": {
+    "source": "Sushiritto-5.jpeg",
+    "width": 1600,
+    "height": 1200,
+    "alt": "Sushiritto, restaurant and hospitality interior designed by RDI Luxury Interiors, view 6"
+  },
+  "sushiritto-07": {
+    "source": "Sushiritto-6.jpg",
+    "width": 1000,
+    "height": 1920,
+    "alt": "Sushiritto storefront with white frontage and window seating"
+  },
+  "sushiritto-08": {
+    "source": "Sushiritto-7.jpg",
+    "width": 1000,
+    "height": 1551,
+    "alt": "Sushiritto, restaurant and hospitality interior designed by RDI Luxury Interiors, view 8"
+  },
+  "sushiritto-09": {
+    "source": "Sushiritto-8.jpg",
+    "width": 1600,
+    "height": 1415,
+    "alt": "Sushiritto, restaurant and hospitality interior designed by RDI Luxury Interiors, view 9"
+  },
+  "sushiritto-10": {
+    "source": "Sushiritto-9.jpg",
+    "width": 1600,
+    "height": 1104,
+    "alt": "Sushiritto, restaurant and hospitality interior designed by RDI Luxury Interiors, view 10"
+  },
+  "sushiritto-nyc-01": {
+    "source": "Sushiritto-NYC.jpeg",
+    "width": 1600,
+    "height": 1200,
+    "alt": "Sushiritto NYC storefront with guests at the window counter"
+  },
+  "sushiritto-nyc-02": {
+    "source": "Sushiritto-NYC-2.jpg",
+    "width": 1600,
+    "height": 1036,
+    "alt": "Sushiritto NYC, restaurant and hospitality interior designed by RDI Luxury Interiors, view 2"
+  },
+  "sushiritto-nyc-03": {
+    "source": "Sushiritto-nyc-3.jpg",
+    "width": 1600,
+    "height": 1104,
+    "alt": "Sushiritto NYC, restaurant and hospitality interior designed by RDI Luxury Interiors, view 3"
+  },
+  "sushiritto-nyc-04": {
+    "source": "Sushiritto-NYC-4.jpg",
+    "width": 1000,
+    "height": 666,
+    "alt": "Sushiritto NYC, restaurant and hospitality interior designed by RDI Luxury Interiors, view 4"
+  },
+  "sushiritto-nyc-05": {
+    "source": "Sushiritto-NYC-5.jpg",
+    "width": 1000,
+    "height": 666,
+    "alt": "High tables and timber slat ceiling panels at Sushiritto NYC",
+    "hero": true
+  },
+  "sushiritto-nyc-06": {
+    "source": "Sushiritto-NYC-6.jpg",
+    "width": 1000,
+    "height": 666,
+    "alt": "Sushiritto NYC, restaurant and hospitality interior designed by RDI Luxury Interiors, view 6"
+  },
+  "arabica-01": {
+    "source": "Arabica-NY-Dumbo-RDI-Luxury-Interiors.jpg",
+    "width": 1600,
+    "height": 1067,
+    "alt": "The finished % Arabica cafe with white oak floors and a long white counter",
+    "hero": true
+  },
+  "arabica-02": {
+    "source": "Arabica-1.webp",
+    "width": 959,
+    "height": 641,
+    "alt": "Arabica, restaurant and hospitality interior designed by RDI Luxury Interiors, view 2"
+  },
+  "arabica-03": {
+    "source": "Arabica-2-scaled.jpg",
+    "width": 1600,
+    "height": 900,
+    "alt": "The bare shell before the % Arabica fit-out began"
+  },
+  "arabica-04": {
+    "source": "Arabica-3-scaled.jpg",
+    "width": 1600,
+    "height": 900,
+    "alt": "Arabica, restaurant and hospitality interior designed by RDI Luxury Interiors, view 4",
+    "hidden": true
+  },
+  "arabica-05": {
+    "source": "Arabica-4-scaled.jpg",
+    "width": 1600,
+    "height": 900,
+    "alt": "Arabica, restaurant and hospitality interior designed by RDI Luxury Interiors, view 5",
+    "hidden": true
+  },
+  "arabica-06": {
+    "source": "Arabica-5-scaled.jpg",
+    "width": 1600,
+    "height": 900,
+    "alt": "Arabica, restaurant and hospitality interior designed by RDI Luxury Interiors, view 6"
+  },
+  "arabica-07": {
+    "source": "Arabica-6-scaled.jpg",
+    "width": 1600,
+    "height": 900,
+    "alt": "Arabica, restaurant and hospitality interior designed by RDI Luxury Interiors, view 7"
+  },
+  "arabica-08": {
+    "source": "Arabica-7-scaled.jpg",
+    "width": 1600,
+    "height": 900,
+    "alt": "Arabica, restaurant and hospitality interior designed by RDI Luxury Interiors, view 8"
+  },
+  "arabica-09": {
+    "source": "Arabica-8-scaled.jpg",
+    "width": 1600,
+    "height": 900,
+    "alt": "Arabica, restaurant and hospitality interior designed by RDI Luxury Interiors, view 9"
+  },
+  "arabica-10": {
+    "source": "Arabica-9-scaled.jpg",
+    "width": 1600,
+    "height": 900,
+    "alt": "Arabica, restaurant and hospitality interior designed by RDI Luxury Interiors, view 10"
+  },
+  "arabica-11": {
+    "source": "Arabica-10.jpg",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Arabica, restaurant and hospitality interior designed by RDI Luxury Interiors, view 11"
+  },
+  "arabica-12": {
+    "source": "Arabica-11.jpg",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Arabica, restaurant and hospitality interior designed by RDI Luxury Interiors, view 12",
+    "hidden": true
+  },
+  "arabica-13": {
+    "source": "Arabica-12.jpg",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Arabica, restaurant and hospitality interior designed by RDI Luxury Interiors, view 13"
+  },
+  "dr-smood-01": {
+    "source": "Dr-Smood-1.jpeg",
+    "width": 1600,
+    "height": 1590,
+    "alt": "Dr Smood, restaurant and hospitality interior designed by RDI Luxury Interiors, view 1"
+  },
+  "dr-smood-02": {
+    "source": "Dr-Smood-2.jpg",
+    "width": 1000,
+    "height": 750,
+    "alt": "Dr Smood, restaurant and hospitality interior designed by RDI Luxury Interiors, view 2"
+  },
+  "dr-smood-03": {
+    "source": "Dr-Smood-3.jpg",
+    "width": 750,
+    "height": 1000,
+    "alt": "Dr Smood, restaurant and hospitality interior designed by RDI Luxury Interiors, view 3"
+  },
+  "dr-smood-04": {
+    "source": "Dr-Smood-4.jpg",
+    "width": 1000,
+    "height": 562,
+    "alt": "Dr Smood, restaurant and hospitality interior designed by RDI Luxury Interiors, view 4"
+  },
+  "dr-smood-05": {
+    "source": "Dr-Smood-5.jpg",
+    "width": 1000,
+    "height": 750,
+    "alt": "Corner storefront of Dr Smood in black steel and glass"
+  },
+  "dr-smood-06": {
+    "source": "Dr-Smood-6.jpg",
+    "width": 1000,
+    "height": 750,
+    "alt": "Dr Smood, restaurant and hospitality interior designed by RDI Luxury Interiors, view 6"
+  },
+  "dr-smood-07": {
+    "source": "Dr-Smood-7.jpg",
+    "width": 750,
+    "height": 1000,
+    "alt": "Arabescato marble counter and cafe stools at Dr Smood",
+    "hero": true
+  },
+  "dr-smood-08": {
+    "source": "Dr-Smood-8.jpg",
+    "width": 750,
+    "height": 1000,
+    "alt": "Dr Smood, restaurant and hospitality interior designed by RDI Luxury Interiors, view 8"
+  },
+  "oath-pizza-01": {
+    "source": "Oath-Pizza-1.jpg",
+    "width": 1000,
+    "height": 750,
+    "alt": "Oath Pizza, restaurant and hospitality interior designed by RDI Luxury Interiors, view 1"
+  },
+  "oath-pizza-02": {
+    "source": "Oath-Pizza-2.jpg",
+    "width": 750,
+    "height": 1000,
+    "alt": "Oath Pizza, restaurant and hospitality interior designed by RDI Luxury Interiors, view 2"
+  },
+  "oath-pizza-03": {
+    "source": "Oath-Pizza-3.jpg",
+    "width": 750,
+    "height": 1000,
+    "alt": "Oath Pizza, restaurant and hospitality interior designed by RDI Luxury Interiors, view 3"
+  },
+  "oath-pizza-04": {
+    "source": "Oath-Pizza-4.jpg",
+    "width": 1000,
+    "height": 562,
+    "alt": "Dining room at Oath Pizza with menu wall and greenery cases",
+    "hero": true
+  },
+  "oath-pizza-05": {
+    "source": "Oath-Pizza-5.jpg",
+    "width": 1000,
+    "height": 562,
+    "alt": "Oath Pizza, restaurant and hospitality interior designed by RDI Luxury Interiors, view 5"
+  },
+  "salad-box-01": {
+    "source": "Salad-Box-RDI-Luxury-Interiors.jpg",
+    "width": 1000,
+    "height": 666,
+    "alt": "Salad Box, restaurant and hospitality interior designed by RDI Luxury Interiors, view 1"
+  },
+  "salad-box-02": {
+    "source": "Salad-Box-1.jpg",
+    "width": 1000,
+    "height": 666,
+    "alt": "Salad Box, restaurant and hospitality interior designed by RDI Luxury Interiors, view 2"
+  },
+  "salad-box-03": {
+    "source": "Salad-Box-2.jpg",
+    "width": 1000,
+    "height": 666,
+    "alt": "Oak tables and a living plant wall at Salad Box",
+    "hero": true
+  },
+  "salad-box-04": {
+    "source": "Salad-Box-3.jpg",
+    "width": 1000,
+    "height": 666,
+    "alt": "Salad Box, restaurant and hospitality interior designed by RDI Luxury Interiors, view 4"
+  },
+  "salad-box-05": {
+    "source": "Salad-Box-4.jpg",
+    "width": 1000,
+    "height": 750,
+    "alt": "Salad Box, restaurant and hospitality interior designed by RDI Luxury Interiors, view 5"
+  },
+  "salad-box-06": {
+    "source": "Salad-Box-5.jpg",
+    "width": 1000,
+    "height": 666,
+    "alt": "Salad Box, restaurant and hospitality interior designed by RDI Luxury Interiors, view 6"
+  },
+  "salad-box-07": {
+    "source": "Salad-Box-6.jpg",
+    "width": 1000,
+    "height": 666,
+    "alt": "Salad Box, restaurant and hospitality interior designed by RDI Luxury Interiors, view 7"
+  },
+  "salad-box-08": {
+    "source": "Salad-Box-7.jpg",
+    "width": 750,
+    "height": 1000,
+    "alt": "Salad Box, restaurant and hospitality interior designed by RDI Luxury Interiors, view 8"
+  },
+  "jungsik-01": {
+    "source": "Jungsik-RDI-Luxury-Interiors.jpg",
+    "width": 1364,
+    "height": 908,
+    "alt": "White-clothed tables and leather chairs in the copper-panelled dining room at Jungsik",
+    "hero": true
+  },
+  "veggie-grill-01": {
+    "source": "Veggie-Grill-RDI.jpg",
+    "width": 1536,
+    "height": 1025,
+    "alt": "Banquette seating, globe pendants and botanical artwork at Veggie Grill",
+    "hero": true
+  }
+}
