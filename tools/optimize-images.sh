@@ -38,7 +38,7 @@ for src in "$DIR"/*.jpg "$DIR"/*.jpeg "$DIR"/*.png; do
   stem="${base%.*}"
   # Skip files we generated ourselves (foo-800.jpg) so we only process originals.
   [[ "$stem" =~ -(400|800|1200|1600)$ ]] && continue
-  [[ "$stem" == icon-* || "$stem" == apple-touch-icon ]] && continue
+  [[ "$stem" == icon-* || "$stem" == apple-touch-icon || "$stem" == logo-* || "$stem" == favicon-* ]] && continue
 
   src_w=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 "$src")
   for w in "${WIDTHS[@]}"; do

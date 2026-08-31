@@ -95,12 +95,13 @@ def stars(n=5, label="Rated 5 out of 5"):
     return (f'<span class="stars" role="img" aria-label="{e(label)}">' + STAR * n + "</span>")
 
 
-LOGO_SVG = '''<svg viewBox="0 0 64 64" role="img" aria-label="RDI Luxury Interiors monogram" focusable="false">
-      <circle cx="32" cy="32" r="30.5" fill="none" stroke="#b9945a" stroke-width="1"/>
-      <circle cx="32" cy="32" r="25.5" fill="none" stroke="#b9945a" stroke-width="0.5" opacity="0.5"/>
-      <text x="32" y="40.5" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif"
-            font-size="21" letter-spacing="1.2" fill="#f4efe6">RDI</text>
-    </svg>'''
+def logo_img(depth):
+    """The studio's actual badge — gold RDI monogram on a black disc."""
+    base = rel(depth, "assets/images/")
+    return (f'<img class="brand__logo" src="{base}logo-mark.png" '
+            f'srcset="{base}logo-mark.png 96w, {base}logo-mark-2x.png 192w" '
+            f'sizes="(min-width: 60rem) 48px, 42px" width="96" height="96" '
+            f'alt="" decoding="async">')
 
 
 NAV = [
@@ -121,7 +122,7 @@ def header(current, depth):
 <header class="site-header">
   <div class="wrap--wide site-header__inner">
     <a class="brand" href="{rel(depth, 'index.html')}" aria-label="RDI Luxury Interiors — home">
-      {LOGO_SVG}
+      {logo_img(depth)}
       <span class="brand__text">
         <span class="brand__name">RDI Luxury Interiors</span>
         <span class="brand__tag">Champaign, Illinois</span>
@@ -150,7 +151,7 @@ def footer(depth):
     <div class="site-footer__grid">
       <div class="footer-brand">
         <a class="brand" href="{rel(depth, 'index.html')}" aria-label="RDI Luxury Interiors — home">
-          {LOGO_SVG}
+          {logo_img(depth)}
           <span class="brand__text">
             <span class="brand__name">RDI Luxury Interiors</span>
             <span class="brand__tag">Est. Champaign, IL</span>
@@ -638,7 +639,7 @@ def local_business_schema():
         "telephone": PHONE_E164,
         "email": EMAIL,
         "image": f"{SITE}/assets/images/og-default.jpg",
-        "logo": f"{SITE}/assets/images/logo.svg",
+        "logo": f"{SITE}/assets/images/icon-512.png",
         "priceRange": "$$$",
         "slogan": TAGLINE,
         "founder": {"@type": "Person", "name": "Richard"},
@@ -752,7 +753,7 @@ def page(*, path, title, description, body, depth=0, current="index.html",
 <meta name="theme-color" content="#14110d">
 <meta name="format-detection" content="telephone=no">
 
-<link rel="icon" href="{a('assets/images/favicon.svg')}" type="image/svg+xml">
+<link rel="icon" href="{a('assets/images/favicon-48.png')}" type="image/png" sizes="48x48">
 <link rel="icon" href="{a('favicon.ico')}" sizes="any">
 <link rel="apple-touch-icon" href="{a('assets/images/apple-touch-icon.png')}">
 <link rel="manifest" href="{a('site.webmanifest')}">
@@ -1649,8 +1650,8 @@ def main():
         "background_color": "#14110d",
         "theme_color": "#14110d",
         "icons": [
-            {"src": "/assets/images/favicon.svg", "sizes": "any", "type": "image/svg+xml"},
-            {"src": "/assets/images/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
+            {"src": "/assets/images/icon-192.png", "sizes": "192x192", "type": "image/png"},
+            {"src": "/assets/images/icon-512.png", "sizes": "512x512", "type": "image/png"},
         ],
     }, indent=2) + "\n", encoding="utf-8")
 

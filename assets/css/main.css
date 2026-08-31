@@ -182,7 +182,7 @@ section { padding-block: var(--section-y); }
   padding-block: clamp(0.9rem, 2vw, 1.35rem);
 }
 .brand { display: inline-flex; align-items: center; gap: 0.9rem; text-decoration: none; }
-.brand svg { width: clamp(2.4rem, 5vw, 3rem); height: auto; flex: none; }
+.brand__logo { width: clamp(2.4rem, 5vw, 3rem); height: auto; flex: none; }
 .brand__text { display: flex; flex-direction: column; gap: 0.25rem; line-height: 1.15; }
 .brand__name {
   font-family: var(--serif); font-size: clamp(1.05rem, 2.2vw, 1.35rem);
