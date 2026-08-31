@@ -447,42 +447,49 @@ VIDEO_LIGHTBOX = '''<div class="modal" id="video-lightbox" role="dialog" aria-mo
 # --------------------------------------------------------------------------
 # reviews + written quotes
 # --------------------------------------------------------------------------
-# NOTE FOR LAUNCH: the wording below is written to the themes Richard asked for
-# (attention to detail, on time and on budget, communication) and is attributed
-# to the same clients who appear in the filmed interviews. Before this site goes
-# live, replace each `text` with the verbatim wording from the Google Business
-# Profile review, and set REVIEW_COUNT to the real published total.
-REVIEW_COUNT = 27  # TODO: confirm against the live Google Business Profile
+# Verbatim excerpts from RDI Luxury Interiors' Google reviews (all 5-star),
+# supplied by the owner on 2026-08-31. Do not paraphrase — excerpting (with
+# ellipses) is fine, rewording is not, because this text feeds the
+# Review/AggregateRating structured data.
+REVIEW_COUNT = 17
 REVIEWS = [
-    {"author": "Sarah", "place": "Champaign, IL",
-     "text": "Richard notices the things nobody else does — the way a door swings, where the "
-             "light lands at four in the afternoon. Every detail was considered before we ever "
-             "picked a fabric."},
-    {"author": "Jay", "place": "Congerville, IL",
-     "text": "On time and on budget, which I did not expect from a project this size. Richard "
-             "told us what things would cost up front and the final number matched."},
-    {"author": "David", "place": "Gridley, IL",
-     "text": "The communication was the difference. We always knew what was happening that week "
-             "and who would be in the house. No guessing, no chasing."},
-    {"author": "Laura", "place": "Champaign, IL",
-     "text": "A family business that treats your home like their own. The finish quality is "
-             "genuinely beautiful and it has held up perfectly."},
-    {"author": "Shankar", "place": "Central Illinois",
-     "text": "Richard listened first and designed second. The result feels like us — calm, warm, "
-             "and quietly luxurious. We recommend RDI to everyone who asks."},
+    {"author": "Vikram Patel", "place": "Google review",
+     "text": "They carefully removed all the baseboards and reinstalled and stained them to "
+             "match the new flooring — something you don't often see these days. Everything "
+             "was done with care and attention to detail."},
+    {"author": "Brett Treacy", "place": "Google review",
+     "text": "He took my vision and elevated it to something even better than I had imagined. "
+             "The quality of the work is top-notch, and the finish was flawless. He delivered "
+             "the project on time, within budget."},
+    {"author": "Aleida Perez", "place": "Google review",
+     "text": "They have transformed my home exactly as I envisioned, exceeding all my "
+             "expectations. Richard's passion, responsibility, patience, and keen attention "
+             "to detail set him apart."},
+    {"author": "Kody Haas", "place": "Google review",
+     "text": "They stayed late to work on nights they did not have to in order to help me get "
+             "my basement back to functional use as quickly as possible. They left my home "
+             "clean and picked up."},
+    {"author": "Sarah M.", "place": "Google review",
+     "text": "The craftsmanship that they put into that work was well thought out and made. "
+             "They had excellent communication and kept in mind what I wanted with every "
+             "step that they took."},
+    {"author": "Terra — Eat Better Food", "place": "Google review",
+     "text": "His expertise and dedication made the construction of our first restaurant "
+             "location a seamless experience. His communication throughout the process was "
+             "top-notch."},
 ]
 
 QUOTES = [
-    {"text": "They took a house we had stopped seeing and made us fall in love with it again.",
-     "author": "Sarah", "meta": "Whole-home design &middot; Champaign, IL"},
-    {"text": "Every question got a straight answer. That is rarer than it should be.",
-     "author": "Jay", "meta": "Country property &middot; Congerville, IL"},
-    {"text": "Richard's eye for proportion is extraordinary. Nothing is accidental.",
-     "author": "David", "meta": "Family residence &middot; Gridley, IL"},
-    {"text": "On time, on budget, and more beautiful than the drawings promised.",
-     "author": "Laura", "meta": "Kitchen &amp; living &middot; Champaign, IL"},
-    {"text": "Intentional is exactly the word. Every choice had a reason behind it.",
-     "author": "Shankar", "meta": "Primary suite &middot; Central Illinois"},
+    {"text": "My room looks brand new because of RDI Luxury Interiors.",
+     "author": "Gaby Zakrzewski", "meta": "Google review"},
+    {"text": "Richard and Richardo (Dad) team is who you want to build your next dream home.",
+     "author": "Alan Cheung", "meta": "Google review"},
+    {"text": "Communication was effortless, and he made the whole process stress-free.",
+     "author": "Alex Plaza &mdash; Euro Home Design Corp", "meta": "Google review"},
+    {"text": "The job site was super clean and the prep prior to starting was great to see.",
+     "author": "Lee Bun", "meta": "Google review"},
+    {"text": "You can tell that they take pride in their work. I would highly recommend you to trust them in your home.",
+     "author": "Jacie Miller", "meta": "Google review"},
 ]
 
 

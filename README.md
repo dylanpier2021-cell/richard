@@ -88,13 +88,12 @@ works but the downloader above is the primary path.
 - **Before photos.** The before/after sliders use desaturated placeholder pairs
   (`ba-*-before` / `ba-*-after`). Drop in real pre-renovation shots under those
   names and re-run `./tools/optimize-images.sh`.
-- **Google reviews.** The five review cards in `tools/build_site.py` (`REVIEWS`)
-  are written to the themes you asked for — attention to detail, on time and on
-  budget, communication — and attributed to the filmed-interview clients. **They
-  are not verbatim Google reviews.** Before launch, paste the real review text
-  and set `REVIEW_COUNT` to the true published total, then rebuild. The same
-  values feed the `Review` / `AggregateRating` JSON-LD, so shipping invented
-  wording there would be misrepresenting review data to search engines.
+- **Google reviews — DONE.** The review cards and quote slider now carry
+  verbatim excerpts from the studio's real Google reviews (all 5-star,
+  `REVIEW_COUNT = 17`), and the same text feeds the `Review` /
+  `AggregateRating` JSON-LD. If new reviews come in, add excerpts to
+  `REVIEWS` in `tools/build_site.py` and bump the count — excerpt, never
+  paraphrase.
 
 ---
 

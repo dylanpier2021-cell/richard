@@ -59,10 +59,10 @@ Lighthouse target: 90+ everywhere (currently 93-98 perf, 100 a11y/BP/SEO).
    re-enable once the real video lands.
 3. All imagery is generated art, not photos — awaiting the download/ingest
    flow above.
-4. Review copy in `build_site.py` (`REVIEWS`, `REVIEW_COUNT`) is themed, not
-   verbatim Google reviews — it feeds Review/AggregateRating JSON-LD, so it
-   must be replaced with real text before launch. Never present the current
-   text as real reviews.
+4. ~~Review copy~~ — DONE: `REVIEWS`/`QUOTES` in `build_site.py` are verbatim
+   excerpts from the studio's real Google reviews (owner-supplied, all
+   5-star, count 17). Excerpt, never paraphrase — the text feeds
+   Review/AggregateRating JSON-LD.
 
 ## Facts (do not drift)
 
