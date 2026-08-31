@@ -4,18 +4,13 @@
 (function () {
   'use strict';
 
-  /* =====================================================================
-   * TODO — REPLACE BEFORE LAUNCH
-   * Paste the GoHighLevel inbound webhook URL here.
-   * GHL: Automation > Workflows > add an "Inbound Webhook" trigger, then copy
-   * the generated POST URL. It will look like:
-   *   https://services.leadconnectorhq.com/hooks/<location-id>/webhook-trigger/<uuid>
-   * Until this is a real URL, submissions are logged to the console and the
-   * visitor still sees the success state (so the page can be demoed safely).
-   * ===================================================================== */
-  var GHL_WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/REPLACE_ME/webhook-trigger/REPLACE_ME';
-
-  var IS_PLACEHOLDER = GHL_WEBHOOK_URL.indexOf('REPLACE_ME') !== -1;
+  /* Web3Forms delivery (https://web3forms.com). The access key identifies the
+   * destination inbox; it is public by design — Web3Forms keys are meant to
+   * ship in client-side code, spam is handled by the honeypot below. */
+  var WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+  var WEB3FORMS_ACCESS_KEY = '684e3b61-0d2d-46b9-aca1-7c875ced0965';
+  var EMAIL_SUBJECT = 'New Website Inquiry: RDI Luxury Interiors';
+  var EMAIL_FROM_NAME = 'RDI Website';
 
   var MESSAGES = {
     firstName: 'Please enter your first name.',
@@ -114,37 +109,45 @@
         return;
       }
 
-      // Honeypot: real visitors never fill this.
-      if (form.elements.company && form.elements.company.value) { succeed(); return; }
+      // Honeypot: real visitors never fill this. A bot that does gets the
+      // success screen locally AND is flagged to Web3Forms via botcheck.
+      var trapped = !!(form.elements.company && form.elements.company.value);
+      if (trapped) { succeed(); return; }
 
       say('');
       if (submit) { submit.setAttribute('aria-busy', 'true'); submit.disabled = true; }
 
-      var payload = {};
-      fields.forEach(function (input) { payload[input.name] = (input.value || '').trim(); });
-      payload.fullName = (payload.firstName + ' ' + payload.lastName).trim();
-      payload.source = 'rdiluxuryinteriors.com';
-      payload.pageUrl = window.location.href;
-      payload.pageTitle = document.title;
-      payload.submittedAt = new Date().toISOString();
+      var v = {};
+      fields.forEach(function (input) { v[input.name] = (input.value || '').trim(); });
 
-      if (IS_PLACEHOLDER) {
-        // No webhook wired yet — surface the payload for the developer and
-        // still show the visitor-facing success state.
-        console.info('[RDI lead form] GHL_WEBHOOK_URL is still a placeholder. Payload:', payload);
-        window.setTimeout(succeed, 500);
-        return;
-      }
+      // Field names double as the labels in the delivered email, so every
+      // answer reads clearly in the inbox.
+      var payload = {
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: EMAIL_SUBJECT,
+        from_name: EMAIL_FROM_NAME,
+        botcheck: '',
+        name: (v.firstName + ' ' + v.lastName).trim(),
+        email: v.email,
+        'Phone': v.phone,
+        'Project Type': v.projectType,
+        'City': v.city,
+        'Message': v.message,
+        'Submitted From': window.location.href
+      };
 
-      fetch(GHL_WEBHOOK_URL, {
+      fetch(WEB3FORMS_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       })
-        .then(function (res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          succeed();
-        })
+        .then(function (res) { return res.json().catch(function () { return {}; }).then(
+          function (data) {
+            if (!res.ok || data.success === false) {
+              throw new Error(data.message || ('HTTP ' + res.status));
+            }
+            succeed();
+          }); })
         .catch(function (err) {
           console.error('[RDI lead form]', err);
           if (submit) { submit.removeAttribute('aria-busy'); submit.disabled = false; }

@@ -12,29 +12,27 @@ to any static host (Netlify, Cloudflare Pages, S3 + CloudFront, or plain nginx).
 
 Four things are placeholders. Everything else is production-ready.
 
-### 1. GoHighLevel webhook URL — *required for the lead form to capture anything*
+### 1. ~~Form delivery~~ — DONE (Web3Forms)
 
-`assets/js/form.js`, line ~19:
+The lead form posts to Web3Forms (`assets/js/form.js`): subject "New Website
+Inquiry: RDI Luxury Interiors", from "RDI Website", honeypot + botcheck spam
+protection, every field labelled clearly in the delivered email. The browser
+path is fully verified against a mock; the build environment's egress proxy
+blocks `api.web3forms.com`, so confirm live delivery once from any normal
+machine:
 
-```js
-var GHL_WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/REPLACE_ME/webhook-trigger/REPLACE_ME';
-```
-
-In GHL: **Automation → Workflows → Inbound Webhook trigger**, copy the generated
-POST URL, and paste it in. Until then the form validates, shows the success
-state, and logs the payload to the browser console — so it demos safely but
-**captures nothing**. The posted JSON is:
-
-```json
-{ "firstName","lastName","phone","email","projectType","city","message",
-  "fullName","source","pageUrl","pageTitle","submittedAt" }
+```bash
+curl -X POST https://api.web3forms.com/submit -H "Content-Type: application/json" \
+  -d '{"access_key":"684e3b61-0d2d-46b9-aca1-7c875ced0965","subject":"New Website Inquiry: RDI Luxury Interiors","from_name":"RDI Website","name":"Delivery Test","email":"test@example.com","Message":"confirming delivery"}'
 ```
 
 ### 2. Welcome video — `assets/videos/welcome.mp4`
 
-Currently a 12-second branded placeholder card. Drop Richard's real welcome
-video in at the same path (H.264 MP4, `+faststart`, ideally under 15 MB) and it
-works immediately — no code change. To compress it:
+The modal is **currently disabled** (nothing pops up on load): flip
+`WELCOME_MODAL_ENABLED = True` in `tools/build_site.py` and rebuild to bring it
+back — markup, lightbox JS and the once-per-visitor localStorage logic are all
+still in place. Drop Richard's real video at the same path first (H.264 MP4,
+`+faststart`, ideally under 15 MB). To compress it:
 
 ```bash
 ffmpeg -i richard-welcome-master.mov -vf "scale='min(1920,iw)':-2,format=yuv420p" \

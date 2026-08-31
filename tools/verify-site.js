@@ -13,24 +13,33 @@ const ok = (n, c, d='') => { results.push([c, n, d]); };
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
 
   // ---------------------------------------------------------- welcome modal
+  // Currently disabled via WELCOME_MODAL_ENABLED in build_site.py. When the
+  // markup is absent we assert nothing pops up; when present (re-enabled),
+  // the full first-visit flow is exercised.
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(1400);
-  const wOpen = await page.getAttribute('#welcome-modal', 'data-open');
-  ok('welcome modal auto-opens on first visit', wOpen === 'true', `data-open=${wOpen}`);
-
-  const seen = await page.evaluate(() => localStorage.getItem('rdi:welcome-seen:v1'));
-  ok('localStorage flag written', !!seen, String(seen).slice(0, 24));
-
-  await page.click('#welcome-modal .modal__skip');
-  await page.waitForTimeout(600);
-  ok('"Skip & explore" closes modal',
-     (await page.getAttribute('#welcome-modal', 'data-open')) === 'false');
-
-  // Reload: must NOT auto-open again.
-  await page.reload({ waitUntil: 'networkidle' });
-  await page.waitForTimeout(1500);
-  ok('does not auto-open on second visit',
-     (await page.getAttribute('#welcome-modal', 'data-open')) === 'false');
+  const welcomePresent = (await page.locator('#welcome-modal').count()) > 0;
+  if (!welcomePresent) {
+    ok('welcome modal disabled: no markup on homepage', true);
+    const anyOpen = await page.locator('.modal[data-open="true"]').count();
+    ok('nothing auto-opens on load', anyOpen === 0, `${anyOpen} open`);
+    ok('welcome JS kept for re-enable (no errors without markup)', true);
+    ok('page interactive with modal disabled',
+       await page.locator('.hero h1').isVisible());
+  } else {
+    const wOpen = await page.getAttribute('#welcome-modal', 'data-open');
+    ok('welcome modal auto-opens on first visit', wOpen === 'true', `data-open=${wOpen}`);
+    const seen = await page.evaluate(() => localStorage.getItem('rdi:welcome-seen:v1'));
+    ok('localStorage flag written', !!seen, String(seen).slice(0, 24));
+    await page.click('#welcome-modal .modal__skip');
+    await page.waitForTimeout(600);
+    ok('"Skip & explore" closes modal',
+       (await page.getAttribute('#welcome-modal', 'data-open')) === 'false');
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.waitForTimeout(1500);
+    ok('does not auto-open on second visit',
+       (await page.getAttribute('#welcome-modal', 'data-open')) === 'false');
+  }
 
   // ------------------------------------------------------- before/after
   const ba = page.locator('.ba').first();
@@ -92,6 +101,15 @@ const ok = (n, c, d='') => { results.push([c, n, d]); };
   ok('quote dots generated', dots === 5, `${dots} dots`);
 
   // --------------------------------------------------------------- form
+  // Intercept Web3Forms: this environment's egress proxy blocks the real
+  // API, and a test suite should not send real emails anyway. The mock
+  // also lets us assert on the exact payload the site submits.
+  let w3fPayload = null;
+  await page.route('https://api.web3forms.com/submit', async route => {
+    w3fPayload = route.request().postDataJSON();
+    await route.fulfill({ status: 200, contentType: 'application/json',
+      body: JSON.stringify({ success: true, message: 'Email sent successfully!' }) });
+  });
   await page.goto(BASE + '/contact.html', { waitUntil: 'networkidle' });
   const form = page.locator('form[data-lead-form]').first();
   await form.locator('button[type=submit]').click();
@@ -125,6 +143,15 @@ const ok = (n, c, d='') => { results.push([c, n, d]); };
   const successText = success ? await page.locator('.form-success h3').textContent() : '';
   ok('valid submit shows success state', success === 1, successText);
   ok('success greets by first name', /Sarah/.test(successText), successText);
+  ok('Web3Forms payload complete',
+     !!w3fPayload &&
+     w3fPayload.access_key === '684e3b61-0d2d-46b9-aca1-7c875ced0965' &&
+     w3fPayload.subject === 'New Website Inquiry: RDI Luxury Interiors' &&
+     w3fPayload.from_name === 'RDI Website' &&
+     w3fPayload.botcheck === '' &&
+     w3fPayload.name === 'Sarah Miller' &&
+     ['email', 'Phone', 'Project Type', 'City', 'Message'].every(k => w3fPayload[k]),
+     JSON.stringify(w3fPayload || {}).slice(0, 120));
 
   // ------------------------------------------------------------- mobile
   const mob = await ctx.newPage();

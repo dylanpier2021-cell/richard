@@ -51,9 +51,12 @@ Lighthouse target: 90+ everywhere (currently 93-98 perf, 100 a11y/BP/SEO).
 
 ## Placeholders still standing (see README for detail)
 
-1. GHL webhook URL — `assets/js/form.js` (`REPLACE_ME`); form captures
-   nothing until set.
-2. `assets/videos/welcome.mp4` — 12s placeholder card.
+1. ~~Form webhook~~ — DONE: posts to Web3Forms (key in `assets/js/form.js`).
+   `api.web3forms.com` is egress-blocked here — tests mock it; never "fix" that
+   by removing the mock.
+2. `assets/videos/welcome.mp4` — 12s placeholder card. The welcome modal is
+   disabled via `WELCOME_MODAL_ENABLED` in `build_site.py`; flip to True to
+   re-enable once the real video lands.
 3. All imagery is generated art, not photos — awaiting the download/ingest
    flow above.
 4. Review copy in `build_site.py` (`REVIEWS`, `REVIEW_COUNT`) is themed, not

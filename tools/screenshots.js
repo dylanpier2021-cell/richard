@@ -10,7 +10,7 @@ const B = 'http://127.0.0.1:8099';
   };
   await go('/', 1700);
   await p.screenshot({ path: 'shots/01-welcome-modal.png' });
-  await p.click('.modal__skip'); await p.waitForTimeout(800);
+  await p.locator('.modal__skip').click().catch(()=>{}); await p.waitForTimeout(400);
   await p.screenshot({ path: 'shots/02-hero.png' });
   await at('#intro-heading','02b-intro.png');
   await at('#services-heading','02c-services.png');

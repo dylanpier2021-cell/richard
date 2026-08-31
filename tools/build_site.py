@@ -26,6 +26,9 @@ PHONE_E164 = "+12175120502"
 EMAIL = "info@rdiluxuryinteriors.com"
 CITIES = ["Champaign", "Bloomington", "Decatur", "Mattoon", "Danville", "Kankakee"]
 TAGLINE = "Timeless Elegance, Crafted for You."
+# Welcome video modal: disabled until Richard's real welcome video is ready.
+# Flip to True and rebuild — the markup, JS and localStorage logic all remain.
+WELCOME_MODAL_ENABLED = False
 YEAR = 2026
 
 SOCIALS = [
@@ -1104,6 +1107,15 @@ def build_home():
 </div>
 
 {VIDEO_LIGHTBOX}'''
+
+    if not WELCOME_MODAL_ENABLED:
+        # Strip the modal markup; its trigger logic in video.js is guarded by
+        # the element's existence, so nothing auto-opens and nothing errors.
+        import re as _re
+        body = _re.sub(
+            r'<div class="modal" id="welcome-modal".*?</div>\s*</div>\s*</div>\n',
+            '', body, flags=_re.S)
+        assert 'welcome-modal' not in body, "welcome modal strip failed"
 
     return page(
         path="index.html", current="index.html", depth=0, body=body,
