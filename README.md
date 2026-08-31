@@ -97,6 +97,22 @@ works but the downloader above is the primary path.
 
 ---
 
+## Deploying to Vercel
+
+The repo is Vercel-ready (`vercel.json` carries the cache and security
+headers; no build step is needed — the HTML in the repo root is the site).
+Deploying could not be done from the build environment (`api.vercel.com` is
+blocked by its egress policy), so connect it once from a browser:
+
+1. Go to [vercel.com/new](https://vercel.com/new) and import
+   `dylanpier2021-cell/richard` from GitHub.
+2. Framework preset: **Other**. Build command: **none**. Output directory: **`./`**.
+3. Under the project's Git settings, set the production branch to
+   `claude/rdi-luxury-interiors-site-6mguna` (or merge to main first).
+
+Every push then deploys automatically. Alternatively, from your machine:
+`npx vercel --prod` in the repo root.
+
 ## Structure
 
 ```

@@ -1068,7 +1068,7 @@ def build_home():
 
 <section aria-labelledby="intro-heading">
   <div class="wrap split">
-    <div class="split__media reveal">{picture('richard-portrait', sizes="(min-width:60rem) 32rem, 100vw", width=1200)}</div>
+    <div class="split__media reveal">{picture('bom-03', sizes="(min-width:60rem) 32rem, 100vw", width=1200)}</div>
     <div class="stack reveal">
       <p class="eyebrow">Our Philosophy</p>
       <h2 id="intro-heading">Intentional luxury, <em>never decoration for its own sake.</em></h2>
@@ -1149,7 +1149,7 @@ def build_home():
         <path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
     <video class="modal__video" controls playsinline preload="none"
-           poster="assets/images/hero-detail-brass.jpg">
+           poster="assets/images/bom-01.jpg">
       <source src="assets/videos/welcome.mp4" type="video/mp4">
       Your browser does not support embedded video.
     </video>
@@ -1213,7 +1213,7 @@ def build_about():
 
 <section aria-labelledby="richard-heading">
   <div class="wrap split split--media-right">
-    <div class="split__media reveal">{picture('richard-portrait', sizes="(min-width:60rem) 32rem, 100vw", width=1200)}</div>
+    <div class="split__media reveal">{picture('bom-03', sizes="(min-width:60rem) 32rem, 100vw", width=1200)}</div>
     <div class="stack reveal">
       <p class="eyebrow">The Founder</p>
       <h2 id="richard-heading">Richard</h2>
@@ -1244,7 +1244,7 @@ def build_about():
 
 <section aria-labelledby="studio-heading">
   <div class="wrap split">
-    <div class="split__media reveal">{picture('studio-champaign', sizes="(min-width:60rem) 32rem, 100vw", width=1200)}</div>
+    <div class="split__media reveal">{picture('ongi-broadway-09', sizes="(min-width:60rem) 32rem, 100vw", width=1200)}</div>
     <div class="stack reveal">
       <p class="eyebrow">The Studio</p>
       <h2 id="studio-heading">Champaign, by appointment</h2>
@@ -1559,7 +1559,7 @@ def build_contact():
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3c.3 2 1.5 3.4 3.5 3.6v2.6c-1.3.1-2.5-.3-3.6-1v5.6c0 4-2.8 6.4-6 6.2-2.8-.2-5-2.5-5-5.4 0-3.2 2.7-5.7 6-5.2v2.8c-1.7-.5-3.2.6-3.2 2.3 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.5-1.1 2.5-3V3z"/></svg></a>
       </div>
     </div>
-    <div class="split__media reveal">{picture('studio-champaign', sizes="(min-width:60rem) 32rem, 100vw", width=1200)}</div>
+    <div class="split__media reveal">{picture('ongi-broadway-09', sizes="(min-width:60rem) 32rem, 100vw", width=1200)}</div>
   </div>
 </section>
 

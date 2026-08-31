@@ -253,9 +253,11 @@ def main():
             save_variants(img, slug, widths)
             made += 1
 
-    # Open Graph card, 1200x630.
-    og = compose("og-default", "16:9", 1200).crop((0, 0, 1200, 630))
-    og.save(OUT / "og-default.jpg", "JPEG", quality=86, optimize=True, progressive=True)
+    # Open Graph card, 1200x630 — only when no real one exists: og-default.jpg
+    # is now a crop of real project photography and must not be clobbered.
+    if not (OUT / "og-default.jpg").exists():
+        og = compose("og-default", "16:9", 1200).crop((0, 0, 1200, 630))
+        og.save(OUT / "og-default.jpg", "JPEG", quality=86, optimize=True, progressive=True)
 
     print(f"generated {made} image slots")
 
