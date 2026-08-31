@@ -13,7 +13,7 @@ on every run, so edits stick).
 Usage:  python3 tools/ingest-projects.py [--cap N] [--no-build]
 """
 import json, pathlib, re, subprocess, sys
-from PIL import Image
+from PIL import Image, ImageOps
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 INVENTORY = ROOT / "tools" / "photo-inventory.json"
@@ -70,6 +70,9 @@ def main():
             dest = OUT / f"{out_slug}.jpg"
             try:
                 im = Image.open(src)
+                # Bake in EXIF orientation before stripping metadata — camera
+                # originals otherwise land sideways once re-saved.
+                im = ImageOps.exif_transpose(im)
                 im = im.convert("RGB")
                 # Master capped at 1600 wide: the optimizer's largest emit.
                 if im.width > 1600:

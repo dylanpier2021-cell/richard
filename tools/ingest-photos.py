@@ -18,7 +18,7 @@ tools/image-manifest.json. This script connects the two:
 
 Safe to re-run; --apply only touches mapped slugs.
 """
-import argparse, json, pathlib, shutil, subprocess, sys
+import argparse, json, pathlib, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PHOTOS = ROOT / "tools" / "rdi-photos"
@@ -73,13 +73,14 @@ def apply():
             continue
         # Everything lands as the slug's .jpg master; the optimizer emits the
         # responsive JPG + WebP set from it, overwriting the generated art.
+        # PIL (not a bare copy) so EXIF orientation is baked in and PNG/WebP
+        # originals convert along the way.
         dest = OUT / f"{slug}.jpg"
-        if src.suffix.lower() in (".jpg", ".jpeg"):
-            shutil.copyfile(src, dest)
-        else:
-            # PNG/WebP originals go through ffmpeg to become the JPG master.
-            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src),
-                            "-q:v", "2", str(dest)], check=True)
+        from PIL import Image, ImageOps
+        im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+        if im.width > 1600:
+            im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
+        im.save(dest, "JPEG", quality=88, optimize=True, progressive=True)
         print(f"  {slug}  <-  {name}")
         copied += 1
 
