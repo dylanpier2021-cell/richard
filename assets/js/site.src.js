@@ -122,8 +122,10 @@
     range.addEventListener('input', function () { paint(+range.value); });
   });
 
-  /* Lead forms. Field names match the CRM. Posts to the GHL webhook once it is
-     configured in partials/tracking.html; until then, to Web3Forms so no lead is lost. */
+  /* Lead forms. JSON goes to the GoHighLevel inbound webhook with exactly the keys
+     the CRM workflow maps. If that request fails (network, CORS, GHL down) the same
+     lead is emailed through Web3Forms instead, so nothing is lost. */
+  const GHL_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/aj6Mi4Ag45D0Zg5vTbNC/webhook-trigger/f0c2fd8d-5d03-4205-8e3b-f8a342840e81";
   var EMAIL = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
   function check(f) {
     var ok = true, first = null;
@@ -160,22 +162,24 @@
       var data = {
         first_name: first, last_name: last, phone: g('phone'), email: g('email'),
         project_type: g('project_type'), service_city: g('service_city'),
-        project_timeline: g('project_timeline'), project_details: g('project_details'),
+        project_timeline: g('project_timeline'), message: g('message'),
         sms_consent: f.elements.sms_consent && f.elements.sms_consent.checked ? 'yes' : 'no',
-        form_name: f.dataset.lead, page_url: location.href
+        source: 'website', page_url: location.href
       };
-      var url, body;
-      if (set(CFG.GHL_FORM_WEBHOOK)) { url = CFG.GHL_FORM_WEBHOOK; body = data; }
-      else {
-        url = 'https://api.web3forms.com/submit';
-        body = Object.assign({ access_key: CFG.WEB3FORMS_KEY, subject: 'New Website Inquiry: RDI Luxury Interiors',
-          from_name: 'RDI Website', botcheck: '', name: (first + ' ' + last).trim() }, data);
-      }
+      var post = function (url, body) {
+        return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
+            if (!r.ok || j.success === false) throw new Error(j.message || r.status);
+          }); });
+      };
+      var backup = function () {
+        return post('https://api.web3forms.com/submit', Object.assign({ access_key: CFG.WEB3FORMS_KEY,
+          subject: 'New Website Inquiry: RDI Luxury Interiors', from_name: 'RDI Website', botcheck: '',
+          name: (first + ' ' + last).trim() }, data));
+      };
       var btn = f.querySelector('[type=submit]'); btn.disabled = true;
-      fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
-          if (!r.ok || j.success === false) throw new Error(j.message || r.status); lead(f.dataset.lead); done(f, first);
-        }); })
+      post(GHL_WEBHOOK_URL, data).catch(backup)
+        .then(function () { lead(f.dataset.lead); done(f, first); })
         .catch(function () {
           btn.disabled = false;
           if (status) status.innerHTML = '<p class="form-fail" role="alert">That did not go through. Call or text <a href="tel:+12175120502">(217) 512-0502</a> and we will get back to you today.</p>';

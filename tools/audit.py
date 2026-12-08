@@ -40,7 +40,12 @@ REDIRECTS += [("/sushirrito/", "/projectposts/sushiritto/"), ("/ruthrauff/", "/p
               ("/category/residential-work/", "/projects/projects-residential/"),
               ("/category/before-after/", "/projects/"),
               ("/wp-sitemap.xml", "/sitemap.xml"), ("/wp-sitemap-posts-post-1.xml", "/sitemap.xml"),
-              ("/wp-sitemap-users-1.xml", "/sitemap.xml"), ("/bradford", "/projectposts/bradford/")]
+              ("/wp-sitemap-users-1.xml", "/sitemap.xml"), ("/bradford", "/projectposts/bradford/"),
+              ("/about.html", "/about/"), ("/contact.html", "/contact/"), ("/testimonials.html", "/testimonials/"),
+              ("/projects/index.html", "/projects/"), ("/projects/macadamia.html", "/projectposts/3647/"),
+              ("/projects/ruthrauff.html", "/projectposts/3642/"), ("/projects/bradford.html", "/projectposts/bradford/"),
+              ("/projects/kendall.html", "/projects/projects-residential/"), ("/index.html", "/"),
+              ("/about/index.html", "/about/"), ("/projectposts/3642/index.html", "/projectposts/3642/")]
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):

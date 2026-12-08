@@ -15,7 +15,8 @@ python3 tools/build.py     # also minifies site.src.css → site.css, site.src.j
 ```
 
 - CSS: edit `assets/css/site.src.css`. JS: edit `assets/js/site.src.js`.
-- Tracking IDs / GHL webhook: `partials/tracking.html`.
+- Tracking IDs: `partials/tracking.html`. GHL form webhook: `GHL_WEBHOOK_URL` in
+  `assets/js/site.src.js` (payload keys are fixed by the GHL workflow; don't rename).
 - Images: `tools/build_images.py` (from `rdi-photos/`), manifest `tools/images.json`.
 
 ## Verify before pushing
@@ -23,7 +24,7 @@ python3 tools/build.py     # also minifies site.src.css → site.css, site.src.j
 ```bash
 python3 tools/dev_server.py &      # :8099, Vercel-like redirects + 404
 python3 tools/audit.py             # must end "0 failures"
-node tools/verify-site.js          # must be 28/28
+node tools/verify-site.js          # must be 31/31
 ```
 
 `npm install --no-save playwright lighthouse terser` in one command (separate
@@ -44,9 +45,9 @@ installs prune each other). Lighthouse target: mobile Perf 95+, A11y 95+, SEO 10
 
 ## Environment gotchas (Claude Code Remote)
 
-- `rdiluxuryinteriors.com`, `api.vercel.com`, `*.vercel.app` and
-  `api.web3forms.com` are blocked by the egress proxy. Tests mock Web3Forms —
-  never remove the mock.
+- `rdiluxuryinteriors.com`, `api.vercel.com`, `*.vercel.app`,
+  `api.web3forms.com` and `services.leadconnectorhq.com` are blocked by the egress
+  proxy. Tests mock the GHL webhook and Web3Forms — never remove the mocks.
 - `fonts.googleapis.com` isn't reachable from the Playwright browser; fonts are
   self-hosted in `assets/fonts/` (Poppins 600, Inter variable).
 

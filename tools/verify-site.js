@@ -17,14 +17,20 @@ const check = (name, ok, info = '') => { results.push({ name, ok: !!ok }); conso
   const errors = [];
   const watch = (page, label) => {
     page.on('pageerror', e => errors.push(`${label}: ${e.message}`));
-    page.on('console', m => { if (m.type() === 'error' && !/web3forms|ERR_|Failed to load resource/.test(m.text())) errors.push(`${label}: ${m.text()}`); });
+    page.on('console', m => { if (m.type() === 'error' && !/web3forms|leadconnector|ERR_|Failed to load resource/.test(m.text())) errors.push(`${label}: ${m.text()}`); });
   };
 
   // ---------- Desktop ----------
   const desk = await browser.newContext({ viewport: { width: 1366, height: 860 } });
-  let posted = null;
-  await desk.route('https://api.web3forms.com/**', async route => {
+  // GHL inbound webhook (primary) and Web3Forms (backup) are both mocked: no real lead is created.
+  let posted = null, backup = null, ghlDown = false;
+  await desk.route('https://services.leadconnectorhq.com/hooks/**', async route => {
+    if (ghlDown) return route.abort();
     posted = JSON.parse(route.request().postData() || '{}');
+    await route.fulfill({ status: 200, contentType: 'application/json', body: '{"status":"Success: request received"}' });
+  });
+  await desk.route('https://api.web3forms.com/**', async route => {
+    backup = JSON.parse(route.request().postData() || '{}');
     await route.fulfill({ status: 200, contentType: 'application/json', body: '{"success":true,"message":"ok"}' });
   });
   const p = await desk.newPage(); watch(p, 'home-desktop');
@@ -68,13 +74,30 @@ const check = (name, ok, info = '') => { results.push({ name, ok: !!ok }); conso
   await f.locator('[name=project_type]').selectOption({ index: 1 });
   await f.locator('[name=service_city]').selectOption({ index: 1 });
   await f.locator('[name=project_timeline]').selectOption({ index: 1 });
-  await f.locator('[name=project_details]').fill('Automated test submission.');
+  await f.locator('[name=message]').fill('Automated test submission.');
   await f.locator('[type=submit]').click();
   await p.waitForSelector('.form-done', { timeout: 5000 }).catch(() => {});
-  const keys = ['first_name', 'last_name', 'phone', 'email', 'project_type', 'service_city', 'project_timeline', 'project_details', 'sms_consent', 'access_key', 'subject', 'from_name'];
-  check('form: posts every CRM field', posted && keys.every(k => k in posted), posted ? '' : 'no request');
+  const keys = ['first_name', 'last_name', 'phone', 'email', 'project_type', 'service_city', 'project_timeline', 'message', 'sms_consent', 'source', 'page_url'];
+  const got = posted ? Object.keys(posted).sort().join(',') : 'no request';
+  check('form: GHL webhook gets exactly the 11 CRM keys', got === [...keys].sort().join(','), got);
+  check('form: source=website, values filled', posted && posted.source === 'website' && posted.message && posted.project_timeline && posted.last_name === 'Lead');
   check('form: SMS consent unchecked by default', posted && posted.sms_consent === 'no');
   check('form: thank-you shown', await p.locator('.form-done').count() === 1);
+  check('form: no backup email when GHL succeeds', backup === null);
+
+  // GHL unreachable -> same lead goes to Web3Forms email, user still sees thanks
+  ghlDown = true;
+  const p2 = await desk.newPage(); watch(p2, 'contact-fallback');
+  await p2.goto(BASE + '/contact/', { waitUntil: 'load' });
+  const f2 = p2.locator('form[data-lead]').last();
+  await f2.locator('[name=first_name]').fill('Backup'); await f2.locator('[name=last_name]').fill('Test');
+  await f2.locator('[name=phone]').fill('2175550101');
+  await f2.locator('[name=project_type]').selectOption({ index: 2 }); await f2.locator('[name=service_city]').selectOption('Urbana');
+  await f2.locator('[type=submit]').scrollIntoViewIfNeeded(); await p2.waitForTimeout(900);  // let the fade-in settle
+  await f2.locator('[type=submit]').click();
+  await p2.waitForSelector('.form-done', { timeout: 5000 }).catch(() => {});
+  check('form: falls back to Web3Forms if GHL fails', backup && backup.access_key && backup.service_city === 'Urbana' && await p2.locator('.form-done').count() === 1);
+  ghlDown = false;
 
   // projects filter
   const pr = await desk.newPage(); watch(pr, 'projects');

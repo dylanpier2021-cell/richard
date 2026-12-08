@@ -42,18 +42,20 @@ deliberately **no Review/AggregateRating schema**.
 
 ### Redirects
 
-`vercel.json` (generated) holds 57 permanent `301` rules: old root-level project
+`vercel.json` (generated) holds 92 permanent `301` rules: old root-level project
 posts → `/projectposts/…`, `sushirrito` → `sushiritto`, `ruthrauff` → `3642`,
 `macadamia` → `3647`, `kendall` → residential works, every
 `/pgc_simply_gallery/…` URL → `/projects/`, category archives, and
-`/wp-sitemap*` → `/sitemap.xml`.
+`/wp-sitemap*` → `/sitemap.xml`. Every `.html` URL the previous build served
+(`/about.html`, `/projects/bradford.html`, …) and any `/{path}/index.html`
+301s to its clean `/{slug}/` URL.
 
 ## Verify
 
 ```bash
 python3 tools/dev_server.py &      # :8099, emulates Vercel redirects, trailing slash, 404
 python3 tools/audit.py             # SEO/HTML audit + 200/301 tables, must end "0 failures"
-node tools/verify-site.js          # 28 browser checks, must be 28/28
+node tools/verify-site.js          # 31 browser checks, must be 31/31
 ```
 
 `npm install --no-save playwright lighthouse terser` (install them together).
@@ -74,15 +76,17 @@ Lighthouse (mobile, local server):
 |---|---|---|
 | `{{GA4_ID}}` | `partials/tracking.html` | GA4 not loaded |
 | `{{META_PIXEL_ID}}` | `partials/tracking.html` | Pixel not loaded |
-| `{{GHL_CHAT_WIDGET_ID}}` | `partials/tracking.html` | GHL chat not loaded |
-| `{{GHL_FORM_WEBHOOK_URL}}` | `partials/tracking.html` | Forms post to Web3Forms (email to the studio) so no lead is lost |
 | `{{YEARS}}`, `{{PROJECTS}}`, `{{STAFF}}` | `STATS` in `tools/content.py` | The "by the numbers" band stays hidden |
 
-Each form also carries a `<!-- GHL FORM EMBED: … -->` comment marking where a
-GHL embed can replace it. Form field names match the CRM: `first_name`,
-`last_name`, `phone`, `email`, `project_type`, `service_city`,
-`project_timeline`, `project_details`, plus `sms_consent` (unchecked by default).
-A successful submit fires `generate_lead` (GA4) and `Lead` (Pixel).
+Set already: GHL chat widget `6b179a8df0e572cea7dfa241` (`partials/tracking.html`).
+
+**Forms** POST JSON to the GoHighLevel inbound webhook (`GHL_WEBHOOK_URL` in
+`assets/js/site.src.js`) with exactly these keys: `first_name`, `last_name`,
+`phone`, `email`, `project_type`, `service_city`, `project_timeline`,
+`message`, `sms_consent` (`yes`/`no`, unchecked by default), `source`
+(`"website"`), `page_url`. If that request fails, the same lead is emailed via
+Web3Forms instead. A successful submit fires `generate_lead` (GA4) and `Lead`
+(Pixel).
 
 ## Photos and video
 

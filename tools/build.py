@@ -153,13 +153,13 @@ def full_form(p="f"):
     def inp(n, t, ac, req=True, extra=""):
         r = " required" if req else ""
         return f'<input id="{p}-{n}" name="{n}" type="{t}" autocomplete="{ac}"{r} aria-describedby="{p}-{n}-err"{extra}>'
-    return f'''<!-- GHL FORM EMBED: Free Estimate (full) — replace this <form> with the GHL embed code, or keep it and set GHL_FORM_WEBHOOK in partials/tracking.html -->
+    return f'''<!-- GHL FORM EMBED: Free Estimate (full) — replace this <form> with the GHL embed code, or keep it (it posts to the GHL inbound webhook) -->
 <form class="form" data-lead="free-estimate" novalidate>
   <div class="row">{field(f"{p}-first_name","First name",inp("first_name","text","given-name"))}{field(f"{p}-last_name","Last name",inp("last_name","text","family-name"))}</div>
   <div class="row">{field(f"{p}-phone","Phone",inp("phone","tel","tel",extra=' inputmode="tel"'))}{field(f"{p}-email","Email",inp("email","email","email",req=False),req=False)}</div>
   <div class="row">{field(f"{p}-project_type","Project type",f'<select id="{p}-project_type" name="project_type" required aria-describedby="{p}-project_type-err">{options(C.PROJECT_TYPES,"Choose one")}</select>')}{field(f"{p}-service_city","City",f'<select id="{p}-service_city" name="service_city" required aria-describedby="{p}-service_city-err">{options(CITY_OPTS,"Choose one")}</select>')}</div>
   {field(f"{p}-project_timeline","Timeline",f'<select id="{p}-project_timeline" name="project_timeline">{options(C.TIMELINES,"Choose one")}</select>',req=False)}
-  {field(f"{p}-project_details","Project details",f'<textarea id="{p}-project_details" name="project_details" rows="4" placeholder="What needs doing? Rooms, damage, timing, anything that helps."></textarea>',req=False)}
+  {field(f"{p}-message","Project details",f'<textarea id="{p}-message" name="message" rows="4" placeholder="What needs doing? Rooms, damage, timing, anything that helps."></textarea>',req=False)}
   <label class="consent"><input type="checkbox" name="sms_consent" value="yes"> <span>{CONSENT}</span></label>
   <div class="hp" aria-hidden="true"><label for="{p}-website">Website</label><input id="{p}-website" name="website" tabindex="-1" autocomplete="off"></div>
   <div><button class="btn" type="submit">Get my free estimate</button></div>
@@ -171,7 +171,7 @@ def hero_form():
     p = "h"
     return f'''<div class="hero-form">
   <h2>Free estimate</h2><p>Four quick fields. Richard calls you back, usually the same day.</p>
-  <!-- GHL FORM EMBED: Hero quick estimate — replace this <form> with the GHL embed code, or keep it and set GHL_FORM_WEBHOOK in partials/tracking.html -->
+  <!-- GHL FORM EMBED: Hero quick estimate — replace this <form> with the GHL embed code, or keep it (it posts to the GHL inbound webhook) -->
   <form class="form" data-lead="hero-quick" novalidate>
     {field(f"{p}-first_name","Name",f'<input id="{p}-first_name" name="first_name" type="text" autocomplete="name" required aria-describedby="{p}-first_name-err">')}
     {field(f"{p}-phone","Phone",f'<input id="{p}-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="{p}-phone-err">')}
@@ -652,6 +652,16 @@ GALLERIES = ["1697", "salad-box", "oath-pizza", "dr-smood", "arabica", "sushirit
              "mulberry", "pulaski", "ruthrauff", "bradford-before", "mulberry-before", "green-before"]
 
 
+OLD_PROJECT_FILES = ["arabica", "bom", "bradford", "bronze-owl", "coventry", "dr-smood", "ess-a-bagel", "green",
+                     "ironwood", "jungsik", "kendall", "lets-meat-bbq", "macadamia", "metro-marche", "mulberry-vine",
+                     "mulberry", "murrays-cheese", "oath-pizza", "oiji-mi-nyc", "oiji", "ongi-broadway", "pulaski",
+                     "ruthrauff", "salad-box", "sea-lab", "sushiritto-nyc", "sushiritto", "veggie-grill"]
+OLD_PROJECT_HTML = {"macadamia": "/projectposts/3647/", "ruthrauff": "/projectposts/3642/",
+                    "ongi-broadway": "/projectposts/ongi/", "oiji-mi-nyc": "/projectposts/oiji/",
+                    "sushiritto-nyc": "/projectposts/sushiritto/", "jungsik": "/projects/projects-commercial/",
+                    "kendall": "/projects/projects-residential/"}
+
+
 def redirects():
     r = [(f"/{s}", f"/projectposts/{s}/") for s in ROOT_POSTS]
     r += [("/sushirrito", "/projectposts/sushiritto/"), ("/ruthrauff", "/projectposts/3642/"),
@@ -661,6 +671,14 @@ def redirects():
           ("/category/residential-work", "/projects/projects-residential/"),
           ("/category/before-after", "/projects/")]
     out = [{"source": f"{s}(/?)", "destination": d, "statusCode": 301} for s, d in r]
+    # .html URLs the previous flat-file build served on Vercel -> their clean URLs.
+    html = [("/about.html", "/about/"), ("/contact.html", "/contact/"), ("/testimonials.html", "/testimonials/"),
+            ("/projects.html", "/projects/"), ("/projects/index.html", "/projects/")]
+    html += [(f"/projects/{old}.html", OLD_PROJECT_HTML.get(old, f"/projectposts/{old}/")) for old in OLD_PROJECT_FILES]
+    out += [{"source": s, "destination": d, "statusCode": 301} for s, d in html]
+    # Any /{path}/index.html -> /{path}/ so each page has exactly one URL.
+    out.append({"source": "/index.html", "destination": "/", "statusCode": 301})
+    out.append({"source": "/:path*/index.html", "destination": "/:path*/", "statusCode": 301})
     out.append({"source": "/pgc_simply_gallery/(.*)", "destination": "/projects/", "statusCode": 301})
     out.append({"source": "/wp-sitemap(.*)", "destination": "/sitemap.xml", "statusCode": 301})
     return out

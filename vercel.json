@@ -279,6 +279,181 @@
       "statusCode": 301
     },
     {
+      "source": "/about.html",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/testimonials.html",
+      "destination": "/testimonials/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects.html",
+      "destination": "/projects/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/index.html",
+      "destination": "/projects/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/arabica.html",
+      "destination": "/projectposts/arabica/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/bom.html",
+      "destination": "/projectposts/bom/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/bradford.html",
+      "destination": "/projectposts/bradford/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/bronze-owl.html",
+      "destination": "/projectposts/bronze-owl/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/coventry.html",
+      "destination": "/projectposts/coventry/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/dr-smood.html",
+      "destination": "/projectposts/dr-smood/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/ess-a-bagel.html",
+      "destination": "/projectposts/ess-a-bagel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/green.html",
+      "destination": "/projectposts/green/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/ironwood.html",
+      "destination": "/projectposts/ironwood/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/jungsik.html",
+      "destination": "/projects/projects-commercial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/kendall.html",
+      "destination": "/projects/projects-residential/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/lets-meat-bbq.html",
+      "destination": "/projectposts/lets-meat-bbq/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/macadamia.html",
+      "destination": "/projectposts/3647/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/metro-marche.html",
+      "destination": "/projectposts/metro-marche/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/mulberry-vine.html",
+      "destination": "/projectposts/mulberry-vine/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/mulberry.html",
+      "destination": "/projectposts/mulberry/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/murrays-cheese.html",
+      "destination": "/projectposts/murrays-cheese/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/oath-pizza.html",
+      "destination": "/projectposts/oath-pizza/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/oiji-mi-nyc.html",
+      "destination": "/projectposts/oiji/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/oiji.html",
+      "destination": "/projectposts/oiji/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/ongi-broadway.html",
+      "destination": "/projectposts/ongi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/pulaski.html",
+      "destination": "/projectposts/pulaski/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/ruthrauff.html",
+      "destination": "/projectposts/3642/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/salad-box.html",
+      "destination": "/projectposts/salad-box/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/sea-lab.html",
+      "destination": "/projectposts/sea-lab/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/sushiritto-nyc.html",
+      "destination": "/projectposts/sushiritto/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/sushiritto.html",
+      "destination": "/projectposts/sushiritto/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/veggie-grill.html",
+      "destination": "/projectposts/veggie-grill/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*/index.html",
+      "destination": "/:path*/",
+      "statusCode": 301
+    },
+    {
       "source": "/pgc_simply_gallery/(.*)",
       "destination": "/projects/",
       "statusCode": 301

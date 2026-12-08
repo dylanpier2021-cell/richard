@@ -12,10 +12,14 @@ CFG = json.loads((ROOT / "vercel.json").read_text())
 
 
 def to_regex(source):
-    # Vercel sources here use literal paths plus unnamed regex groups "(...)".
+    # Vercel sources here use literal paths, unnamed regex groups "(...)" and
+    # path-to-regexp params like "/:path*" (zero or more segments).
     out, i = "", 0
     while i < len(source):
-        if source[i] == "(":
+        m = re.match(r"/:(\w+)\*", source[i:])
+        if m:
+            out += f"(?:/(?P<{m.group(1)}>.+?))?"; i += m.end()
+        elif source[i] == "(":
             depth, j = 1, i + 1
             while depth:
                 depth += {"(": 1, ")": -1}.get(source[j], 0); j += 1
@@ -38,8 +42,11 @@ class H(http.server.SimpleHTTPRequestHandler):
     def _route(self):
         path = urllib.parse.urlsplit(self.path).path
         for rx, dest, code in RULES:
-            if rx.match(path):
-                self.send_response(code); self.send_header("Location", dest); self.end_headers(); return True
+            m = rx.match(path)
+            if m:
+                loc = re.sub(r"/:(\w+)\*", lambda k: "/" + (m.groupdict().get(k.group(1)) or "") if m.groupdict().get(k.group(1)) else "", dest)
+                loc = re.sub(r"/+", "/", loc) or "/"
+                self.send_response(code); self.send_header("Location", loc); self.end_headers(); return True
         fs = ROOT / path.lstrip("/")
         if CFG.get("trailingSlash") and not path.endswith("/") and "." not in path.rsplit("/", 1)[-1]:
             if (fs / "index.html").exists():
