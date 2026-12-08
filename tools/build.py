@@ -73,7 +73,7 @@ def header(path):
 <header class="site-header">
   <div class="wrap hdr">
     <a class="brand" href="/" aria-label="RDI Luxury Interiors home">
-      <img src="/images/logo-mark.png" srcset="/images/logo-mark.png 96w, /images/logo-mark-2x.png 192w" sizes="56px" width="96" height="96" alt="">
+      <img src="/images/logo-mark.png" srcset="/images/logo-mark.png 96w, /images/logo-mark-2x.png 192w" sizes="56px" width="96" height="96" alt="RDI Luxury Interiors logo">
       <span>RDI Luxury Interiors<small>Champaign, IL</small></span>
     </a>
     <nav class="nav" id="nav" aria-label="Main">
@@ -185,7 +185,8 @@ def hero_form():
 </div>'''
 
 
-def cta_band(heading="Tell us about your project", sub=None):
+def cta_band(heading=None, sub=None):
+    heading = heading or "Tell us about your project"
     sub = sub or ("Call, text, or send the form. Richard calls back quickly, comes out to look at "
                   "the space, and gives you a quote while he's there.")
     return f'''<section class="band band--dark cta-band" id="estimate" aria-labelledby="cta-h">
@@ -440,7 +441,7 @@ def build_home():
                       + f'<div class="g-score fade"><b>5.0</b>{STARS}<a href="{GOOGLE}" rel="noopener" target="_blank">Read every review on Google</a></div>'
                       + reviews_grid(C.HOME_REVIEWS)
                       + '<h3 style="margin-top:48px" class="fade">Hear it from them</h3>'
-                      + '<div class="grid cols-3" style="max-width:900px">' + "".join(video_card(v) for v in vids) + "</div>"
+                      + '<div class="vids">' + "".join(video_card(v) for v in vids) + "</div>"
                       + '<p style="margin-top:24px" class="fade"><a class="btn btn--outline-dark" href="/testimonials/">More reviews</a></p>',
                       cls="band band--cream", label="rev-h")
     projects = section(head("Recent work", "Projects", "proj-h", "A few of the homes and restaurants we've built and remodeled.")
@@ -485,7 +486,7 @@ def build_contact():
   <div class="prose fade">{C.CONTACT}</div>
   <div class="fade"><h2 id="who-h" style="font-size:1.4rem">Where we work</h2>
   {linklist([(f"Home remodeling in {l['city']}, IL", f"/{l['slug']}/") for l in C.LOCATIONS])}
-  <p style="margin-top:24px">{socials()}</p></div></div>''', label="who-h")
+  <div style="margin-top:24px">{socials()}</div></div></div>''', label="who-h")
     page("/contact/", LIVE["pages"]["/contact/"]["title"], C.DESC["/contact/"], "Contact", body, trail=trail,
          lcp=C.CONTACT_HERO, cta_heading="Send us your project")
 
@@ -515,7 +516,8 @@ def build_projects():
         plist = [p for p in allp if p["type"] == kind]
         hero_key = getattr(C, key)
         b = hero_inner(live["h1"], C.WORKS_LEAD[kind], hero_key, trail2)
-        b += section(projects_grid(plist, f"{kind}-grid", filters=False)
+        b += section(head("Portfolio", f"{len(plist)} {kind} projects", f"{kind}-h")
+                     + projects_grid(plist, f"{kind}-grid", filters=False)
                      + f'<p style="margin-top:28px">{C.WORKS_FOOT[kind]}</p>')
         page(path, live["title"], C.DESC[path], live["h1"], b, trail=trail2, lcp=hero_key)
 
@@ -529,7 +531,7 @@ def build_testimonials():
 <div class="filters" data-filters="rgrid" role="group" aria-label="Filter reviews">{chips}</div>
 {reviews_grid(list(C.REVIEWS), "rgrid")}''', label=None)
     body += section(head("On camera", "Client interviews", "vid-h", "Press play. Nothing plays until you do.")
-                    + '<div class="grid cols-4">' + "".join(video_card(v) for v in C.VIDEOS) + "</div>",
+                    + '<div class="vids vids--5">' + "".join(video_card(v) for v in C.VIDEOS) + "</div>",
                     cls="band band--cream", label="vid-h")
     page("/testimonials/", LIVE["pages"]["/testimonials/"]["title"], C.DESC["/testimonials/"], "Testimonials", body,
          trail=trail, lcp=C.TESTIMONIALS_HERO)

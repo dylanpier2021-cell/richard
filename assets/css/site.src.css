@@ -141,6 +141,9 @@ ul{padding-left:1.2em}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45}
 .consent input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--ink)}
 .band--dark .consent,.hero-form .consent{color:#cfcac0}
+.band--dark .cta-panel .field label{color:var(--text)}
+.band--dark .cta-panel .consent{color:var(--grey)}
+.band--dark .cta-panel .err{color:#B3261E}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .form-done{padding:24px;border-left:4px solid var(--gold);background:var(--cream);color:var(--text)}
 .band--dark .form-done,.hero-form .form-done{background:#1d1a17;color:var(--white)}
@@ -181,6 +184,9 @@ ul{padding-left:1.2em}
 .g-score b{font:600 2.4rem var(--head);color:var(--text)}
 
 /* Videos: poster + play, click to load */
+.vids{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px}
+.vids--5{grid-template-columns:repeat(5,minmax(0,1fr));max-width:none}
+@media (max-width:800px){.vids,.vids--5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .vid{position:relative;aspect-ratio:9/16;background:var(--ink);overflow:hidden}
 .vid button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;color:var(--white)}
 .vid img{width:100%;height:100%;object-fit:cover}
@@ -212,7 +218,7 @@ ul{padding-left:1.2em}
 .checks li::before{content:"";position:absolute;left:0;top:.55em;width:14px;height:8px;border:solid var(--ink);border-width:0 0 3px 3px;transform:rotate(-45deg)}
 .band--dark .checks li{color:#e9e4d8}
 .band--dark .checks li::before{border-color:var(--gold)}
-.linklist{list-style:none;padding:0;margin:0;display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.linklist{list-style:none;padding:0;margin:0;display:grid;gap:0 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .linklist a{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 4px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500}
 .linklist a::after{content:"→";color:var(--grey)}
 .linklist a:hover{color:var(--ink);border-color:var(--gold)}
@@ -270,11 +276,12 @@ ul{padding-left:1.2em}
 @media (min-width:900px){.mobile-bar{display:none}}
 
 /* Fade-up on scroll */
-.js .fade{opacity:0;transform:translateY(18px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
-.js .fade.in{opacity:1;transform:none}
+/* Hidden only once site.js has run and added .fx, so content never depends on the script loading. */
+.fx .fade{opacity:0;transform:translateY(18px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.fx .fade.in{opacity:1;transform:none}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .fade{opacity:1;transform:none}
+  .fx .fade{opacity:1;transform:none}
 }

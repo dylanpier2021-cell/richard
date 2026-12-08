@@ -60,6 +60,7 @@
   /* Fade up on scroll + animated counters. */
   var fades = d.querySelectorAll('.fade'), counters = d.querySelectorAll('[data-count]');
   if ('IntersectionObserver' in window && !reduce) {
+    root.classList.add('fx');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
