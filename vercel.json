@@ -1,27 +1,337 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true,
-  "trailingSlash": false,
+  "cleanUrls": false,
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/bradford(/?)",
+      "destination": "/projectposts/bradford/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mulberry(/?)",
+      "destination": "/projectposts/mulberry/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pulaski(/?)",
+      "destination": "/projectposts/pulaski/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ironwood(/?)",
+      "destination": "/projectposts/ironwood/",
+      "statusCode": 301
+    },
+    {
+      "source": "/green(/?)",
+      "destination": "/projectposts/green/",
+      "statusCode": 301
+    },
+    {
+      "source": "/coventry(/?)",
+      "destination": "/projectposts/coventry/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bom(/?)",
+      "destination": "/projectposts/bom/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bronze-owl(/?)",
+      "destination": "/projectposts/bronze-owl/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ess-a-bagel(/?)",
+      "destination": "/projectposts/ess-a-bagel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lets-meat-bbq(/?)",
+      "destination": "/projectposts/lets-meat-bbq/",
+      "statusCode": 301
+    },
+    {
+      "source": "/metro-marche(/?)",
+      "destination": "/projectposts/metro-marche/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mulberry-vine(/?)",
+      "destination": "/projectposts/mulberry-vine/",
+      "statusCode": 301
+    },
+    {
+      "source": "/murrays-cheese(/?)",
+      "destination": "/projectposts/murrays-cheese/",
+      "statusCode": 301
+    },
+    {
+      "source": "/oiji(/?)",
+      "destination": "/projectposts/oiji/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ongi(/?)",
+      "destination": "/projectposts/ongi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sea-lab(/?)",
+      "destination": "/projectposts/sea-lab/",
+      "statusCode": 301
+    },
+    {
+      "source": "/dr-smood(/?)",
+      "destination": "/projectposts/dr-smood/",
+      "statusCode": 301
+    },
+    {
+      "source": "/oath-pizza(/?)",
+      "destination": "/projectposts/oath-pizza/",
+      "statusCode": 301
+    },
+    {
+      "source": "/salad-box(/?)",
+      "destination": "/projectposts/salad-box/",
+      "statusCode": 301
+    },
+    {
+      "source": "/veggie-grill(/?)",
+      "destination": "/projectposts/veggie-grill/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sushirrito(/?)",
+      "destination": "/projectposts/sushiritto/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ruthrauff(/?)",
+      "destination": "/projectposts/3642/",
+      "statusCode": 301
+    },
+    {
+      "source": "/macadamia(/?)",
+      "destination": "/projectposts/3647/",
+      "statusCode": 301
+    },
+    {
+      "source": "/kendall(/?)",
+      "destination": "/projects/projects-residential/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/1697(/?)",
+      "destination": "/projects/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/salad-box(/?)",
+      "destination": "/projectposts/salad-box/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/oath-pizza(/?)",
+      "destination": "/projectposts/oath-pizza/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/dr-smood(/?)",
+      "destination": "/projectposts/dr-smood/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/arabica(/?)",
+      "destination": "/projectposts/arabica/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/sushiritto(/?)",
+      "destination": "/projectposts/sushiritto/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/sea-lab(/?)",
+      "destination": "/projectposts/sea-lab/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/ongi(/?)",
+      "destination": "/projectposts/ongi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/oiji(/?)",
+      "destination": "/projectposts/oiji/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/murrays-cheese(/?)",
+      "destination": "/projectposts/murrays-cheese/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/mulberry-vine(/?)",
+      "destination": "/projectposts/mulberry-vine/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/metro-marche(/?)",
+      "destination": "/projectposts/metro-marche/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/lets-meat-bbq(/?)",
+      "destination": "/projectposts/lets-meat-bbq/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/ess-a-bagel(/?)",
+      "destination": "/projectposts/ess-a-bagel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/bronze-owl(/?)",
+      "destination": "/projectposts/bronze-owl/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/bom(/?)",
+      "destination": "/projectposts/bom/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/bradford(/?)",
+      "destination": "/projectposts/bradford/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/coventry(/?)",
+      "destination": "/projectposts/coventry/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/green(/?)",
+      "destination": "/projectposts/green/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/ironwood(/?)",
+      "destination": "/projectposts/ironwood/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/kendall(/?)",
+      "destination": "/projects/projects-residential/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/macadamia(/?)",
+      "destination": "/projectposts/3647/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/mulberry(/?)",
+      "destination": "/projectposts/mulberry/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/pulaski(/?)",
+      "destination": "/projectposts/pulaski/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/ruthrauff(/?)",
+      "destination": "/projectposts/3642/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/bradford-before(/?)",
+      "destination": "/projectposts/bradford/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/mulberry-before(/?)",
+      "destination": "/projectposts/mulberry/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/green-before(/?)",
+      "destination": "/projectposts/green/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/commercial-work(/?)",
+      "destination": "/projects/projects-commercial/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/residential-work(/?)",
+      "destination": "/projects/projects-residential/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/before-after(/?)",
+      "destination": "/projects/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pgc_simply_gallery/(.*)",
+      "destination": "/projects/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-sitemap(.*)",
+      "destination": "/sitemap.xml",
+      "statusCode": 301
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
-      "source": "/(.*)\\.html",
+      "source": "/images/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/videos/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
       ]
     }
   ]
