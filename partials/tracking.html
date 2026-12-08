@@ -1,0 +1,11 @@
+<!-- ============================================================================
+     TRACKING + FORM CONFIG — the one shared include. tools/build.py stamps it into
+     every page's <head>. Replace each {{PLACEHOLDER}}; anything left as a
+     placeholder simply does not load. Lead events fire on every successful form.
+       GA4_ID              Google Analytics 4 measurement ID, e.g. G-XXXXXXXXXX
+       META_PIXEL_ID       Meta Pixel ID, e.g. 1234567890
+       GHL_CHAT_WIDGET_ID  GoHighLevel chat widget ID
+       GHL_FORM_WEBHOOK    GoHighLevel inbound-webhook URL. Until it is set, forms
+                           post to Web3Forms (WEB3FORMS_KEY) so no lead is lost.
+     ========================================================================== -->
+<script>window.RDI_CONFIG={GA4_ID:"{{GA4_ID}}",META_PIXEL_ID:"{{META_PIXEL_ID}}",GHL_CHAT_WIDGET_ID:"{{GHL_CHAT_WIDGET_ID}}",GHL_FORM_WEBHOOK:"{{GHL_FORM_WEBHOOK_URL}}",WEB3FORMS_KEY:"684e3b61-0d2d-46b9-aca1-7c875ced0965"};document.documentElement.classList.add("js")</script>

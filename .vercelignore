@@ -1,11 +1,10 @@
-# Source material and tooling — not part of the served site.
-# The optimized WebP/JPG sets in assets/images are what ships;
-# rdi-photos/ is the 731MB raw dump they were produced from.
+# Source material and tooling: not part of the served site.
 rdi-photos
 tools
-deploy
+partials
 shots
+node_modules
 README.md
 CLAUDE.md
-verify.js
-_headers
+assets/css/site.src.css
+assets/js/site.src.js
