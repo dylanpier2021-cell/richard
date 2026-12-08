@@ -191,7 +191,7 @@
   }
 
   /* Tracking: loads only once real IDs replace the placeholders, after the page settles. */
-  function later(fn) { addEventListener('load', function () { (window.requestIdleCallback || setTimeout)(fn, 1500); }); }
+  function later(fn) { addEventListener('load', function () { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 3000 }); else fn(); }, 1500); }); }
   function script(src, attrs) { var s = d.createElement('script'); s.async = true; s.src = src; Object.keys(attrs || {}).forEach(function (k) { s.setAttribute(k, attrs[k]); }); d.head.appendChild(s); }
   if (set(CFG.GA4_ID)) {
     window.dataLayer = window.dataLayer || [];
