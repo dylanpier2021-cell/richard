@@ -77,11 +77,11 @@ const check = (name, ok, info = '') => { results.push({ name, ok: !!ok }); conso
   await f.locator('[name=message]').fill('Automated test submission.');
   await f.locator('[type=submit]').click();
   await p.waitForSelector('.form-done', { timeout: 5000 }).catch(() => {});
-  const keys = ['first_name', 'last_name', 'phone', 'email', 'project_type', 'service_city', 'project_timeline', 'message', 'sms_consent', 'source', 'page_url'];
+  const keys = ['first_name', 'last_name', 'phone', 'email', 'project_type', 'service_city', 'project_timeline', 'message', 'sms_consent', 'sms_marketing_consent', 'source', 'page_url'];
   const got = posted ? Object.keys(posted).sort().join(',') : 'no request';
-  check('form: GHL webhook gets exactly the 11 CRM keys', got === [...keys].sort().join(','), got);
+  check('form: GHL webhook gets exactly the 12 CRM keys', got === [...keys].sort().join(','), got);
   check('form: source=website, values filled', posted && posted.source === 'website' && posted.message && posted.project_timeline && posted.last_name === 'Lead');
-  check('form: SMS consent unchecked by default', posted && posted.sms_consent === 'no');
+  check('form: both SMS opt-ins unchecked by default', posted && posted.sms_consent === 'no' && posted.sms_marketing_consent === 'no');
   check('form: thank-you shown', await p.locator('.form-done').count() === 1);
   check('form: no backup email when GHL succeeds', backup === null);
 

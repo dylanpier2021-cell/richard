@@ -657,3 +657,121 @@ _EXTRA = {
 }
 for _l in LOCATIONS:
     _l["body"] += "\n" + _EXTRA[_l["city"]]
+
+
+# ------------------------------------------------------------- legal pages ---
+# A2P 10DLC / CTIA web-form opt-in. The privacy clause on SMS data is required
+# verbatim by carriers — do not reword it.
+_PRIV_SMS_CLAUSE = ("All the above categories exclude text messaging originator opt-in data and consent; "
+                    "this information will not be shared with any third parties, excluding aggregators and "
+                    "providers of the Text Messaging services.")
+
+LEGAL = {
+    "/privacy-policy/": {
+        "desc": ("How RDI Luxury Interiors collects, uses and protects the information you share through our "
+                 "website and estimate forms, including SMS text message consent."),
+        "lead": "How we collect, use and protect your information.",
+        "body": f"""<p><strong>Effective date:</strong> December 8, 2026</p>
+<p>This Privacy Policy explains how RDI Luxury Interiors LLC (“RDI Luxury Interiors,” “we,” “us”) collects, uses and
+shares information when you visit rdiluxuryinteriors.com, fill out one of our forms, or call, text or email us.</p>
+
+<h2>Information we collect</h2>
+<ul>
+<li><strong>Information you give us:</strong> your name, phone number, email address, city, project type, timeline,
+and any project details you include in a form, call, text or email.</li>
+<li><strong>SMS consent:</strong> whether you opted in to transactional or marketing text messages, and when.</li>
+<li><strong>Usage information:</strong> basic technical data such as browser type, pages visited and referring site,
+collected through cookies and similar tools (for example, website analytics and advertising pixels).</li>
+</ul>
+
+<h2>How we use your information</h2>
+<ul>
+<li>To respond to your request, schedule visits and prepare estimates.</li>
+<li>To communicate with you about your project, including appointment reminders and project updates.</li>
+<li>To send marketing or promotional messages, only if you have opted in.</li>
+<li>To understand how our website is used and improve it.</li>
+<li>To meet legal obligations and protect our rights.</li>
+</ul>
+
+<h2>How we share your information</h2>
+<p>We do not sell your personal information. We share it only with:</p>
+<ul>
+<li><strong>Service providers</strong> who help us run the business, such as our customer relationship management
+(CRM) software, email delivery, website hosting and analytics providers. They may use it only to provide services
+to us.</li>
+<li><strong>Legal and safety:</strong> when required by law, or to protect the rights, property or safety of
+RDI Luxury Interiors, our customers or others.</li>
+<li><strong>Business transfers:</strong> as part of a merger, sale or transfer of our business.</li>
+</ul>
+<p><strong>{_PRIV_SMS_CLAUSE}</strong></p>
+<p>Mobile phone numbers and SMS consent are never shared with, sold or rented to third parties or affiliates for
+their marketing or promotional purposes.</p>
+
+<h2>Text messages (SMS)</h2>
+<p>If you opt in, we may text you about your request and project, and, if you choose, about promotions. Consent is
+optional and is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply STOP
+to cancel at any time, or HELP for help. See our <a href="/sms-terms/">SMS Terms &amp; Conditions</a> for details.</p>
+
+<h2>Cookies</h2>
+<p>You can block or delete cookies in your browser settings. Some parts of the site may not work as intended without
+them.</p>
+
+<h2>How we protect your information</h2>
+<p>We use reasonable administrative and technical safeguards to protect your information. No method of transmission
+or storage is completely secure.</p>
+
+<h2>Your choices</h2>
+<p>You can ask us to access, correct or delete the personal information we hold about you, or to stop contacting
+you, by emailing <a href="mailto:info@rdiluxuryinteriors.com">info@rdiluxuryinteriors.com</a> or calling
+<a href="tel:+12175120502">(217) 512-0502</a>.</p>
+
+<h2>Children</h2>
+<p>Our website and services are not directed to children under 13, and we do not knowingly collect their
+information.</p>
+
+<h2>Changes to this policy</h2>
+<p>We may update this policy from time to time. The effective date above shows when it last changed.</p>
+
+<h2>Contact us</h2>
+<p>RDI Luxury Interiors LLC · Champaign, IL ·
+<a href="mailto:info@rdiluxuryinteriors.com">info@rdiluxuryinteriors.com</a> ·
+<a href="tel:+12175120502">(217) 512-0502</a></p>""",
+    },
+    "/sms-terms/": {
+        "desc": ("SMS Terms and Conditions for RDI Luxury Interiors text alerts and promotions: what we send, how "
+                 "often, how to get help, and how to opt out by replying STOP."),
+        "lead": "RDI Luxury Interiors SMS alerts and promotions.",
+        "body": """<p><strong>Effective date:</strong> December 8, 2026</p>
+
+<h2>1. Program name and description</h2>
+<p><strong>RDI Luxury Interiors SMS alerts and promotions.</strong> When you opt in on our website forms, RDI Luxury
+Interiors LLC may send you text messages. There are two separate, optional programs:</p>
+<ul>
+<li><strong>Transactional and customer care messages:</strong> replies to your estimate request, appointment
+reminders, scheduling and project updates.</li>
+<li><strong>Marketing and promotional messages:</strong> offers, seasonal promotions and company news. You receive
+these only if you check the marketing opt-in box.</li>
+</ul>
+<p>Consent to receive text messages is not a condition of purchase.</p>
+
+<h2>2. How to opt out</h2>
+<p>You can cancel at any time. Reply <strong>STOP</strong> to any message to cancel. After you send STOP, we will send
+one message confirming you have been unsubscribed, and you will receive no further messages unless you opt in
+again.</p>
+
+<h2>3. How to get help</h2>
+<p>Reply <strong>HELP</strong> to any message for help, or contact customer support at
+<a href="mailto:info@rdiluxuryinteriors.com">info@rdiluxuryinteriors.com</a> or
+<a href="tel:+12175120502">(217) 512-0502</a>.</p>
+
+<h2>4. Carrier liability</h2>
+<p>Carriers are not liable for delayed or undelivered messages.</p>
+
+<h2>5. Rates and frequency</h2>
+<p>Message and data rates may apply. Message frequency varies.</p>
+
+<h2>6. Privacy</h2>
+<p>We do not share your mobile number or SMS consent with third parties for their marketing purposes. See our
+<a href="/privacy-policy/">Privacy Policy</a> for how we handle your information.</p>""",
+    },
+}

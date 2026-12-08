@@ -125,7 +125,7 @@ def footer():
         <li><a href="/contact/">Contact</a></li>
       </ul></div>
     </div>
-    <div class="ft-bar"><span>© {datetime.date.today().year} RDI Luxury Interiors · {PHONE} · {EMAIL} · Champaign, IL</span>
+    <div class="ft-bar"><span>© {datetime.date.today().year} RDI Luxury Interiors · {PHONE} · {EMAIL} · Champaign, IL · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/sms-terms/">SMS Terms &amp; Conditions</a></span>
       <span>Serving {", ".join(l["city"] for l in C.LOCATIONS)}</span></div>
   </div>
 </footer>
@@ -135,8 +135,22 @@ def footer():
 
 # ------------------------------------------------------------------ forms ---
 CITY_OPTS = [l["city"] for l in C.LOCATIONS] + ["Other"]
-CONSENT = ("I agree to receive text messages from RDI Luxury Interiors about my request. "
-           "Message and data rates may apply. Reply STOP to opt out.")
+SMS_TXN = ("I agree to receive automated transactional and customer care text messages (such as appointment "
+           "reminders and project updates) from RDI Luxury Interiors. Message frequency varies. Message and data "
+           "rates may apply. Text HELP for help or STOP to cancel.")
+SMS_MKT = ("I agree to receive automated marketing and promotional text messages from RDI Luxury Interiors. "
+           "Message frequency varies. Message and data rates may apply. Text HELP for help or STOP to cancel.")
+FORM_LEGAL = ('<p class="form-legal">By submitting this form, you agree to our <a href="/privacy-policy/">Privacy Policy</a> '
+              'and <a href="/sms-terms/">SMS Terms &amp; Conditions</a>. Providing your phone number and SMS consent is '
+              'optional and not a condition of purchase.</p>')
+
+
+def consent_boxes(p):
+    """Two separate, optional, unchecked-by-default SMS opt-ins (A2P 10DLC)."""
+    return (f'<div class="consents">'
+            f'<label class="consent" for="{p}-sms_consent"><input id="{p}-sms_consent" type="checkbox" name="sms_consent" value="yes"> <span>{SMS_TXN}</span></label>'
+            f'<label class="consent" for="{p}-sms_marketing_consent"><input id="{p}-sms_marketing_consent" type="checkbox" name="sms_marketing_consent" value="yes"> <span>{SMS_MKT}</span></label>'
+            f'</div>')
 
 
 def options(items, ph):
@@ -160,9 +174,10 @@ def full_form(p="f"):
   <div class="row">{field(f"{p}-project_type","Project type",f'<select id="{p}-project_type" name="project_type" required aria-describedby="{p}-project_type-err">{options(C.PROJECT_TYPES,"Choose one")}</select>')}{field(f"{p}-service_city","City",f'<select id="{p}-service_city" name="service_city" required aria-describedby="{p}-service_city-err">{options(CITY_OPTS,"Choose one")}</select>')}</div>
   {field(f"{p}-project_timeline","Timeline",f'<select id="{p}-project_timeline" name="project_timeline">{options(C.TIMELINES,"Choose one")}</select>',req=False)}
   {field(f"{p}-message","Project details",f'<textarea id="{p}-message" name="message" rows="4" placeholder="What needs doing? Rooms, damage, timing, anything that helps."></textarea>',req=False)}
-  <label class="consent"><input type="checkbox" name="sms_consent" value="yes"> <span>{CONSENT}</span></label>
+  {consent_boxes(p)}
   <div class="hp" aria-hidden="true"><label for="{p}-website">Website</label><input id="{p}-website" name="website" tabindex="-1" autocomplete="off"></div>
   <div><button class="btn" type="submit">Get my free estimate</button></div>
+  {FORM_LEGAL}
   <div class="status" aria-live="polite"></div>
 </form>'''
 
@@ -177,9 +192,10 @@ def hero_form():
     {field(f"{p}-phone","Phone",f'<input id="{p}-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="{p}-phone-err">')}
     {field(f"{p}-project_type","Project type",f'<select id="{p}-project_type" name="project_type" required aria-describedby="{p}-project_type-err">{options(C.PROJECT_TYPES,"Choose one")}</select>')}
     {field(f"{p}-service_city","City",f'<select id="{p}-service_city" name="service_city" required aria-describedby="{p}-service_city-err">{options(CITY_OPTS,"Choose one")}</select>')}
-    <label class="consent"><input type="checkbox" name="sms_consent" value="yes"> <span>{CONSENT}</span></label>
+    {consent_boxes(p)}
     <div class="hp" aria-hidden="true"><label for="{p}-website">Website</label><input id="{p}-website" name="website" tabindex="-1" autocomplete="off"></div>
     <button class="btn" type="submit">Schedule a free consultation</button>
+    {FORM_LEGAL}
     <div class="status" aria-live="polite"></div>
   </form>
 </div>'''
@@ -638,6 +654,16 @@ def build_404():
          "We can't find that page", body, robots="noindex, follow", lcp=C.NOTFOUND_HERO)
 
 
+def build_legal():
+    for path, name in (("/privacy-policy/", "Privacy Policy"), ("/sms-terms/", "SMS Terms & Conditions")):
+        L = C.LEGAL[path]
+        trail = [("Home", "/"), (name, path)]
+        body = hero_inner(name, L["lead"], C.CONTACT_HERO, trail, buttons=False)
+        body += section(f'<div class="prose legal fade">{L["body"]}</div>', label=None)
+        page(path, f"{name} – RDI Luxury Interiors", L["desc"], name, body, trail=trail,
+             lcp=C.CONTACT_HERO, cta=False)
+
+
 # ---------------------------------------------------------- site outputs ----
 ROOT_POSTS = ["bradford", "mulberry", "pulaski", "ironwood", "green", "coventry", "bom", "bronze-owl",
               "ess-a-bagel", "lets-meat-bbq", "metro-marche", "mulberry-vine", "murrays-cheese", "oiji",
@@ -732,6 +758,7 @@ def main():
         build_service(s)
     for l in C.LOCATIONS:
         build_location(l)
+    build_legal()
     build_404()
     write_meta_files()
     print(f"  {len(PAGES)} indexable pages + 404 · {len(redirects())} redirects")

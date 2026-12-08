@@ -164,6 +164,7 @@
         project_type: g('project_type'), service_city: g('service_city'),
         project_timeline: g('project_timeline'), message: g('message'),
         sms_consent: f.elements.sms_consent && f.elements.sms_consent.checked ? 'yes' : 'no',
+        sms_marketing_consent: f.elements.sms_marketing_consent && f.elements.sms_marketing_consent.checked ? 'yes' : 'no',
         source: 'website', page_url: location.href
       };
       var post = function (url, body) {

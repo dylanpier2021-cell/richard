@@ -22,6 +22,7 @@ REQUIRED = ["/", "/about/", "/contact/", "/projects/", "/projects/projects-comme
              "bronze-owl", "ess-a-bagel", "lets-meat-bbq", "metro-marche", "mulberry-vine", "murrays-cheese",
              "oiji", "ongi", "sea-lab", "sushiritto", "arabica", "dr-smood", "oath-pizza", "salad-box", "veggie-grill"]]
 NEW = [f"/{s['slug']}/" for s in C.SERVICES] + [f"/{l['slug']}/" for l in C.LOCATIONS]
+LEGAL = ["/privacy-policy/", "/sms-terms/"]
 REDIRECTS = [(f"/{s}/", f"/projectposts/{s}/") for s in
              ["bradford", "mulberry", "pulaski", "ironwood", "green", "coventry", "bom", "bronze-owl", "ess-a-bagel",
               "lets-meat-bbq", "metro-marche", "mulberry-vine", "murrays-cheese", "oiji", "ongi", "sea-lab",
@@ -94,7 +95,7 @@ def main():
     print("\n## Required + new URLs (expect 200)\n")
     print("| URL | Status |\n|---|---|")
     pages = {}
-    for p in REQUIRED + NEW:
+    for p in REQUIRED + NEW + LEGAL:
         code, _, body = fetch(p)
         pages[p] = body
         print(f"| {p} | {code} |")
