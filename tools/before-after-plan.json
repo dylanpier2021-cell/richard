@@ -1,0 +1,77 @@
+{
+  "bradford": {
+    "after": [
+      "Bradford-36-scaled.jpg",
+      "Bradford-46-scaled.jpg",
+      "Bradford-50-scaled.jpg",
+      "Bradford-25-scaled.jpg",
+      "Bradford-22-scaled.jpg",
+      "Bradford-32-scaled.jpg",
+      "Bradford-28-scaled.jpg",
+      "Bradford-49-scaled.jpg",
+      "Bradford-48.jpeg",
+      "Bradford-51-scaled.jpg",
+      "Bradford-14-scaled.jpg",
+      "Bradford-52-scaled.jpg"
+    ],
+    "before": [
+      "Bradford-1-scaled.jpg",
+      "Bradford-42-scaled.jpg",
+      "Bradford-43-scaled.jpg",
+      "Bradford-34-scaled.jpg",
+      "Bradford-19-scaled.jpg",
+      "Bradford-13-scaled.jpg"
+    ],
+    "ba": [
+      "Bradford-13-scaled.jpg",
+      "Bradford-46-scaled.jpg"
+    ],
+    "ba_caption": "The Bradford fireplace wall, framed and raw before, finished with a marble surround and mantel after."
+  },
+  "mulberry": {
+    "after": [
+      "Mulberry-48-scaled.jpg",
+      "Mulberry-40-scaled.jpg",
+      "Mulberry-44-scaled.jpg",
+      "Mulberry-50-scaled.jpg",
+      "Mulberry-47-scaled.jpg",
+      "Mulberry-52-scaled.jpg",
+      "Mulberry-34-scaled.jpg",
+      "Mulberry-38-scaled.jpg",
+      "Mulberry-45-scaled.jpg",
+      "Mulberry-97.jpg"
+    ],
+    "before": [
+      "Mulberry-49.webp",
+      "Mulberry-52.webp",
+      "Mulberry-53.webp",
+      "Mulberry-54.webp",
+      "Mulberry-58.jpg",
+      "Mulberry-86.jpg"
+    ],
+    "ba": [
+      "Mulberry-58.jpg",
+      "Mulberry-40-scaled.jpg"
+    ],
+    "ba_caption": "The Mulberry living room corner, down to the subfloor before, new floor and fresh walls after."
+  },
+  "green": {
+    "after": [
+      "Green-16-scaled.jpg",
+      "Green-14-scaled.jpg",
+      "Green-12-scaled.jpg",
+      "Green-10-scaled.jpg"
+    ],
+    "before": [
+      "Green-2-scaled.jpg",
+      "Green-4-scaled.jpg",
+      "Green-1-scaled.jpg",
+      "Green-7-scaled.jpg"
+    ],
+    "ba": [
+      "Green-2-scaled.jpg",
+      "Green-16-scaled.jpg"
+    ],
+    "ba_caption": "The Green bathroom, stripped to the substrate before, tiled floor to ceiling after."
+  }
+}

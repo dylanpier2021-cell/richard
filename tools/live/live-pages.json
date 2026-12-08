@@ -1,0 +1,38 @@
+{
+  "_source": "Captured from https://rdiluxuryinteriors.com via the wp-sitemap index on 2026-12-07. Live H1s and titles are preserved verbatim; the only change is the homepage stray dash.",
+  "pages": {
+    "/": {"title": "RDI Luxury Interiors – | Refined Interiors for Modern Luxury Living", "h1": "Timeless Elegance, Crafted for You."},
+    "/about/": {"title": "About – RDI Luxury Interiors", "h1": "About"},
+    "/contact/": {"title": "Contact – RDI Luxury Interiors", "h1": "Contact"},
+    "/projects/": {"title": "Projects – RDI Luxury Interiors", "h1": "Projects"},
+    "/projects/projects-commercial/": {"title": "Commercial Projects – RDI Luxury Interiors", "h1": "Commercial Works"},
+    "/projects/projects-residential/": {"title": "Residential Projects – RDI Luxury Interiors", "h1": "Residential Works"},
+    "/testimonials/": {"title": "Testimonials – RDI Luxury Interiors", "h1": "Testimonials"}
+  },
+  "projects": {
+    "bradford": "Bradford", "mulberry": "Mulberry", "3642": "Rutharuff", "pulaski": "Pulaski",
+    "3647": "Macadamia", "ironwood": "Ironwood", "green": "Green", "coventry": "Coventry",
+    "bom": "BOM", "bronze-owl": "Bronze Owl", "ess-a-bagel": "Ess a Bagel",
+    "lets-meat-bbq": "Let’s Meat Bbq", "metro-marche": "Metro Marché",
+    "mulberry-vine": "Mulberry & Vine", "murrays-cheese": "Murray’s Cheese", "oiji": "Oiji",
+    "ongi": "Ongi", "sea-lab": "Sea Lab", "sushiritto": "Sushiritto", "arabica": "Arabica",
+    "dr-smood": "Dr Smood", "oath-pizza": "Oath Pizza", "salad-box": "Salad Box",
+    "veggie-grill": "Veggie Grill"
+  },
+  "residential_blurbs": {
+    "coventry": "Modern interior design with careful attention to detail and cohesive styling.",
+    "green": "Stylishly transformed bathroom with modern touches and thoughtful details throughout.",
+    "ironwood": "Stylishly transformed space featuring clean lines and modern aesthetic appeal.",
+    "3647": "Fresh, updated interior with contemporary styling and sophisticated design elements.",
+    "pulaski": "Beautifully redesigned interior space with modern touches and thoughtful details throughout.",
+    "3642": "New complete interiors for the Rutharuff family.",
+    "mulberry": "Comfortable new interiors for a happy family.",
+    "bradford": "Full interior renovation with new flooring, fresh walls, custom furniture, and modern accents for a stylish, functional space."
+  },
+  "notes": [
+    "No live page carries a meta description.",
+    "Live homepage hero line: 'Bespoke residential and commercial interiors crafted with precision, elegance, and purpose across Chicago.'",
+    "Footer typo 'Kankaee' appears on every live page.",
+    "Stat counters render 0 (Years of Experience, Projects Completed, Staff +)."
+  ]
+}
