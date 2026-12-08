@@ -209,7 +209,4 @@
     fbq('init', CFG.META_PIXEL_ID); fbq('track', 'PageView');
     later(function () { script('https://connect.facebook.net/en_US/fbevents.js'); });
   }
-  if (set(CFG.GHL_CHAT_WIDGET_ID)) {
-    later(function () { script('https://widgets.leadconnectorhq.com/loader.js', { 'data-resources-url': 'https://widgets.leadconnectorhq.com/chat-widget/loader.js', 'data-widget-id': CFG.GHL_CHAT_WIDGET_ID }); });
-  }
 })();
