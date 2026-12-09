@@ -136,10 +136,11 @@ def footer():
 # ------------------------------------------------------------------ forms ---
 CITY_OPTS = [l["city"] for l in C.LOCATIONS] + ["Other"]
 SMS_TXN = ("I agree to receive automated transactional and customer care text messages (such as appointment "
-           "reminders and project updates) from RDI Luxury Interiors. Message frequency varies. Message and data "
-           "rates may apply. Text HELP for help or STOP to cancel.")
-SMS_MKT = ("I agree to receive automated marketing and promotional text messages from RDI Luxury Interiors. "
-           "Message frequency varies. Message and data rates may apply. Text HELP for help or STOP to cancel.")
+           "reminders and project updates) from RDI Luxury Interiors LLC at the phone number provided. Message "
+           "frequency varies. Message and data rates may apply. Text HELP for help or STOP to cancel.")
+SMS_MKT = ("I agree to receive automated marketing and promotional text messages from RDI Luxury Interiors LLC "
+           "at the phone number provided. Message frequency varies. Message and data rates may apply. "
+           "Text HELP for help or STOP to cancel.")
 FORM_LEGAL = ('<p class="form-legal">By submitting this form, you agree to our <a href="/privacy-policy/">Privacy Policy</a> '
               'and <a href="/sms-terms/">SMS Terms &amp; Conditions</a>. Providing your phone number and SMS consent is '
               'optional and not a condition of purchase.</p>')
