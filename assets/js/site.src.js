@@ -111,6 +111,17 @@
     });
   });
 
+  /* Google Maps profile: the iframe only loads when someone asks for it. */
+  d.querySelectorAll('[data-gmap]').forEach(function (box) {
+    var b = box.querySelector('button');
+    if (b) b.addEventListener('click', function () {
+      var f = d.createElement('iframe');
+      f.src = box.dataset.gmap; f.title = 'RDI Luxury Interiors on Google Maps';
+      f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
+      box.innerHTML = ''; box.appendChild(f); box.classList.add('is-on');
+    });
+  });
+
   /* Before/after slider: pointer drag + a real range input for keyboard users. */
   d.querySelectorAll('.ba').forEach(function (ba) {
     var range = ba.querySelector('input'), drag = false;
@@ -193,6 +204,49 @@
     box.innerHTML = '<h3>Thanks' + (name ? ', ' + name.replace(/[<>&"]/g, '') : '') + '. We got it.</h3>' +
       '<p>Richard will call you back, usually the same day. Need us sooner? Call <a href="tel:+12175120502">(217) 512-0502</a>.</p>';
     f.replaceWith(box); box.focus();
+  }
+
+  /* /review/: 4-5 stars go to Google, 1-3 open a private note to Richard (emailed via Web3Forms). */
+  var rc = d.querySelector('[data-review]');
+  if (rc) {
+    var rbtns = rc.querySelectorAll('.rstar');
+    var paint = function (n) { rbtns.forEach(function (b) { b.classList.toggle('is-on', +b.dataset.rate <= n); }); };
+    rbtns.forEach(function (b) {
+      b.addEventListener('mouseenter', function () { paint(+b.dataset.rate); });
+      b.addEventListener('mouseleave', function () { paint(+(rc.dataset.rated || 0)); });
+      b.addEventListener('click', function () {
+        var n = +b.dataset.rate; rc.dataset.rated = n; paint(n);
+        rbtns.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+        var high = n >= 4, step = rc.querySelector('[data-step=' + (high ? 'high' : 'low') + ']');
+        rc.querySelectorAll('.rstep').forEach(function (s) { s.hidden = s !== step; });
+        if (window.gtag) gtag('event', 'review_rating', { rating: n });
+        if (high) setTimeout(function () { location.href = rc.dataset.review; }, 1400);
+        else { rc.querySelector('[name=rating]').value = n; step.querySelector('textarea').focus(); }
+      });
+    });
+    var fb = rc.querySelector('form[data-feedback]');
+    fb.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!check(fb)) return;
+      var v = function (n) { return (fb.elements[n].value || '').trim(); };
+      if (v('website')) return;
+      var btn = fb.querySelector('[type=submit]'), status = fb.querySelector('.status');
+      btn.disabled = true; status.innerHTML = '';
+      fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ access_key: CFG.WEB3FORMS_KEY, subject: 'Private feedback (' + v('rating') + ' stars): RDI Luxury Interiors',
+          from_name: 'RDI Review Page', botcheck: '', rating: v('rating') + ' / 5', name: v('name') || 'Not given',
+          contact: v('contact') || 'Not given', message: v('message'), page_url: location.href }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.success === false) throw 0; }); })
+        .then(function () {
+          var box = d.createElement('div'); box.className = 'form-done'; box.setAttribute('role', 'status'); box.tabIndex = -1;
+          box.innerHTML = '<h3>Thank you. Richard has it.</h3><p>He takes this seriously and will reach out if you left a way to contact you.</p>';
+          fb.replaceWith(box); box.focus();
+        })
+        .catch(function () {
+          btn.disabled = false;
+          status.innerHTML = '<p class="form-fail" role="alert">That did not send. Call or text Richard at <a href="tel:+12175120502">(217) 512-0502</a>.</p>';
+        });
+    });
   }
 
   /* Tracking: loads only once real IDs replace the placeholders, after the page settles. */
