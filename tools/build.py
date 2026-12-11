@@ -17,9 +17,8 @@ import content as C  # noqa: E402
 SITE = "https://rdiluxuryinteriors.com"
 PHONE, PHONE_TEL, EMAIL = "(217) 512-0502", "+12175120502", "info@rdiluxuryinteriors.com"
 GOOGLE = "https://maps.google.com/?cid=2635100921077040678"
-# Where 4- and 5-star clients are sent from /review/. Swap in the direct "write a review" link
-# once the Place ID is known: https://search.google.com/local/writereview?placeid=<PLACE_ID>
-GOOGLE_REVIEW = GOOGLE
+# Where 4- and 5-star clients are sent from /review/: opens the Google "write a review" box.
+GOOGLE_REVIEW = "https://g.page/r/CSYGGoxTwpEkEAE/review"
 SOCIAL = {
     "Facebook": "https://www.facebook.com/RDILuxuryInterior/",
     "Instagram": "https://www.instagram.com/rdiluxuryinteriors",
