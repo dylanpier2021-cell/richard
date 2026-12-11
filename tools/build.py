@@ -17,6 +17,9 @@ import content as C  # noqa: E402
 SITE = "https://rdiluxuryinteriors.com"
 PHONE, PHONE_TEL, EMAIL = "(217) 512-0502", "+12175120502", "info@rdiluxuryinteriors.com"
 GOOGLE = "https://maps.google.com/?cid=2635100921077040678"
+# Where 4- and 5-star clients are sent from /review/. Swap in the direct "write a review" link
+# once the Place ID is known: https://search.google.com/local/writereview?placeid=<PLACE_ID>
+GOOGLE_REVIEW = GOOGLE
 SOCIAL = {
     "Facebook": "https://www.facebook.com/RDILuxuryInterior/",
     "Instagram": "https://www.instagram.com/rdiluxuryinteriors",
@@ -655,6 +658,46 @@ def build_404():
          "We can't find that page", body, robots="noindex, follow", lcp=C.NOTFOUND_HERO)
 
 
+def build_review():
+    """/review/ — the page clients get sent to after a job. Not in the sitemap, not indexed.
+    4-5 stars: straight to Google. 1-3 stars: a private note to Richard, with the Google link
+    still offered (Google's policy doesn't allow hiding the public option from anyone)."""
+    stars = "".join(f'<button type="button" class="rstar" data-rate="{n}" aria-label="{n} star{"s" if n > 1 else ""}">★</button>'
+                    for n in range(1, 6))
+    body = f'''<section class="band band--cream review-page"><div class="wrap">
+<div class="rcard" data-review="{GOOGLE_REVIEW}">
+  <img src="/images/logo-mark-2x.png" width="96" height="96" alt="RDI Luxury Interiors logo" class="rlogo">
+  <h1>How did we do?</h1>
+  <p class="lead">Thanks for letting us work on your home. Tap a star. It takes ten seconds, and Richard reads every one.</p>
+  <div class="rstars" role="group" aria-label="Rate your experience">{stars}</div>
+  <div class="rstep" data-step="high" hidden>
+    <h2>Thank you! That means a lot.</h2>
+    <p>Would you share it on Google? It's the biggest help to a small family business. Opening Google now…</p>
+    <a class="btn" href="{GOOGLE_REVIEW}" rel="noopener">Leave your Google review</a>
+  </div>
+  <div class="rstep" data-step="low" hidden>
+    <h2>We're sorry it wasn't a five.</h2>
+    <p>Tell Richard what we could have done better. This goes straight to him, not to the public.</p>
+    <form class="form" data-feedback novalidate>
+      <input type="hidden" name="rating">
+      <div class="field"><label for="fb-msg">What happened?</label><textarea id="fb-msg" name="message" required></textarea><span class="err" aria-live="polite"></span></div>
+      <div class="row">
+        <div class="field"><label for="fb-name">Your name (optional)</label><input id="fb-name" name="name" autocomplete="name"></div>
+        <div class="field"><label for="fb-contact">Phone or email (optional)</label><input id="fb-contact" name="contact" autocomplete="email"></div>
+      </div>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn--dark" type="submit">Send to Richard</button>
+      <div class="status"></div>
+    </form>
+    <p class="rpublic">Prefer to post publicly? <a href="{GOOGLE_REVIEW}" rel="noopener">Leave a Google review</a>.</p>
+  </div>
+</div></div></section>'''
+    page("/review/", "Review RDI Luxury Interiors",
+         "Tell us how your RDI Luxury Interiors project went. Tap a star rating and share your review on Google, or send Richard a private note on what we can do better.",
+         "How did we do?", body, cta=False, robots="noindex, nofollow")
+    PAGES.pop("/review/", None)   # keep it out of the sitemap
+
+
 def build_legal():
     for path, name in (("/privacy-policy/", "Privacy Policy"), ("/sms-terms/", "SMS Terms & Conditions")):
         L = C.LEGAL[path]
@@ -760,6 +803,7 @@ def main():
     for l in C.LOCATIONS:
         build_location(l)
     build_legal()
+    build_review()
     build_404()
     write_meta_files()
     print(f"  {len(PAGES)} indexable pages + 404 · {len(redirects())} redirects")
