@@ -67,10 +67,20 @@ VIDEOS = [
     {"slug": "laura", "name": "Laura", "place": ""},
     {"slug": "shankar", "name": "Shankar", "place": ""},
 ]
-HOME_VIDEOS = ["sarah", "laura", "shankar"]
+# Home page shows these four, in this order. A slot plays once /videos/{slug}.mp4 and its
+# poster (/images/video-{slug}-360.webp, -720.webp) exist; until then it shows "coming soon".
+HOME_VIDEOS = [
+    {"slug": "malcolm", "name": "Malcolm Hill", "place": "", "bg": "mulberry-02"},
+    {"slug": "ed", "name": "Ed", "place": "", "bg": "ironwood-07"},
+    {"slug": "washington", "name": "Washington", "place": "", "bg": "bradford-01"},
+    {"slug": "newcomb", "name": "Newcomb", "place": "", "bg": "ruthrauff-01"},
+]
 HOME_SLIDES = ["bronze-owl-01", "bradford-01", "murrays-cheese-04", "bradford-02", "arabica-01"]
-HOME_REVIEWS = ["linda", "eric", "benjamin", "kristine", "doug", "malcolm"]
-HOME_PROJECTS = ["bronze-owl", "bradford", "murrays-cheese", "mulberry", "oiji", "3647"]
+HOME_REVIEWS = ["katie", "brett", "linda"]
+HOME_PROJECTS = {"commercial": ["oiji", "bronze-owl", "murrays-cheese"],
+                 "residential": ["green", "3642", "ironwood"]}
+# BOM is part of the Oiji job; shown together on the home tile and cross-linked on both pages.
+PROJECT_PAIRS = {"oiji": "bom", "bom": "oiji"}
 
 HOME = {
     "lead": "Bespoke residential and commercial interiors crafted with precision, elegance, and purpose across Champaign and Central Illinois.",
@@ -80,7 +90,7 @@ HOME = {
         "RDI Luxury Interiors is a family business in Champaign, run by Richard Macedo and his father. When you hire us, the people who quote the job are the people on it.",
         "Before RDI, Richard managed job sites on restaurant build-outs in New York City, from high-end, design-recognized rooms to well-known restaurant brands. That's where the habits come from: protect the site, keep the client posted, clean up every day, finish what you said you'd finish.",
     ],
-    "areas_lead": "We're based in Champaign and work across Central Illinois. Pick your city for details.",
+    "areas_lead": "We're based in Champaign and take on jobs within about an hour's drive. Pick your city for details.",
 }
 
 ABOUT = {

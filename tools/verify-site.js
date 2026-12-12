@@ -58,9 +58,13 @@ const check = (name, ok, info = '') => { results.push({ name, ok: !!ok }); conso
   await p.keyboard.press('Escape');
   check('nav dropdown closes on Escape', (await dd.getAttribute('aria-expanded')) === 'false');
 
-  const vid = p.locator('.vid button').first();
+  // home video slots show "coming soon" until their files land, so test playback on /testimonials/
+  const vp = await desk.newPage();
+  await vp.goto(BASE + '/testimonials/', { waitUntil: 'domcontentloaded' });
+  const vid = vp.locator('.vid button').first();
   await vid.scrollIntoViewIfNeeded(); await vid.click();
-  check('video: click swaps poster for <video>', await p.locator('.vid video').count() === 1);
+  check('video: click swaps poster for <video>', await vp.locator('.vid video').count() === 1);
+  await vp.close();
 
   // full form: validation, then mocked submit with CRM field names
   const f = p.locator('form[data-lead]').last();

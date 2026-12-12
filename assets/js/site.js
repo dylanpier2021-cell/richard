@@ -111,6 +111,17 @@
     });
   });
 
+  /* Google Maps profile: the iframe only loads when someone asks for it. */
+  d.querySelectorAll('[data-gmap]').forEach(function (box) {
+    var b = box.querySelector('button');
+    if (b) b.addEventListener('click', function () {
+      var f = d.createElement('iframe');
+      f.src = box.dataset.gmap; f.title = 'RDI Luxury Interiors on Google Maps';
+      f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
+      box.innerHTML = ''; box.appendChild(f); box.classList.add('is-on');
+    });
+  });
+
   /* Before/after slider: pointer drag + a real range input for keyboard users. */
   d.querySelectorAll('.ba').forEach(function (ba) {
     var range = ba.querySelector('input'), drag = false;

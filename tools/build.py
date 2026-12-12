@@ -291,7 +291,6 @@ def page(path, title, desc, h1, body, trail=None, schema=(), og_image="og-defaul
 <link rel="icon" href="/images/favicon-48.png" type="image/png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 {preload(lcp) if lcp else ""}
 <link rel="stylesheet" href="/assets/css/site.css">
 {TRACKING}
@@ -337,18 +336,54 @@ STARS = '<span class="stars" role="img" aria-label="5 out of 5 stars">★★★�
 BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACw="
 
 
-def review_card(rid, cls="review fade"):
+def review_card(rid, cls="review fade", anchor=False):
     r = C.REVIEWS[rid]
     paras = "".join(f"<p>{e(p)}</p>" for p in r["text"].split("\n\n"))
-    return f'''<article class="{cls}" data-cat="{r["cat"]}">
+    aid = f' id="review-{rid}"' if anchor else ""
+    return f'''<article class="{cls}"{aid} data-cat="{r["cat"]}">
   {STARS}
   <blockquote>{paras}</blockquote>
   <footer><cite>{e(r["name"])}</cite><span class="src">Google review · {e(r["project"])}</span></footer>
 </article>'''
 
 
-def reviews_grid(ids, gid=None):
-    return f'<div class="grid cols-3"{f" id={chr(34)}{gid}{chr(34)}" if gid else ""}>' + "".join(review_card(i) for i in ids) + "</div>"
+def reviews_grid(ids, gid=None, anchor=False):
+    return (f'<div class="grid cols-3"{f" id={chr(34)}{gid}{chr(34)}" if gid else ""}>'
+            + "".join(review_card(i, anchor=anchor) for i in ids) + "</div>")
+
+
+def excerpt(text, limit=230):
+    """Cut a verbatim review at a word boundary. Never rewrites the words."""
+    if len(text) <= limit:
+        return text, False
+    cut = text[:limit].rsplit(" ", 1)[0].rstrip(",;:—–- ")
+    return cut, True
+
+
+def review_teaser(rid):
+    r = C.REVIEWS[rid]
+    text, cut = excerpt(r["text"])
+    more = (f'… <a class="more" href="/testimonials/#review-{rid}" aria-label="Read the rest of {e(r["name"])}\'s review">more</a>'
+            if cut else "")
+    return f'''<article class="review fade">
+  {STARS}
+  <blockquote><p>{e(text)}{more}</p></blockquote>
+  <footer><cite>{e(r["name"])}</cite><span class="src">Google review · {e(r["project"])}</span></footer>
+</article>'''
+
+
+def video_ready(slug):
+    return ((ROOT / "videos" / f"{slug}.mp4").exists()
+            and (ROOT / "images" / f"video-{slug}-360.webp").exists())
+
+
+def video_slot(v):
+    if video_ready(v["slug"]):
+        return video_card(v)
+    bg = IMAGES[v["bg"]]
+    return f'''<div class="vid vid--soon fade">
+  <img src="/images/{v["bg"]}-480.webp" width="{bg["width"]}" height="{bg["height"]}" alt="{e(bg["alt"])}" loading="lazy" decoding="async">
+  <span class="soon">Video coming soon</span><span class="who">{e(v["name"])}</span></div>'''
 
 
 def video_card(v):
@@ -358,9 +393,13 @@ def video_card(v):
   <span class="play" aria-hidden="true"></span><span class="who">{e(who)}</span></button></div>'''
 
 
-def project_tile(p, show_blurb=True):
+def project_tile(p, show_blurb=True, with_pair=False):
     blurb = f"<p>{e(p['blurb'])}</p>" if show_blurb and p.get("blurb") else ""
     tag = "Residential" if p["type"] == "residential" else "Commercial"
+    pair = C.PROJECT_PAIRS.get(p["slug"]) if with_pair else None
+    if pair:
+        blurb = f"<p>Includes {e(PROJ[pair]['h1'])}, part of the same job.</p>" + blurb
+        p = dict(p, h1=f"{p['h1']} + {PROJ[pair]['h1']}")
     return f'''<a class="tile fade" href="/projectposts/{p["slug"]}/" data-cat="{p["type"]}">
   {img(p["hero"])}
   <span class="tile-cap"><span class="tile-tag">{tag}</span><h3>{e(p["h1"])}</h3>{blurb}</span>
@@ -431,6 +470,135 @@ def head(eyebrow, h2, hid, lead=None):
 PROJ = {p["slug"]: p for p in C.project_records(IMAGES, LIVE)}
 
 
+# ------------------------------------------------------- home-page blocks ---
+def split_services():
+    """Two big cards: Residential and Commercial, each listing its services as pill links."""
+    groups = [
+        ("Residential", "Homes", "ruthrauff-01",
+         "Kitchens, bathrooms, basements, floors, drywall and paint. Single rooms or the whole house.",
+         ["kitchen-remodeling-champaign-il", "bathroom-remodeling-champaign-il", "basement-remodeling-champaign-il",
+          "water-damage-restoration-champaign-il", "flooring-installation-champaign-il", "drywall-and-painting-champaign-il"],
+         "/projects/projects-residential/", "See residential work"),
+        ("Commercial", "Restaurants & shops", "bronze-owl-02",
+         "Restaurant, bar, café and retail build-outs, from a bare shell to opening day.",
+         ["commercial-build-outs-champaign-il", "interior-design-champaign-il"],
+         "/projects/projects-commercial/", "See commercial work"),
+    ]
+    cards = ""
+    for tag, title, key, blurb, svcs, href, cta in groups:
+        pills = "".join(f'<li><a href="/{x}/">{e(C.SVC[x]["name"])}</a></li>' for x in svcs)
+        cards += f'''<article class="svc-card fade">
+  <a class="svc-img" href="{href}" tabindex="-1" aria-hidden="true">{img(key, sizes="(min-width: 1000px) 580px, 100vw")}</a>
+  <div class="svc-body"><span class="tile-tag">{tag}</span><h3>{title}</h3><p>{blurb}</p>
+  <ul class="pills">{pills}</ul>
+  <a class="btn btn--dark" href="{href}">{cta}</a></div>
+</article>'''
+    return f'<div class="grid cols-2">{cards}</div>'
+
+
+def project_split():
+    out = ""
+    for kind, label, href in (("commercial", "Commercial", "/projects/projects-commercial/"),
+                              ("residential", "Residential", "/projects/projects-residential/")):
+        total = sum(1 for x in PROJ.values() if x["type"] == kind)
+        tiles = "".join(project_tile(PROJ[sl], False, with_pair=True) for sl in C.HOME_PROJECTS[kind])
+        out += f'''<div class="proj-group">
+  <div class="proj-group-head fade"><h3>{label}</h3><a class="btn btn--outline-dark btn--sm" href="{href}">See all {total} {kind} projects</a></div>
+  <div class="grid cols-3">{tiles}</div></div>'''
+    return out
+
+
+def social_band():
+    handle = "rdiluxuryinteriors"
+    n_proj = len(C.PROJECT_ORDER)
+    stats = [("5.0", True, "Rating on Google"), (str(n_proj), False, "Projects in our portfolio"),
+             ("60 mi", False, "Service radius from Champaign"), ("2", False, "Generations on the job, father and son")]
+    cells = "".join(f'<div class="sstat"><b>{v}{" <span class=star aria-hidden=true>★</span>" if star else ""}</b><span>{e(l)}</span></div>'
+                    for v, star, l in stats)
+    strip = "".join(f'<a class="strip-img" href="{SOCIAL["Instagram"]}" rel="noopener" target="_blank" tabindex="-1" aria-hidden="true">{img(k, sizes="(min-width: 900px) 200px, 33vw")}</a>'
+                    for k in ["oiji-02", "bradford-01", "murrays-cheese-04", "ironwood-07", "bronze-owl-01", "green-01"])
+    return f'''<section class="band band--dark social-band" aria-labelledby="soc-h"><div class="wrap">
+  <div class="handle-card fade"><h2 id="soc-h"><span>@</span>{handle}</h2>
+  <p>Follow the jobs as they happen on Instagram, Facebook and TikTok.</p>{socials("socials socials--round")}</div>
+  <div class="sstats fade">{cells}</div>
+  <div class="strip fade">{strip}</div>
+</div></section>'''
+
+
+# Cities inside ~60 miles of Champaign (lat, lon). Ones with a city page get a big pin.
+MAP_CITIES = [
+    ("Champaign", 40.1164, -88.2434), ("Bloomington", 40.4842, -88.9937),
+    ("Decatur", 39.8403, -88.9548), ("Mattoon", 39.4831, -88.3728), ("Danville", 40.1245, -87.6300),
+    ("Rantoul", 40.3084, -88.1559), ("Tuscola", 39.7992, -88.2831), ("Monticello", 40.0278, -88.5734),
+    ("Paxton", 40.4603, -88.0953), ("Charleston", 39.4961, -88.1761), ("Clinton", 40.1536, -88.9645),
+    ("Gibson City", 40.4645, -88.3845), ("Mahomet", 40.1953, -88.4045), ("_arcola", 39.6848, -88.3062),
+    # off the ring: only used to carry the interstates out to the edge
+    ("_n57", 41.1200, -87.8612), ("_s57", 39.1200, -88.5434), ("_w74", 40.6936, -89.5890),
+    ("_e74", 40.1300, -87.0000), ("_w72", 39.8000, -89.6500),
+]
+MAP_ROADS = [("74", ["_w74", "Bloomington", "Mahomet", "Champaign", "Danville", "_e74"], "_e74"),
+             ("57", ["_n57", "Paxton", "Rantoul", "Champaign", "Tuscola", "_arcola", "Mattoon", "_s57"], "_n57"),
+             ("72", ["Champaign", "Monticello", "Decatur", "_w72"], "_w72")]
+# label placement: (dx, dy, anchor); default sits centred above the dot
+MAP_LABELS = {"Gibson City": (-2.2, 1.3, "end"), "Paxton": (2.2, 1.3, "start"), "Rantoul": (2.2, 1.3, "start"),
+              "Mahomet": (-2.2, 1.3, "end"), "Monticello": (0, 4.8, "middle"), "Tuscola": (2.2, 1.3, "start"),
+              "Charleston": (2.2, 1.3, "start"), "Clinton": (0, -2.4, "middle")}
+
+
+def service_map(radius=60):
+    import math
+    lat0, lon0 = 40.1164, -88.2434
+    kx, ky = 69.0 * math.cos(math.radians(lat0)), 69.0
+    pos = {n: ((lo - lon0) * kx, (lat0 - la) * ky) for n, la, lo in MAP_CITIES}
+    pages = {l["city"]: f"/{l['slug']}/" for l in C.LOCATIONS}
+    roads, shields = "", ""
+    for num, cs, out in MAP_ROADS:
+        roads += f'<polyline points="{" ".join(f"{pos[c][0]:.1f},{pos[c][1]:.1f}" for c in cs)}"/>'
+        # shield where the road crosses ~67 miles out, just past the ring
+        i = cs.index(out)
+        inner = pos[cs[i + 1] if i == 0 else cs[i - 1]]
+        ox, oy = pos[out]
+        r0, r1 = math.hypot(*inner), math.hypot(ox, oy)
+        t = (67 - r0) / (r1 - r0)
+        x, y = inner[0] + (ox - inner[0]) * t, inner[1] + (oy - inner[1]) * t
+        shields += (f'<g class="m-shield" transform="translate({x:.1f} {y:.1f})"><path d="M-5-5h10v5.5a5 4 0 0 1-5 4.5a5 4 0 0 1-5-4.5z"/>'
+                    f'<text y="1.6">{num}</text></g>')
+    pins = ""
+    for n, (x, y) in pos.items():
+        if n == "Champaign" or n.startswith("_"):
+            continue
+        big = n in pages
+        if big:
+            dot = ('<path class="m-pin" d="M0 0c-1.6-2.4-3.2-4-3.2-6.2a3.2 3.2 0 1 1 6.4 0C3.2-4 1.6-2.4 0 0z"/>'
+                   '<circle class="m-pin-c" cy="-6.2" r="1.2"/>')
+            lab = f'<text class="m-lbl" y="-11" text-anchor="middle">{e(n)}</text>'
+            pins += f'<a href="{pages[n]}" aria-label="Home remodeling in {e(n)}, IL"><g transform="translate({x:.1f} {y:.1f})">{dot}{lab}</g></a>'
+        else:
+            dx, dy, anc = MAP_LABELS.get(n, (0, -2.4, "middle"))
+            pins += (f'<g transform="translate({x:.1f} {y:.1f})"><circle class="m-dot" r="1.1"/>'
+                     f'<text class="m-sm" x="{dx}" y="{dy}" text-anchor="{anc}">{e(n)}</text></g>')
+    r = radius
+    return f'''<svg class="map" viewBox="-80 -76 160 152" role="img" aria-labelledby="map-t map-d">
+  <title id="map-t">RDI service area</title>
+  <desc id="map-d">A map centered on Champaign, Illinois, with a {r}-mile ring that takes in Urbana, Bloomington, Decatur, Mattoon, Danville and the towns between.</desc>
+  <defs>
+    <radialGradient id="m-fill"><stop offset="0" stop-color="#FEDA75" stop-opacity=".16"/><stop offset="1" stop-color="#FEDA75" stop-opacity=".03"/></radialGradient>
+    <filter id="m-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <pattern id="m-grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width=".3"/></pattern>
+    <clipPath id="m-logo-clip"><circle r="7.5"/></clipPath>
+  </defs>
+  <rect x="-80" y="-76" width="160" height="152" fill="url(#m-grid)"/>
+  <g class="m-roads">{roads}</g>
+  <circle r="{r}" fill="url(#m-fill)" class="m-ring" filter="url(#m-glow)"/>
+  <circle r="{r * 0.5}" class="m-ring-in"/>
+  <text class="m-mi" x="0" y="{-r - 2.5}" text-anchor="middle">{r} MILES</text>
+  {shields}{pins}
+  <a href="{pages["Champaign"]}" aria-label="Home remodeling in Champaign, IL"><g filter="url(#m-glow)"><circle r="8.6" class="m-hub"/></g>
+  <image href="/images/logo-mark.png" x="-7.5" y="-7.5" width="15" height="15" clip-path="url(#m-logo-clip)"/>
+  <text class="m-lbl m-hub-lbl" y="14.5" text-anchor="middle">Champaign–Urbana</text></a>
+</svg>'''
+
+
 # ------------------------------------------------------------------ pages ---
 def build_home():
     slides = C.HOME_SLIDES
@@ -453,19 +621,22 @@ def build_home():
   </div>
 </section>'''
     services = section(head("What we do", "Remodeling for homes and restaurants", "svc-h", C.HOME["services_lead"])
-                       + '<div class="grid cols-4">' + "".join(service_tile(s) for s in C.SERVICES) + "</div>",
-                       label="svc-h")
-    vids = [v for v in C.VIDEOS if v["slug"] in C.HOME_VIDEOS]
+                       + split_services(), label="svc-h")
+    n_rev = len(C.REVIEWS)
+    more = n_rev - len(C.HOME_REVIEWS)
     reviews = section(head("Reviews", "What our clients say", "rev-h")
-                      + f'<div class="g-score fade"><b>5.0</b>{STARS}<a href="{GOOGLE}" rel="noopener" target="_blank">Read every review on Google</a></div>'
-                      + reviews_grid(C.HOME_REVIEWS)
-                      + '<h3 style="margin-top:48px" class="fade">Hear it from them</h3>'
-                      + '<div class="vids">' + "".join(video_card(v) for v in vids) + "</div>"
-                      + '<p style="margin-top:24px" class="fade"><a class="btn btn--outline-dark" href="/testimonials/">More reviews</a></p>',
+                      + f'<div class="g-score fade"><b>5.0</b>{STARS}<span>{n_rev} Google reviews on our site</span>'
+                        f'<a href="{GOOGLE}" rel="noopener" target="_blank">See them on Google</a></div>'
+                      + '<div class="grid cols-3">' + "".join(review_teaser(r) for r in C.HOME_REVIEWS) + "</div>"
+                      + f'<div class="more-row fade"><span class="badge">+{more} more reviews</span>'
+                        f'<a class="btn btn--dark" href="/testimonials/">Read all {n_rev} reviews</a></div>'
+                      + '<h3 style="margin-top:56px" class="fade">Hear it from them</h3>'
+                      + '<div class="vids vids--4">' + "".join(video_slot(v) for v in C.HOME_VIDEOS) + "</div>"
+                      + f'<p style="margin-top:24px" class="fade"><a class="btn btn--outline-dark" href="/testimonials/#vid-h">See more client videos</a></p>',
                       cls="band band--cream", label="rev-h")
-    projects = section(head("Recent work", "Projects", "proj-h", "A few of the homes and restaurants we've built and remodeled.")
-                       + '<div class="grid cols-3">' + "".join(project_tile(PROJ[s], False) for s in C.HOME_PROJECTS) + "</div>"
-                       + '<p style="margin-top:28px" class="fade"><a class="btn btn--dark" href="/projects/">See all projects</a></p>',
+    projects = section(head("Recent work", "Projects", "proj-h", "Our top restaurant build-outs and home remodels.")
+                       + project_split()
+                       + '<p style="margin-top:32px" class="fade"><a class="btn btn--dark" href="/projects/">See all projects</a></p>',
                        label="proj-h")
     process = section(head("How it works", "What to expect when you call", "how-h") + steps(), cls="band band--cream", label="how-h")
     about = section(f'''<div class="split">
@@ -473,10 +644,13 @@ def build_home():
   <div class="fade"><p class="eyebrow">About us</p><h2 id="ab-h">A family business, on the job ourselves</h2>
   {"".join(f"<p>{p}</p>" for p in C.HOME["about"])}
   <a class="btn btn--dark" href="/about/">About RDI</a></div></div>''', label="ab-h")
-    areas = section(head("Areas we serve", "Champaign and Central Illinois", "area-h", C.HOME["areas_lead"])
-                    + linklist([(f"Home remodeling in {l['city']}, IL", f"/{l['slug']}/") for l in C.LOCATIONS]),
-                    cls="band band--cream", label="area-h")
-    body = hero + services + reviews + projects + process + stats_band() + about + areas
+    areas = section(f'''<div class="split map-split">
+  <div class="fade">{service_map()}</div>
+  <div class="fade"><p class="eyebrow">Areas we serve</p><h2 id="area-h">About 60 miles around Champaign</h2>
+  <p class="lead">{C.HOME["areas_lead"]}</p>
+  {linklist([(f"Home remodeling in {l['city']}, IL", f"/{l['slug']}/") for l in C.LOCATIONS])}</div></div>''',
+                    cls="band band--dark map-band", label="area-h")
+    body = hero + services + reviews + projects + social_band() + process + about + areas
     t = "RDI Luxury Interiors | Refined Interiors for Modern Luxury Living"
     page("/", t, C.DESC["/"], LIVE["pages"]["/"]["h1"], body, lcp=slides[0], og_image="og-default.jpg")
 
@@ -548,10 +722,16 @@ def build_testimonials():
     body = hero_inner("Testimonials", "Fifteen of our Google reviews, word for word, plus five clients on camera.", C.TESTIMONIALS_HERO, trail)
     body += section(f'''<div class="g-score fade"><b>5.0</b>{STARS}<a href="{GOOGLE}" rel="noopener" target="_blank">See every review on Google</a></div>
 <div class="filters" data-filters="rgrid" role="group" aria-label="Filter reviews">{chips}</div>
-{reviews_grid(list(C.REVIEWS), "rgrid")}''', label=None)
+{reviews_grid(list(C.REVIEWS), "rgrid", anchor=True)}''', label=None)
     body += section(head("On camera", "Client interviews", "vid-h", "Press play. Nothing plays until you do.")
-                    + '<div class="vids vids--5">' + "".join(video_card(v) for v in C.VIDEOS) + "</div>",
+                    + '<div class="vids vids--5">' + "".join(video_card(v) for v in
+                                                           [x for x in C.HOME_VIDEOS if video_ready(x["slug"])] + C.VIDEOS) + "</div>",
                     cls="band band--cream", label="vid-h")
+    body += section(head("On Google", "See every review on our Google profile", "gm-h",
+                         "Our rating and the full, current list of reviews live on Google. Load the map to see them here.")
+                    + f'''<div class="gmap fade" data-gmap="https://maps.google.com/maps?cid={GOOGLE.rsplit("=", 1)[1]}&amp;output=embed">
+  <button class="btn" type="button">Show RDI on Google Maps</button>
+  <a href="{GOOGLE}" rel="noopener" target="_blank">or open Google in a new tab</a></div>''', label="gm-h")
     page("/testimonials/", LIVE["pages"]["/testimonials/"]["title"], C.DESC["/testimonials/"], "Testimonials", body,
          trail=trail, lcp=C.TESTIMONIALS_HERO)
 
@@ -565,7 +745,7 @@ def build_project(p):
     body = hero_inner(p["h1"], e(p["lead"]), p["hero"], trail)
     scope = "".join(f"<li>{e(s)}</li>" for s in p["scope"])
     body += section(f'''<div class="split" style="align-items:start">
-  <div class="prose fade"><h2 id="ov-h">The project</h2>{"".join(f"<p>{x}</p>" for x in p["intro"])}</div>
+  <div class="prose fade"><h2 id="ov-h">The project</h2>{"".join(f"<p>{x}</p>" for x in p["intro"])}{pair_note(p)}</div>
   <div class="fade"><h3>Scope</h3><ul class="scope">{scope}</ul>
   <p style="margin-top:24px"><a class="btn" href="#estimate">Get a quote for a project like this</a></p></div></div>''', label="ov-h")
     if p.get("ba"):
@@ -578,7 +758,10 @@ def build_project(p):
         body += section(head("After", "Where it ended up", "af-h") + gallery(p["gallery"]), cls="band band--cream", label="af-h")
     else:
         body += section(head("Gallery", f"{e(p['h1'])} in photos", "gl-h") + gallery(p["gallery"]), label="gl-h")
-    sib = [PROJ[s] for s in C.PROJECT_ORDER if PROJ[s]["type"] == p["type"] and s != p["slug"]][:3]
+    pair = C.PROJECT_PAIRS.get(p["slug"])
+    sib = ([PROJ[pair]] if pair else []) + [PROJ[s] for s in C.PROJECT_ORDER
+                                           if PROJ[s]["type"] == p["type"] and s not in (p["slug"], pair)]
+    sib = sib[:3]
     body += section(head("More work", "Related projects", "rel-h") + '<div class="grid cols-3">'
                     + "".join(project_tile(x, False) for x in sib) + "</div>"
                     + "<h3 style='margin-top:36px'>Services behind this kind of job</h3>"
@@ -587,6 +770,14 @@ def build_project(p):
     page(path, f"{p['h1']} – RDI Luxury Interiors", p["desc"], p["h1"], body, trail=trail, lcp=p["hero"],
          og_image=f"{p['hero']}-1200.webp" if 1200 in IMAGES[p["hero"]]["widths"] else "og-default.jpg",
          cta_heading=f"Want something like {p['h1']}?")
+
+
+def pair_note(p):
+    pair = C.PROJECT_PAIRS.get(p["slug"])
+    if not pair:
+        return ""
+    q = PROJ[pair]
+    return f'<p class="pair-note">{e(p["h1"])} and <a href="/projectposts/{pair}/">{e(q["h1"])}</a> are part of the same job.</p>'
 
 
 def related_projects(slugs):
