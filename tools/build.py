@@ -377,6 +377,12 @@ def video_ready(slug):
             and (ROOT / "images" / f"video-{slug}-360.webp").exists())
 
 
+def home_videos(n=4):
+    """The requested clients first, as soon as their files exist; filled out with the interviews we have."""
+    ready = [v for v in C.HOME_VIDEOS if video_ready(v["slug"])]
+    return (ready + C.VIDEOS)[:n]
+
+
 def video_slot(v):
     if video_ready(v["slug"]):
         return video_card(v)
@@ -393,13 +399,15 @@ def video_card(v):
   <span class="play" aria-hidden="true"></span><span class="who">{e(who)}</span></button></div>'''
 
 
-def project_tile(p, show_blurb=True, with_pair=False):
+def project_tile(p, show_blurb=True, with_pair=False, image=None):
     blurb = f"<p>{e(p['blurb'])}</p>" if show_blurb and p.get("blurb") else ""
     tag = "Residential" if p["type"] == "residential" else "Commercial"
     pair = C.PROJECT_PAIRS.get(p["slug"]) if with_pair else None
     if pair:
         blurb = f"<p>Includes {e(PROJ[pair]['h1'])}, part of the same job.</p>" + blurb
         p = dict(p, h1=f"{p['h1']} + {PROJ[pair]['h1']}")
+    if image:
+        p = dict(p, hero=image)
     return f'''<a class="tile fade" href="/projectposts/{p["slug"]}/" data-cat="{p["type"]}">
   {img(p["hero"])}
   <span class="tile-cap"><span class="tile-tag">{tag}</span><h3>{e(p["h1"])}</h3>{blurb}</span>
@@ -474,12 +482,12 @@ PROJ = {p["slug"]: p for p in C.project_records(IMAGES, LIVE)}
 def split_services():
     """Two big cards: Residential and Commercial, each listing its services as pill links."""
     groups = [
-        ("Residential", "Homes", "ruthrauff-01",
+        ("Residential", "Homes", C.HOME_IMG["svc_residential"],
          "Kitchens, bathrooms, basements, floors, drywall and paint. Single rooms or the whole house.",
          ["kitchen-remodeling-champaign-il", "bathroom-remodeling-champaign-il", "basement-remodeling-champaign-il",
           "water-damage-restoration-champaign-il", "flooring-installation-champaign-il", "drywall-and-painting-champaign-il"],
          "/projects/projects-residential/", "See residential work"),
-        ("Commercial", "Restaurants & shops", "bronze-owl-02",
+        ("Commercial", "Restaurants & shops", C.HOME_IMG["svc_commercial"],
          "Restaurant, bar, café and retail build-outs, from a bare shell to opening day.",
          ["commercial-build-outs-champaign-il", "interior-design-champaign-il"],
          "/projects/projects-commercial/", "See commercial work"),
@@ -501,7 +509,7 @@ def project_split():
     for kind, label, href in (("commercial", "Commercial", "/projects/projects-commercial/"),
                               ("residential", "Residential", "/projects/projects-residential/")):
         total = sum(1 for x in PROJ.values() if x["type"] == kind)
-        tiles = "".join(project_tile(PROJ[sl], False, with_pair=True) for sl in C.HOME_PROJECTS[kind])
+        tiles = "".join(project_tile(PROJ[sl], False, with_pair=True, image=C.HOME_IMG.get(sl)) for sl in C.HOME_PROJECTS[kind])
         out += f'''<div class="proj-group">
   <div class="proj-group-head fade"><h3>{label}</h3><a class="btn btn--outline-dark btn--sm" href="{href}">See all {total} {kind} projects</a></div>
   <div class="grid cols-3">{tiles}</div></div>'''
@@ -516,7 +524,7 @@ def social_band():
     cells = "".join(f'<div class="sstat"><b>{v}{" <span class=star aria-hidden=true>★</span>" if star else ""}</b><span>{e(l)}</span></div>'
                     for v, star, l in stats)
     strip = "".join(f'<a class="strip-img" href="{SOCIAL["Instagram"]}" rel="noopener" target="_blank" tabindex="-1" aria-hidden="true">{img(k, sizes="(min-width: 900px) 200px, 33vw")}</a>'
-                    for k in ["oiji-02", "bradford-01", "murrays-cheese-04", "ironwood-07", "bronze-owl-01", "green-01"])
+                    for k in C.HOME_IMG["strip"])
     return f'''<section class="band band--dark social-band" aria-labelledby="soc-h"><div class="wrap">
   <div class="handle-card fade"><h2 id="soc-h"><span>@</span>{handle}</h2>
   <p>Follow the jobs as they happen on Instagram, Facebook and TikTok.</p>{socials("socials socials--round")}</div>
@@ -631,7 +639,7 @@ def build_home():
                       + f'<div class="more-row fade"><span class="badge">+{more} more reviews</span>'
                         f'<a class="btn btn--dark" href="/testimonials/">Read all {n_rev} reviews</a></div>'
                       + '<h3 style="margin-top:56px" class="fade">Hear it from them</h3>'
-                      + '<div class="vids vids--4">' + "".join(video_slot(v) for v in C.HOME_VIDEOS) + "</div>"
+                      + '<div class="vids vids--4">' + "".join(video_card(v) for v in home_videos()) + "</div>"
                       + f'<p style="margin-top:24px" class="fade"><a class="btn btn--outline-dark" href="/testimonials/#vid-h">See more client videos</a></p>',
                       cls="band band--cream", label="rev-h")
     projects = section(head("Recent work", "Projects", "proj-h", "Our top restaurant build-outs and home remodels.")

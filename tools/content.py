@@ -75,7 +75,14 @@ HOME_VIDEOS = [
     {"slug": "washington", "name": "Washington", "place": "", "bg": "bradford-01"},
     {"slug": "newcomb", "name": "Newcomb", "place": "", "bg": "ruthrauff-01"},
 ]
-HOME_SLIDES = ["bronze-owl-01", "bradford-01", "murrays-cheese-04", "bradford-02", "arabica-01"]
+HOME_SLIDES = ["bronze-owl-01", "mulberry-01", "murrays-cheese-04", "bradford-02", "arabica-01"]
+# Home page photos: finished rooms only, and no photo used twice on the page.
+HOME_IMG = {
+    "svc_residential": "mulberry-05", "svc_commercial": "sea-lab-08",
+    "oiji": "oiji-mi-nyc-05", "bronze-owl": "bronze-owl-06", "murrays-cheese": "murrays-cheese-06",
+    "green": "green-03", "3642": "ruthrauff-07", "ironwood": "ironwood-06",
+    "strip": ["sea-lab-01", "ongi-broadway-02", "murrays-cheese-02", "bradford-04", "coventry-04", "mulberry-04"],
+}
 HOME_REVIEWS = ["katie", "brett", "linda"]
 HOME_PROJECTS = {"commercial": ["oiji", "bronze-owl", "murrays-cheese"],
                  "residential": ["green", "3642", "ironwood"]}
