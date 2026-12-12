@@ -289,8 +289,8 @@ ul{padding-left:1.2em}
 @media (min-width:900px){.mobile-bar{display:none}}
 
 /* Fade-up on scroll */
-/* Hidden only once site.js has run and added .fx, so content never depends on the script loading. */
-.fx .fade{opacity:0;transform:translateY(18px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+/* Slide-up only: content is never hidden, even if the scroll script never fires. */
+.fx .fade{transform:translateY(14px);transition:transform .55s var(--ease)}
 .fx .fade.in{opacity:1;transform:none}
 
 @media (prefers-reduced-motion:reduce){
