@@ -537,7 +537,7 @@ def social_band():
 MAP_CITIES = [
     ("Champaign", 40.1164, -88.2434), ("Bloomington", 40.4842, -88.9937),
     ("Decatur", 39.8403, -88.9548), ("Mattoon", 39.4831, -88.3728), ("Danville", 40.1245, -87.6300),
-    ("Rantoul", 40.3084, -88.1559), ("Tuscola", 39.7992, -88.2831), ("Monticello", 40.0278, -88.5734),
+    ("Rantoul", 40.3084, -88.1559), ("Tuscola", 39.7992, -88.2831), ("_monticello", 40.0278, -88.5734),
     ("Paxton", 40.4603, -88.0953), ("Charleston", 39.4961, -88.1761), ("Clinton", 40.1536, -88.9645),
     ("Gibson City", 40.4645, -88.3845), ("Mahomet", 40.1953, -88.4045), ("_arcola", 39.6848, -88.3062),
     # off the ring: only used to carry the interstates out to the edge
@@ -546,10 +546,10 @@ MAP_CITIES = [
 ]
 MAP_ROADS = [("74", ["_w74", "Bloomington", "Mahomet", "Champaign", "Danville", "_e74"], "_e74"),
              ("57", ["_n57", "Paxton", "Rantoul", "Champaign", "Tuscola", "_arcola", "Mattoon", "_s57"], "_n57"),
-             ("72", ["Champaign", "Monticello", "Decatur", "_w72"], "_w72")]
+             ("72", ["Champaign", "_monticello", "Decatur", "_w72"], "_w72")]
 # label placement: (dx, dy, anchor); default sits centred above the dot
-MAP_LABELS = {"Gibson City": (-2.2, 1.3, "end"), "Paxton": (2.2, 1.3, "start"), "Rantoul": (2.2, 1.3, "start"),
-              "Mahomet": (-2.2, 1.3, "end"), "Monticello": (0, 4.8, "middle"), "Tuscola": (2.2, 1.3, "start"),
+MAP_LABELS = {"Gibson City": (-2.2, 1.3, "end"), "Paxton": (2.2, 1.3, "start"), "Rantoul": (-2.2, 1.3, "end"),
+              "Mahomet": (-2.2, 1.3, "end"), "Monticello": (-2.2, 1.3, "end"), "Tuscola": (2.2, 1.3, "start"),
               "Charleston": (2.2, 1.3, "start"), "Clinton": (0, -2.4, "middle")}
 
 
@@ -599,11 +599,11 @@ def service_map(radius=60):
   <g class="m-roads">{roads}</g>
   <circle r="{r}" fill="url(#m-fill)" class="m-ring" filter="url(#m-glow)"/>
   <circle r="{r * 0.5}" class="m-ring-in"/>
-  <text class="m-mi" x="0" y="{-r - 2.5}" text-anchor="middle">{r} MILES</text>
+  <text class="m-mi" x="0" y="{-r + 6}" text-anchor="middle">{r} MILES</text>
   {shields}{pins}
   <a href="{pages["Champaign"]}" aria-label="Home remodeling in Champaign, IL"><g filter="url(#m-glow)"><circle r="8.6" class="m-hub"/></g>
   <image href="/images/logo-mark.png" x="-7.5" y="-7.5" width="15" height="15" clip-path="url(#m-logo-clip)"/>
-  <text class="m-lbl m-hub-lbl" y="14.5" text-anchor="middle">Champaign–Urbana</text></a>
+  <text class="m-lbl m-hub-lbl" y="15.5" text-anchor="middle">Champaign–Urbana</text></a>
 </svg>'''
 
 

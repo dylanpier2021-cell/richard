@@ -72,8 +72,8 @@ VIDEOS = [
 HOME_VIDEOS = [
     {"slug": "malcolm", "name": "Malcolm Hill", "place": "", "bg": "mulberry-02"},
     {"slug": "ed", "name": "Ed", "place": "", "bg": "ironwood-07"},
-    {"slug": "washington", "name": "Washington", "place": "", "bg": "bradford-01"},
-    {"slug": "newcomb", "name": "Newcomb", "place": "", "bg": "ruthrauff-01"},
+    {"slug": "washington", "name": "Washington", "place": "", "bg": "bradford-10"},
+    {"slug": "newcomb", "name": "Newcomb", "place": "", "bg": "ruthrauff-07"},
 ]
 HOME_SLIDES = ["bronze-owl-01", "mulberry-01", "murrays-cheese-04", "bradford-02", "arabica-01"]
 # Home page photos: finished rooms only, and no photo used twice on the page.
@@ -229,7 +229,7 @@ _P = {
 _BA = {
     "bradford": ("bradford-before-06", "bradford-02", "The fireplace wall: framed and raw before, marble surround and mantel after."),
     "mulberry": ("mulberry-before-05", "mulberry-02", "The living room corner: down to the subfloor before, new floor and fresh walls after."),
-    "green": ("green-before-01", "green-01", "The bathroom: stripped to the substrate before, tiled floor to ceiling after."),
+    "green": ("green-before-01", "green-03", "The bathroom: stripped to the substrate before, tiled floor to ceiling after."),
     "ironwood": ("ironwood-03", "ironwood-11", "The front entry: original tile before, new plank flooring after."),
     "3647": ("macadamia-01", "macadamia-03", "The living room: subfloor exposed during demolition, new floor finished."),
     "arabica": ("arabica-03", "arabica-01", "The café: a bare shell at the start, the finished room at the end."),
@@ -253,13 +253,23 @@ def _desc(name, summary):
     return fits[0]
 
 
+# Near-identical copies of another shot in the same gallery (found by perceptual hash).
+DUPLICATE_PHOTOS = {"arabica-13", "bom-07", "bronze-owl-07", "ironwood-02", "mulberry-vine-02",
+    "murrays-cheese-10", "murrays-cheese-07", "oiji-mi-nyc-02", "ongi-broadway-05", "ongi-broadway-10",
+    "salad-box-02", "sushiritto-03", "ruthrauff-05", "ruthrauff-10"}
+# Mid-job shots (drop cloths, tools, wrapped stairs): kept out of finished-work galleries.
+MESSY_PHOTOS = {"bradford-01", "bradford-08", "bradford-09", "green-01", "green-04",
+    "ironwood-01", "ironwood-13", "coventry-01", "coventry-03", "ruthrauff-01"}
+
+
 def project_records(images, live):
     res_blurbs = live["residential_blurbs"]
     out = []
     for slug in PROJECT_ORDER:
         kind, summary, scope, services = _P[slug]
         name = live["projects"][slug]
-        gallery = [k for k, v in images.items() if v["project"] == slug and v["kind"] == "after"]
+        gallery = [k for k, v in images.items() if v["project"] == slug and v["kind"] == "after"
+                   and k not in DUPLICATE_PHOTOS and k not in MESSY_PHOTOS]
         before = [k for k, v in images.items() if v["project"] == slug and v["kind"] == "before"]
         blurb = res_blurbs.get(slug) or summary[0].upper() + summary[1:] + "."
         intro = [blurb] if slug in res_blurbs else []
@@ -280,7 +290,7 @@ def project_records(images, live):
 # ---------------------------------------------------------------- services --
 SERVICES = [
  {"slug": "kitchen-remodeling-champaign-il", "name": "Kitchen Remodeling", "h1": "Kitchen Remodeling in Champaign, IL",
-  "tile": "ruthrauff-01", "hero": "bradford-01",
+  "tile": "bradford-03", "hero": "ruthrauff-06",
   "blurb": "Cabinets, counters, backsplash, floors and lighting.",
   "lead": "New cabinets, counters, backsplash, floors and lighting. Planned with you, built by our own crew, cleaned up every day.",
   "desc": "Kitchen remodeling in Champaign, IL: cabinets, counters, backsplash, flooring and paint from a family-owned crew. Free in-home estimates: (217) 512-0502.",
@@ -308,7 +318,7 @@ SERVICES = [
   "related": ["bathroom-remodeling-champaign-il", "flooring-installation-champaign-il", "drywall-and-painting-champaign-il", "interior-design-champaign-il"]},
 
  {"slug": "bathroom-remodeling-champaign-il", "name": "Bathroom Remodeling", "h1": "Bathroom Remodeling in Champaign, IL",
-  "tile": "green-01", "hero": "bradford-04",
+  "tile": "green-03", "hero": "bradford-04",
   "blurb": "Full remodels, tub surrounds and water-resistant finishes.",
   "lead": "Full bathroom remodels, new tub surrounds and water-resistant finishes, done carefully in a room you can't go without for long.",
   "desc": "Bathroom remodeling in Champaign, IL: full remodels, tile, tub surrounds and water-resistant paint by a family-owned crew. Call (217) 512-0502 for an estimate.",
@@ -335,7 +345,7 @@ SERVICES = [
   "related": ["kitchen-remodeling-champaign-il", "flooring-installation-champaign-il", "water-damage-restoration-champaign-il", "drywall-and-painting-champaign-il"]},
 
  {"slug": "basement-remodeling-champaign-il", "name": "Basement Remodeling", "h1": "Basement Remodeling in Champaign, IL",
-  "tile": "coventry-01", "hero": "coventry-04",
+  "tile": "coventry-02", "hero": "coventry-04",
   "blurb": "Finished basements and rebuilds after water.",
   "lead": "Finish an unfinished basement or rebuild one after water. Insulation, drywall, trim, paint, flooring and stairs.",
   "desc": "Basement remodeling in Champaign, IL: finishing, insulation, drywall, flooring, stairs and rebuilds after water damage. Family-owned. Call (217) 512-0502 today.",
@@ -575,7 +585,7 @@ LOCATIONS = [
    ("How do I get an estimate in Bloomington?", "Call (217) 512-0502 or send the form. Richard will set a time to come out and quote it on the visit.")],
   ["home-remodeling-champaign-il", "home-remodeling-decatur-il", "home-remodeling-kankakee-il"]),
 
- _loc("Decatur", "decatur", "pulaski-13",
+ _loc("Decatur", "decatur", "mulberry-06",
   "Remodeling and repair for Decatur homes: water-damaged basements, worn-out floors, dated kitchens and bathrooms.",
   "Home remodeling in Decatur, IL: basement and water-damage repair, flooring, kitchens and bathrooms from a family-owned crew. Free estimates: (217) 512-0502.",
   """<h2>Remodeling in Decatur</h2>
@@ -614,7 +624,7 @@ LOCATIONS = [
    ("How do I get a quote?", "Call (217) 512-0502 or send the form. Richard will come down and quote it on the visit.")],
   ["home-remodeling-champaign-il", "home-remodeling-decatur-il", "home-remodeling-urbana-il"]),
 
- _loc("Danville", "danville", "ruthrauff-01",
+ _loc("Danville", "danville", "ironwood-08",
   "Drywall, paint, trim, floors, kitchens and baths for Danville homes, done carefully and cleaned up every day.",
   "Home remodeling in Danville, IL: drywall, paint, trim, flooring, kitchens and bathrooms by a family-owned crew from Champaign. Free estimates: (217) 512-0502.",
   """<h2>Remodeling in Danville</h2>

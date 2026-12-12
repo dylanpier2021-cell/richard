@@ -362,7 +362,7 @@ ul{padding-left:1.2em}
 .map .m-pin-c{fill:#111}
 .map .m-dot{fill:#FEDA75;fill-opacity:.7}
 .map .m-lbl{fill:#fff;font:600 5px Arial,sans-serif}
-.map .m-sm{fill:#a8a196;font:400 3.6px Arial,sans-serif}
+.map .m-sm{fill:#bdb6a9;font:400 4px Arial,sans-serif}
 .map .m-hub{fill:#111;stroke:#FEDA75;stroke-width:1.2}
 .map .m-hub-lbl{fill:#FEDA75;font-size:5.6px}
 .map a:hover .m-lbl,.map a:focus .m-lbl{fill:#FEDA75}
@@ -387,3 +387,10 @@ ul{padding-left:1.2em}
 .rstep[data-step=high]{text-align:center}
 .rstep h2{font-size:1.5rem}
 .rpublic{margin-top:18px;font-size:15px}
+@media (max-width:600px){
+  .g-score{border-radius:var(--r);padding:14px 18px;gap:6px 10px}
+  .g-score span{flex-basis:100%;order:3}
+  .g-score a{order:4}
+  .map .m-sm{font-size:4.6px}
+  .map .m-lbl{font-size:5.6px}
+}
