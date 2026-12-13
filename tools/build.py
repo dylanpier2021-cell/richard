@@ -311,7 +311,7 @@ def page(path, title, desc, h1, body, trail=None, schema=(), og_image="og-defaul
 '''
     out = ROOT / ("404.html" if path == "/404/" else path.strip("/") + "/index.html" if path != "/" else "index.html")
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(version_media(doc), encoding="utf-8")
+    out.write_text(clean_output(version_media(doc)), encoding="utf-8")
     if path != "/404/":
         PAGES[path] = {"title": title, "desc": desc, "h1": h1, "lastmod": TODAY}
     return out
@@ -1009,6 +1009,13 @@ def media_v(url):
         import hashlib
         _MEDIA_V[url] = hashlib.sha1(f.read_bytes()).hexdigest()[:8] if f.exists() else ""
     return _MEDIA_V[url]
+
+
+def clean_output(doc):
+    """Published HTML carries no developer notes and no unfilled {{PLACEHOLDER}} values
+    (an empty tracking ID simply means that tag does not load)."""
+    doc = re.sub(r"<!--.*?-->\n?", "", doc, flags=re.S)
+    return re.sub(r'"\{\{[A-Z0-9_]+\}\}"', '""', doc)
 
 
 def version_media(doc):

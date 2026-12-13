@@ -21,16 +21,7 @@
 <link rel="preload" href="/assets/fonts/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="/images/macadamia-08-480.webp?v=7ed51b54 480w, /images/macadamia-08-800.webp?v=2fdf7ca3 800w, /images/macadamia-08-1200.webp?v=33e0bbfc 1200w" imagesizes="100vw">
 <link rel="stylesheet" href="/assets/css/site.css?v=9bc613acca">
-<!-- ============================================================================
-     TRACKING + FORM CONFIG — the one shared include. tools/build.py stamps it into
-     every page's <head>. Replace each {{PLACEHOLDER}}; anything left as a
-     placeholder simply does not load. Lead events fire on every successful form.
-       GA4_ID              Google Analytics 4 measurement ID, e.g. G-XXXXXXXXXX
-       META_PIXEL_ID       Meta Pixel ID, e.g. 1234567890
-       WEB3FORMS_KEY       Backup email delivery, used only if the GoHighLevel
-                           webhook (GHL_WEBHOOK_URL in assets/js/site.src.js) fails.
-     ========================================================================== -->
-<script>window.RDI_CONFIG={GA4_ID:"{{GA4_ID}}",META_PIXEL_ID:"{{META_PIXEL_ID}}",WEB3FORMS_KEY:"684e3b61-0d2d-46b9-aca1-7c875ced0965"};document.documentElement.classList.add("js")</script>
+<script>window.RDI_CONFIG={GA4_ID:"",META_PIXEL_ID:"",WEB3FORMS_KEY:"684e3b61-0d2d-46b9-aca1-7c875ced0965"};document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -277,8 +268,7 @@
         <li>Champaign, IL · Serving Urbana, Bloomington, Decatur, Mattoon, Danville, Kankakee</li>
       </ul>
     </div>
-    <div class="cta-panel fade"><!-- GHL FORM EMBED: Free Estimate (full) — replace this <form> with the GHL embed code, or keep it (it posts to the GHL inbound webhook) -->
-<form class="form" data-lead="free-estimate" novalidate>
+    <div class="cta-panel fade"><form class="form" data-lead="free-estimate" novalidate>
   <div class="row"><div class="field"><label for="f-first_name">First name <span aria-hidden="true">*</span></label><input id="f-first_name" name="first_name" type="text" autocomplete="given-name" required aria-describedby="f-first_name-err"><span class="err" id="f-first_name-err" aria-live="polite"></span></div><div class="field"><label for="f-last_name">Last name <span aria-hidden="true">*</span></label><input id="f-last_name" name="last_name" type="text" autocomplete="family-name" required aria-describedby="f-last_name-err"><span class="err" id="f-last_name-err" aria-live="polite"></span></div></div>
   <div class="row"><div class="field"><label for="f-phone">Phone <span aria-hidden="true">*</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="f-phone-err" inputmode="tel"><span class="err" id="f-phone-err" aria-live="polite"></span></div><div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="f-email-err"><span class="err" id="f-email-err" aria-live="polite"></span></div></div>
   <div class="row"><div class="field"><label for="f-project_type">Project type <span aria-hidden="true">*</span></label><select id="f-project_type" name="project_type" required aria-describedby="f-project_type-err"><option value="">Choose one</option><option>Kitchen Remodel</option><option>Bathroom Remodel</option><option>Basement Finish / Remodel</option><option>Flooring</option><option>Water Damage Restoration</option><option>Drywall / Painting / Trim</option><option>Whole-Home Renovation</option><option>Commercial Build-Out</option><option>Other</option></select><span class="err" id="f-project_type-err" aria-live="polite"></span></div><div class="field"><label for="f-service_city">City <span aria-hidden="true">*</span></label><select id="f-service_city" name="service_city" required aria-describedby="f-service_city-err"><option value="">Choose one</option><option>Champaign</option><option>Urbana</option><option>Bloomington</option><option>Decatur</option><option>Mattoon</option><option>Danville</option><option>Kankakee</option><option>Other</option></select><span class="err" id="f-service_city-err" aria-live="polite"></span></div></div>
