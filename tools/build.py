@@ -588,7 +588,7 @@ def service_map(radius=60):
     r = radius
     return f'''<svg class="map" viewBox="-80 -76 160 152" role="img" aria-labelledby="map-t map-d">
   <title id="map-t">RDI service area</title>
-  <desc id="map-d">A map centered on Champaign, Illinois, with a {r}-mile ring that takes in Urbana, Bloomington, Decatur, Mattoon, Danville and the towns between.</desc>
+  <desc id="map-d">A map centered on Champaign, Illinois, with a {r}-mile radius drawn from Champaign that takes in Urbana, Bloomington, Decatur, Mattoon, Danville and the towns between.</desc>
   <defs>
     <radialGradient id="m-fill"><stop offset="0" stop-color="#FEDA75" stop-opacity=".16"/><stop offset="1" stop-color="#FEDA75" stop-opacity=".03"/></radialGradient>
     <filter id="m-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -599,11 +599,12 @@ def service_map(radius=60):
   <g class="m-roads">{roads}</g>
   <circle r="{r}" fill="url(#m-fill)" class="m-ring" filter="url(#m-glow)"/>
   <circle r="{r * 0.5}" class="m-ring-in"/>
-  <text class="m-mi" x="0" y="{-r + 6}" text-anchor="middle">{r} MILES</text>
+  <g class="m-radius" transform="rotate(-37)"><line x1="9.5" y1="0" x2="{r}" y2="0"/><circle cx="{r}" r="1.2"/>
+  <text x="{r * 0.72:.1f}" y="-1.8" text-anchor="middle">{r} mi</text></g>
   {shields}{pins}
   <a href="{pages["Champaign"]}" aria-label="Home remodeling in Champaign, IL"><g filter="url(#m-glow)"><circle r="8.6" class="m-hub"/></g>
   <image href="/images/logo-mark.png" x="-7.5" y="-7.5" width="15" height="15" clip-path="url(#m-logo-clip)"/>
-  <text class="m-lbl m-hub-lbl" y="15.5" text-anchor="middle">Champaign–Urbana</text></a>
+  <text class="m-lbl m-hub-lbl" y="16.5" text-anchor="middle">Champaign</text></a>
 </svg>'''
 
 

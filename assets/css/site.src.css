@@ -364,7 +364,6 @@ ul{padding-left:1.2em}
 .map .m-lbl{fill:#fff;font:600 5px Arial,sans-serif}
 .map .m-sm{fill:#bdb6a9;font:400 4px Arial,sans-serif}
 .map .m-hub{fill:#111;stroke:#FEDA75;stroke-width:1.2}
-.map .m-hub-lbl{fill:#FEDA75;font-size:5.6px}
 .map a:hover .m-lbl,.map a:focus .m-lbl{fill:#FEDA75}
 .map-split{align-items:center}
 
@@ -397,3 +396,7 @@ ul{padding-left:1.2em}
 
 /* Photos beside text get the same rounded corners as every other card. */
 .split > div > img,.split > div > picture img{border-radius:var(--r);display:block;width:100%;height:auto}
+.map .m-hub-lbl{fill:#FEDA75;font-size:7px}
+.map .m-radius line{stroke:#FEDA75;stroke-width:.5;stroke-dasharray:2 1.4}
+.map .m-radius circle{fill:#FEDA75}
+.map .m-radius text{fill:#FEDA75;font:600 4.4px Arial,sans-serif}
