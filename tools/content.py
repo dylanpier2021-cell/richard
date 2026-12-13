@@ -61,11 +61,12 @@ PROCESS = [
 ]
 
 VIDEOS = [
-    {"slug": "sarah", "name": "Sarah", "place": ""},
     {"slug": "jay", "name": "Jay", "place": "Congerville"},
     {"slug": "david", "name": "David", "place": "Gridley"},
     {"slug": "laura", "name": "Laura", "place": ""},
     {"slug": "shankar", "name": "Shankar", "place": ""},
+    # Sarah is filmed behind a bubble-wrapped table; kept off the home page.
+    {"slug": "sarah", "name": "Sarah", "place": ""},
 ]
 # Home page shows these four, in this order. A slot plays once /videos/{slug}.mp4 and its
 # poster (/images/video-{slug}-360.webp, -720.webp) exist; until then it shows "coming soon".
@@ -78,9 +79,9 @@ HOME_VIDEOS = [
 HOME_SLIDES = ["bronze-owl-01", "mulberry-01", "murrays-cheese-04", "bradford-02", "arabica-01"]
 # Home page photos: finished rooms only, and no photo used twice on the page.
 HOME_IMG = {
-    "svc_residential": "mulberry-05", "svc_commercial": "sea-lab-08",
+    "svc_residential": "bradford-10", "svc_commercial": "sea-lab-08",
     "oiji": "oiji-mi-nyc-05", "bronze-owl": "bronze-owl-06", "murrays-cheese": "murrays-cheese-06",
-    "green": "green-03", "3642": "ruthrauff-04", "ironwood": "ironwood-06",
+    "green": "green-01", "3642": "ruthrauff-04", "ironwood": "ironwood-06",
     "strip": ["sea-lab-01", "ongi-broadway-02", "murrays-cheese-02", "bradford-04", "coventry-04", "mulberry-04"],
 }
 HOME_REVIEWS = ["katie", "brett", "linda"]

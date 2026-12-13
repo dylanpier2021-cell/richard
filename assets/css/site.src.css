@@ -316,7 +316,7 @@ ul{padding-left:1.2em}
 .review .more{font-weight:600;color:var(--text);white-space:nowrap}
 .more-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:28px}
 .badge{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:var(--pill);background:var(--gold);color:var(--ink);font:600 14px var(--head)}
-.vids--4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1000px}
+.vids--4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}
 @media (max-width:800px){.vids--4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .vid--soon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(2px) brightness(.45)}
 .vid--soon .soon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 16px;border-radius:var(--pill);background:rgba(12,10,10,.75);border:1px solid rgba(254,218,117,.5);color:var(--gold);font:600 12px var(--head);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
@@ -394,3 +394,6 @@ ul{padding-left:1.2em}
   .map .m-sm{font-size:4.6px}
   .map .m-lbl{font-size:5.6px}
 }
+
+/* Photos beside text get the same rounded corners as every other card. */
+.split > div > img,.split > div > picture img{border-radius:var(--r);display:block;width:100%;height:auto}

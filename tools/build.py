@@ -311,7 +311,7 @@ def page(path, title, desc, h1, body, trail=None, schema=(), og_image="og-defaul
 '''
     out = ROOT / ("404.html" if path == "/404/" else path.strip("/") + "/index.html" if path != "/" else "index.html")
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(doc, encoding="utf-8")
+    out.write_text(version_media(doc), encoding="utf-8")
     if path != "/404/":
         PAGES[path] = {"title": title, "desc": desc, "h1": h1, "lastmod": TODAY}
     return out
@@ -996,6 +996,23 @@ def minify():
     import hashlib
     ASSET_V["css"] = hashlib.sha1(css.encode()).hexdigest()[:10]
     ASSET_V["js"] = hashlib.sha1(dst.read_bytes()).hexdigest()[:10]
+
+
+_MEDIA_V = {}
+_MEDIA_RE = re.compile(r"(/(?:images|videos)/[\w.\-]+\.(?:webp|jpe?g|png|svg|avif|mp4|ico))(?=[\s\"',)])")
+
+
+def media_v(url):
+    """Short content hash for an /images/ or /videos/ file (served immutable, so the URL must change)."""
+    if url not in _MEDIA_V:
+        f = ROOT / url.lstrip("/")
+        import hashlib
+        _MEDIA_V[url] = hashlib.sha1(f.read_bytes()).hexdigest()[:8] if f.exists() else ""
+    return _MEDIA_V[url]
+
+
+def version_media(doc):
+    return _MEDIA_RE.sub(lambda m: m.group(1) + (f"?v={media_v(m.group(1))}" if media_v(m.group(1)) else ""), doc)
 
 
 def main():

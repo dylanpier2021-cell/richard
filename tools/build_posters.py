@@ -8,12 +8,18 @@ import io, pathlib, re, subprocess
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+# Crop (left, top, right, bottom as fractions) for clips whose full frame shows something messy.
+# Sarah sits behind a bubble-wrapped table: keep her head and shoulders only (still 9:16).
+CROP = {"sarah": (0.30, 0.07, 0.70, 0.47)}
 times = dict(re.findall(r"^POSTER_TS_(\w+)=([\d.]+)", (ROOT / "tools/poster-timestamps.env").read_text(), re.M))
 for slug, ts in times.items():
     src = ROOT / "videos" / f"{slug}.mp4"
     png = subprocess.run(["ffmpeg", "-v", "error", "-i", str(src), "-ss", ts, "-frames:v", "1",
                           "-f", "image2pipe", "-vcodec", "png", "-"], check=True, capture_output=True).stdout
     im = Image.open(io.BytesIO(png)).convert("RGB")
+    if slug in CROP:
+        l, t, r, b = CROP[slug]
+        im = im.crop((round(im.width * l), round(im.height * t), round(im.width * r), round(im.height * b)))
     for w in (360, 720):
         im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(
             ROOT / "images" / f"video-{slug}-{w}.webp", "WEBP", quality=72, method=6)
