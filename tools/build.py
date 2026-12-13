@@ -292,7 +292,7 @@ def page(path, title, desc, h1, body, trail=None, schema=(), og_image="og-defaul
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 {preload(lcp) if lcp else ""}
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/site.css?v={ASSET_V["css"]}">
 {TRACKING}
 <script type="application/ld+json">
 {ld}
@@ -305,7 +305,7 @@ def page(path, title, desc, h1, body, trail=None, schema=(), og_image="og-defaul
 {cta_band(cta_heading) if cta else ""}
 </main>
 {footer()}
-<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/site.js?v={ASSET_V["js"]}" defer></script>
 </body>
 </html>
 '''
@@ -976,6 +976,9 @@ def write_meta_files():
                   {"src": "/images/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=2) + "\n")
 
 
+ASSET_V = {"css": "0", "js": "0"}
+
+
 def minify():
     css = (ROOT / "assets/css/site.src.css").read_text()
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
@@ -989,6 +992,10 @@ def minify():
     except Exception:
         shutil.copyfile(src, dst)
     print(f"  site.css {len(css):,} B · site.js {dst.stat().st_size:,} B")
+    # Cache-busting: the files are served immutable for a year, so the URL must change with the content.
+    import hashlib
+    ASSET_V["css"] = hashlib.sha1(css.encode()).hexdigest()[:10]
+    ASSET_V["js"] = hashlib.sha1(dst.read_bytes()).hexdigest()[:10]
 
 
 def main():
