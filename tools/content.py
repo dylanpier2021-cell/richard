@@ -80,7 +80,7 @@ HOME_SLIDES = ["bronze-owl-01", "mulberry-01", "murrays-cheese-04", "bradford-02
 HOME_IMG = {
     "svc_residential": "mulberry-05", "svc_commercial": "sea-lab-08",
     "oiji": "oiji-mi-nyc-05", "bronze-owl": "bronze-owl-06", "murrays-cheese": "murrays-cheese-06",
-    "green": "green-03", "3642": "ruthrauff-07", "ironwood": "ironwood-06",
+    "green": "green-03", "3642": "ruthrauff-04", "ironwood": "ironwood-06",
     "strip": ["sea-lab-01", "ongi-broadway-02", "murrays-cheese-02", "bradford-04", "coventry-04", "mulberry-04"],
 }
 HOME_REVIEWS = ["katie", "brett", "linda"]
@@ -122,11 +122,11 @@ CONTACT = """<h2 id="ct-h">Talk to Richard</h2>
 <p>Richard calls you back, sets a time to come see the space, and gives you a quote while he's there. No pressure, no upsell.</p>
 <p>RDI Luxury Interiors · (217) 512-0502 · info@rdiluxuryinteriors.com · Champaign, IL</p>"""
 
-PROJECTS_HERO = "murrays-cheese-04"
-COMMERCIAL_HERO = "bronze-owl-04"
+PROJECTS_HERO = "sea-lab-05"
+COMMERCIAL_HERO = "bronze-owl-05"
 RESIDENTIAL_HERO = "mulberry-02"
-TESTIMONIALS_HERO = "ironwood-07"
-NOTFOUND_HERO = "bradford-02"
+TESTIMONIALS_HERO = "mulberry-03"
+NOTFOUND_HERO = "ruthrauff-13"
 WORKS_LEAD = {"commercial": "Restaurants, cafés, bars and shops we've built out.",
               "residential": "Homes we've remodeled, from one room to the whole house."}
 WORKS_FOOT = {"commercial": 'Planning a build-out? See <a href="/commercial-build-outs-champaign-il/">commercial build-outs</a>.',
@@ -231,7 +231,7 @@ _BA = {
     "mulberry": ("mulberry-before-05", "mulberry-02", "The living room corner: down to the subfloor before, new floor and fresh walls after."),
     "green": ("green-before-01", "green-03", "The bathroom: stripped to the substrate before, tiled floor to ceiling after."),
     "ironwood": ("ironwood-03", "ironwood-11", "The front entry: original tile before, new plank flooring after."),
-    "3647": ("macadamia-01", "macadamia-03", "The living room: subfloor exposed during demolition, new floor finished."),
+    "3647": ("macadamia-01", "macadamia-02", "The living room: subfloor exposed during demolition, new floor finished."),
     "arabica": ("arabica-03", "arabica-01", "The café: a bare shell at the start, the finished room at the end."),
 }
 
@@ -259,7 +259,12 @@ DUPLICATE_PHOTOS = {"arabica-13", "bom-07", "bronze-owl-07", "ironwood-02", "mul
     "salad-box-02", "sushiritto-03", "ruthrauff-05", "ruthrauff-10"}
 # Mid-job shots (drop cloths, tools, wrapped stairs): kept out of finished-work galleries.
 MESSY_PHOTOS = {"bradford-01", "bradford-08", "bradford-09", "green-01", "green-04",
-    "ironwood-01", "ironwood-13", "coventry-01", "coventry-03", "ruthrauff-01"}
+    "ironwood-01", "ironwood-03", "ironwood-13", "coventry-01", "coventry-02", "coventry-03", "coventry-08",
+    "ruthrauff-01", "macadamia-01", "macadamia-03", "macadamia-04", "macadamia-05",
+    "pulaski-01", "pulaski-02", "pulaski-03", "pulaski-04", "pulaski-09", "pulaski-10", "pulaski-12", "pulaski-13",
+    "arabica-03", "arabica-06", "arabica-07", "arabica-08", "arabica-09"}
+# Cover photo for a project when the first gallery shot isn't the strongest finished view.
+PROJECT_COVER = {"3647": "macadamia-07", "pulaski": "pulaski-06", "coventry": "coventry-12"}
 
 
 def project_records(images, live):
@@ -276,7 +281,7 @@ def project_records(images, live):
         intro.append(f"In short: {summary}." if slug in res_blurbs else
                      f"{name} is {summary}. The photos show the finished room.")
         intro.append("Want something similar? Richard will walk your space and give you a straight quote.")
-        rec = {"slug": slug, "h1": name, "type": kind, "hero": gallery[0], "gallery": gallery,
+        rec = {"slug": slug, "h1": name, "type": kind, "hero": PROJECT_COVER.get(slug, gallery[0]), "gallery": gallery,
                "before": before, "blurb": blurb, "lead": blurb, "intro": intro, "scope": scope,
                "services": [f"{x}-champaign-il" for x in services], "desc": _desc(name, summary)}
         if slug in _BA:
@@ -290,7 +295,7 @@ def project_records(images, live):
 # ---------------------------------------------------------------- services --
 SERVICES = [
  {"slug": "kitchen-remodeling-champaign-il", "name": "Kitchen Remodeling", "h1": "Kitchen Remodeling in Champaign, IL",
-  "tile": "bradford-03", "hero": "ruthrauff-06",
+  "tile": "ruthrauff-08", "hero": "ruthrauff-07",
   "blurb": "Cabinets, counters, backsplash, floors and lighting.",
   "lead": "New cabinets, counters, backsplash, floors and lighting. Planned with you, built by our own crew, cleaned up every day.",
   "desc": "Kitchen remodeling in Champaign, IL: cabinets, counters, backsplash, flooring and paint from a family-owned crew. Free in-home estimates: (217) 512-0502.",
@@ -345,7 +350,7 @@ SERVICES = [
   "related": ["kitchen-remodeling-champaign-il", "flooring-installation-champaign-il", "water-damage-restoration-champaign-il", "drywall-and-painting-champaign-il"]},
 
  {"slug": "basement-remodeling-champaign-il", "name": "Basement Remodeling", "h1": "Basement Remodeling in Champaign, IL",
-  "tile": "coventry-02", "hero": "coventry-04",
+  "tile": "coventry-10", "hero": "coventry-04",
   "blurb": "Finished basements and rebuilds after water.",
   "lead": "Finish an unfinished basement or rebuild one after water. Insulation, drywall, trim, paint, flooring and stairs.",
   "desc": "Basement remodeling in Champaign, IL: finishing, insulation, drywall, flooring, stairs and rebuilds after water damage. Family-owned. Call (217) 512-0502 today.",
@@ -372,7 +377,7 @@ SERVICES = [
   "related": ["water-damage-restoration-champaign-il", "flooring-installation-champaign-il", "drywall-and-painting-champaign-il", "bathroom-remodeling-champaign-il"]},
 
  {"slug": "water-damage-restoration-champaign-il", "name": "Water Damage Restoration", "h1": "Water Damage Restoration in Champaign, IL",
-  "tile": "mulberry-before-06", "hero": "coventry-09",
+  "tile": "mulberry-08", "hero": "coventry-09",
   "blurb": "Wet drywall, insulation and trim, rebuilt like new.",
   "lead": "Storm, leak or backup. We tear out what's ruined and rebuild the room: insulation, drywall, trim, paint and floors.",
   "desc": "Water damage restoration in Champaign, IL: we tear out wet drywall and insulation and rebuild the room with new trim, paint and floors. Call (217) 512-0502.",
@@ -400,7 +405,7 @@ SERVICES = [
   "related": ["basement-remodeling-champaign-il", "drywall-and-painting-champaign-il", "flooring-installation-champaign-il", "bathroom-remodeling-champaign-il"]},
 
  {"slug": "flooring-installation-champaign-il", "name": "Flooring Installation", "h1": "Flooring Installation in Champaign, IL",
-  "tile": "ironwood-07", "hero": "macadamia-05",
+  "tile": "ironwood-10", "hero": "macadamia-08",
   "blurb": "Vinyl plank with baseboards reinstalled and stained to match.",
   "lead": "Luxury vinyl plank, carpet and tile, installed with the baseboards pulled, reinstalled and stained to match.",
   "desc": "Flooring installation in Champaign, IL: luxury vinyl plank, carpet and tile, with baseboards removed, reinstalled and stained to match. Call (217) 512-0502.",
@@ -458,7 +463,7 @@ SERVICES = [
   "related": ["water-damage-restoration-champaign-il", "basement-remodeling-champaign-il", "flooring-installation-champaign-il", "kitchen-remodeling-champaign-il"]},
 
  {"slug": "commercial-build-outs-champaign-il", "name": "Commercial Build-Outs", "h1": "Commercial Build-Outs in Champaign, IL",
-  "tile": "bronze-owl-02", "hero": "murrays-cheese-04",
+  "tile": "bronze-owl-02", "hero": "mulberry-vine-03",
   "blurb": "Restaurants, cafés, bars and shops, built to open on time.",
   "lead": "Restaurant, café and retail build-outs, run by someone who managed restaurant job sites in New York City.",
   "desc": "Commercial build-outs in Champaign, IL: restaurants, cafés, bars and shops, run by a former NYC restaurant site manager. Free walkthrough: (217) 512-0502.",
@@ -487,7 +492,7 @@ SERVICES = [
   "related": ["interior-design-champaign-il", "flooring-installation-champaign-il", "drywall-and-painting-champaign-il", "kitchen-remodeling-champaign-il"]},
 
  {"slug": "interior-design-champaign-il", "name": "Interior Design", "h1": "Interior Design in Champaign, IL",
-  "tile": "oiji-02", "hero": "bom-06",
+  "tile": "oiji-02", "hero": "oiji-mi-nyc-03",
   "blurb": "Design consulting and space planning, by the people who build it.",
   "lead": "Design consulting and space planning: layout, finishes and materials, planned by the people who'll build it.",
   "desc": "Interior design in Champaign, IL: design consulting, space planning and finish selection from a team that also builds it. Homes and restaurants. (217) 512-0502.",
@@ -526,7 +531,7 @@ def _loc(city, slug_city, hero, lead, desc, body, reviews, projects, faqs, nearb
 
 
 LOCATIONS = [
- _loc("Champaign", "champaign", "ironwood-07",
+ _loc("Champaign", "champaign", "ironwood-14",
   "Our shop is here. Kitchens, bathrooms, basements, floors, drywall and paint, done by a family business that lives in town.",
   "Home remodeling in Champaign, IL from a family-owned local crew: kitchens, bathrooms, basements, flooring, drywall and paint. Free estimates: (217) 512-0502.",
   """<h2>Remodeling in Champaign, from people who live here</h2>
@@ -546,7 +551,7 @@ LOCATIONS = [
    ("Who will I deal with?", "Richard. He walks the job, writes the quote, and stays your point of contact until the final walkthrough.")],
   ["home-remodeling-urbana-il", "home-remodeling-danville-il", "home-remodeling-decatur-il", "home-remodeling-bloomington-il"]),
 
- _loc("Urbana", "urbana", "mulberry-01",
+ _loc("Urbana", "urbana", "mulberry-09",
   "Careful remodeling for Urbana homes, especially older ones: plaster, original trim, stuck windows and tired floors.",
   "Home remodeling in Urbana, IL: careful work on older homes, from plaster and trim repair to kitchens, baths and new floors. Family-owned. Call (217) 512-0502.",
   """<h2>Remodeling in Urbana</h2>
@@ -565,7 +570,7 @@ LOCATIONS = [
    ("Do you give free estimates in Urbana?", "Yes. Richard comes out, looks at the work and gives you a quote on the visit.")],
   ["home-remodeling-champaign-il", "home-remodeling-danville-il", "home-remodeling-mattoon-il"]),
 
- _loc("Bloomington", "bloomington", "bradford-02",
+ _loc("Bloomington", "bloomington", "bradford-12",
   "Kitchens, basements, bathrooms and floors for Bloomington homes, with the same crew and the same care as at home in Champaign.",
   "Home remodeling in Bloomington, IL: kitchens, basements, bathrooms and flooring by a family-owned crew from Champaign. Free in-home estimates: (217) 512-0502.",
   """<h2>Remodeling in Bloomington</h2>
@@ -604,7 +609,7 @@ LOCATIONS = [
    ("How do I get started in Decatur?", "Call (217) 512-0502 or send the form. Richard will come out, look at the work and quote it on the visit.")],
   ["home-remodeling-champaign-il", "home-remodeling-bloomington-il", "home-remodeling-mattoon-il"]),
 
- _loc("Mattoon", "mattoon", "macadamia-03",
+ _loc("Mattoon", "mattoon", "mulberry-10",
   "Floors, bathrooms, basements and kitchens for Mattoon homes, from a Champaign family business that makes the trip.",
   "Home remodeling in Mattoon, IL: flooring, bathrooms, basements, kitchens and repairs from a family-owned Champaign crew. Free estimates: call (217) 512-0502.",
   """<h2>Remodeling in Mattoon</h2>
@@ -644,7 +649,7 @@ LOCATIONS = [
    ("How do I get an estimate?", "Call (217) 512-0502 or use the form. Richard will come out and quote it on the visit.")],
   ["home-remodeling-urbana-il", "home-remodeling-champaign-il", "home-remodeling-kankakee-il"]),
 
- _loc("Kankakee", "kankakee", "coventry-13",
+ _loc("Kankakee", "kankakee", "coventry-14",
   "Basements, floors, bathrooms and kitchens for Kankakee homes, from a Champaign family business that travels for the right job.",
   "Home remodeling in Kankakee, IL: basements, water-damage repair, flooring, bathrooms and kitchens from a family-owned crew. Free estimates: (217) 512-0502.",
   """<h2>Remodeling in Kankakee</h2>
