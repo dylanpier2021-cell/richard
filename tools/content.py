@@ -61,6 +61,7 @@ PROCESS = [
 ]
 
 VIDEOS = [
+    {"slug": "diana", "name": "Diana", "place": ""},
     {"slug": "jay", "name": "Jay", "place": "Congerville"},
     {"slug": "david", "name": "David", "place": "Gridley"},
     {"slug": "laura", "name": "Laura", "place": ""},
@@ -69,7 +70,7 @@ VIDEOS = [
     {"slug": "sarah", "name": "Sarah", "place": ""},
 ]
 # Home page shows these four, in this order. A slot plays once /videos/{slug}.mp4 and its
-# poster (/images/video-{slug}-360.webp, -720.webp) exist; until then it shows "coming soon".
+# poster (/images/video-{slug}-360.webp, -720.webp) exist; until then the slot is filled from VIDEOS.
 HOME_VIDEOS = [
     {"slug": "malcolm", "name": "Malcolm Hill", "place": "", "bg": "mulberry-02"},
     {"slug": "ed", "name": "Ed", "place": "", "bg": "ironwood-07"},

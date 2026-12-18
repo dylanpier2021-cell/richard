@@ -377,10 +377,21 @@ def video_ready(slug):
             and (ROOT / "images" / f"video-{slug}-360.webp").exists())
 
 
+NUM_WORDS = {5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
+
+
+def all_videos():
+    """Every interview with its files in place: the home-page picks first, then the rest, no repeats."""
+    seen, out = set(), []
+    for v in C.HOME_VIDEOS + C.VIDEOS:
+        if v["slug"] not in seen and video_ready(v["slug"]):
+            seen.add(v["slug"]); out.append(v)
+    return out
+
+
 def home_videos(n=4):
     """The requested clients first, as soon as their files exist; filled out with the interviews we have."""
-    ready = [v for v in C.HOME_VIDEOS if video_ready(v["slug"])]
-    return (ready + C.VIDEOS)[:n]
+    return all_videos()[:n]
 
 
 def video_slot(v):
@@ -728,13 +739,12 @@ def build_testimonials():
     trail = [("Home", "/"), ("Testimonials", "/testimonials/")]
     chips = '<button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>' + "".join(
         f'<button class="chip" type="button" data-filter="{k}" aria-pressed="false">{e(v)}</button>' for k, v in C.REVIEW_CATS.items())
-    body = hero_inner("Testimonials", "Fifteen of our Google reviews, word for word, plus five clients on camera.", C.TESTIMONIALS_HERO, trail)
+    body = hero_inner("Testimonials", f"Fifteen of our Google reviews, word for word, plus {NUM_WORDS.get(len(all_videos()), len(all_videos()))} clients on camera.", C.TESTIMONIALS_HERO, trail)
     body += section(f'''<div class="g-score fade"><b>5.0</b>{STARS}<a href="{GOOGLE}" rel="noopener" target="_blank">See every review on Google</a></div>
 <div class="filters" data-filters="rgrid" role="group" aria-label="Filter reviews">{chips}</div>
 {reviews_grid(list(C.REVIEWS), "rgrid", anchor=True)}''', label=None)
     body += section(head("On camera", "Client interviews", "vid-h", "Press play. Nothing plays until you do.")
-                    + '<div class="vids vids--5">' + "".join(video_card(v) for v in
-                                                           [x for x in C.HOME_VIDEOS if video_ready(x["slug"])] + C.VIDEOS) + "</div>",
+                    + '<div class="vids vids--5">' + "".join(video_card(v) for v in all_videos()) + "</div>",
                     cls="band band--cream", label="vid-h")
     body += section(head("On Google", "See every review on our Google profile", "gm-h",
                          "Our rating and the full, current list of reviews live on Google. Load the map to see them here.")
