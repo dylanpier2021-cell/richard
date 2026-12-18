@@ -308,7 +308,7 @@ SERVICES = [
 <p>Not every kitchen needs to be gutted. If your cabinet boxes are solid, new doors and hardware may be enough. If your floor runs through the whole first level, we can replace it in one go so you don't end up with a seam at the doorway. One client had us install a new backsplash, swap an old utility sink and faucet, and run new flooring through the kitchen and hallway. We reused and stained the original baseboards instead of selling new ones.</p>
 <h2>Living through it</h2>
 <p>You still have to eat while we work. We plan the order of work so the kitchen is out of commission for as short a time as possible, keep the dust behind plastic, and clean up at the end of every day. Richard sends photo updates, so you know where things stand even when you're at work.</p>
-<p>Want to see the finish we aim for? Look at the <a href="/projectposts/bradford/">Bradford</a> kitchen and the <a href="/projectposts/3642/">Rutharuff</a> kitchen.</p>""",
+<p>Want to see the finish we aim for? Look at the <a href="/projectposts/bradford/">Bradford</a> kitchen and the <a href="/projectposts/3642/">Ruthrauff</a> kitchen.</p>""",
   "scope": ["Cabinets, new or refreshed", "Countertops", "Backsplash tile", "Flooring", "Drywall, trim and paint", "Lighting", "Sink and faucet swaps", "Layout changes and doorways"],
   "process_h": "How a kitchen job runs",
   "process": [("Walkthrough and quote", "Richard measures, listens to what bugs you about the room, and quotes it on the visit."),
@@ -444,7 +444,7 @@ SERVICES = [
 <p>Good drywall work disappears. Whether it's a patch after a plumber has been in the wall, a whole room after water damage, or a ceiling full of cracks, the goal is the same: when we're done, you shouldn't be able to find it. One client had us redo a ceiling, and you can't tell where the old surface ended.</p>
 <h2>Carpentry and trim</h2>
 <p>A lot of our smaller jobs are carpentry. We moved a doorway in one family's house so guests could reach the bathroom from the hallway without walking through their son's bedroom. We reused the original door and trim and matched both paint colors. For another client we freed windows that had been painted shut, cleaned them, and put them back so they open and close properly.</p>
-<p>We also install and replace baseboards, casing, wainscoting and doors. On the <a href="/projectposts/3642/">Rutharuff</a> house, wainscoting and two-tone paint gave plain rooms some character.</p>
+<p>We also install and replace baseboards, casing, wainscoting and doors. On the <a href="/projectposts/3642/">Ruthrauff</a> house, wainscoting and two-tone paint gave plain rooms some character.</p>
 <h2>Painting</h2>
 <p>We paint walls, ceilings and trim, and use water-resistant paint in bathrooms and other humid rooms. Before a can opens, furniture is moved or covered, floors are tarped and edges are taped. At the end of each day the room is picked up and things go back where they were.</p>
 <h2>Older walls need a lighter touch</h2>
@@ -640,7 +640,7 @@ LOCATIONS = [
 <p>A lot of houses in and around Danville are older, and older houses need detail work. Cracked plaster and drywall. Trim that's been painted over too many times. Doors that stick. Windows that haven't opened in years. These are the jobs a big remodeling company doesn't want, and they're the ones that make a house feel cared for again. We're happy to take them on, one room or one window at a time.</p>
 <p>We patch and refinish walls and ceilings so you can't see where the repair was. We replace or restore trim and baseboards. We've moved doorways, reusing the original door and trim and matching the paint on both sides so the change looks like it was always there.</p>
 <h2>Bigger projects, same care</h2>
-<p>When a house needs more, we do that too: new kitchens, bathroom remodels, floors through the whole main level, basements finished or rebuilt after water. On the <a href="/projectposts/3642/">Rutharuff</a> house we did a new kitchen, plank flooring, wainscoting and paint, room by room.</p>
+<p>When a house needs more, we do that too: new kitchens, bathroom remodels, floors through the whole main level, basements finished or rebuilt after water. On the <a href="/projectposts/3642/">Ruthrauff</a> house we did a new kitchen, plank flooring, wainscoting and paint, room by room.</p>
 <h2>Protecting your house while we work</h2>
 <p>Before we start, floors get covered and furniture is moved or tarped. At the end of every day the site gets picked up. When we're done, things go back where they were. Clients notice that more than anything, and it's how we'd want our own houses treated.</p>""",
   ["eric", "katie", "sarah"], ["3642", "mulberry", "bradford"],

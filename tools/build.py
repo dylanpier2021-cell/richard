@@ -389,9 +389,9 @@ def all_videos():
     return out
 
 
-def home_videos(n=4):
-    """The requested clients first, as soon as their files exist; filled out with the interviews we have."""
-    return all_videos()[:n]
+def home_videos():
+    """The four clients picked for the home page, in order; a slot without its video yet says "coming soon"."""
+    return C.HOME_VIDEOS
 
 
 def video_slot(v):
@@ -493,12 +493,12 @@ PROJ = {p["slug"]: p for p in C.project_records(IMAGES, LIVE)}
 def split_services():
     """Two big cards: Residential and Commercial, each listing its services as pill links."""
     groups = [
-        ("Residential", "Homes", C.HOME_IMG["svc_residential"],
+        ("Homes", "Residential", C.HOME_IMG["svc_residential"],
          "Kitchens, bathrooms, basements, floors, drywall and paint. Single rooms or the whole house.",
          ["kitchen-remodeling-champaign-il", "bathroom-remodeling-champaign-il", "basement-remodeling-champaign-il",
           "water-damage-restoration-champaign-il", "flooring-installation-champaign-il", "drywall-and-painting-champaign-il"],
          "/projects/projects-residential/", "See residential work"),
-        ("Commercial", "Restaurants & shops", C.HOME_IMG["svc_commercial"],
+        ("Restaurants & shops", "Commercial", C.HOME_IMG["svc_commercial"],
          "Restaurant, bar, café and retail build-outs, from a bare shell to opening day.",
          ["commercial-build-outs-champaign-il", "interior-design-champaign-il"],
          "/projects/projects-commercial/", "See commercial work"),
@@ -651,7 +651,7 @@ def build_home():
                       + f'<div class="more-row fade"><span class="badge">+{more} more reviews</span>'
                         f'<a class="btn btn--dark" href="/testimonials/">Read all {n_rev} reviews</a></div>'
                       + '<h3 style="margin-top:56px" class="fade">Hear it from them</h3>'
-                      + '<div class="vids vids--4">' + "".join(video_card(v) for v in home_videos()) + "</div>"
+                      + '<div class="vids vids--4">' + "".join(video_slot(v) for v in home_videos()) + "</div>"
                       + f'<p style="margin-top:24px" class="fade"><a class="btn btn--outline-dark" href="/testimonials/#vid-h">See more client videos</a></p>',
                       cls="band band--cream", label="rev-h")
     projects = section(head("Recent work", "Projects", "proj-h", "Our top restaurant build-outs and home remodels.")

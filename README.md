@@ -30,7 +30,7 @@ them. Edit `content.py` (copy) or `build.py` (markup), then rebuild.
 | Group | URLs |
 |---|---|
 | Core (live slugs) | `/`, `/about/`, `/contact/`, `/projects/`, `/projects/projects-commercial/`, `/projects/projects-residential/`, `/testimonials/` |
-| Projects (live slugs) | 24 × `/projectposts/{slug}/` — numeric `3642` (Rutharuff) and `3647` (Macadamia) kept |
+| Projects (live slugs) | 24 × `/projectposts/{slug}/` — numeric `3642` (Ruthrauff) and `3647` (Macadamia) kept |
 | Services (new) | 8 × `/{service}-champaign-il/` — kitchen, bathroom, basement, water damage, flooring, drywall & painting, commercial build-outs, interior design |
 | Locations (new) | 7 × `/home-remodeling-{city}-il/` — Champaign, Urbana, Bloomington, Decatur, Mattoon, Danville, Kankakee |
 
