@@ -377,7 +377,7 @@ def video_ready(slug):
             and (ROOT / "images" / f"video-{slug}-360.webp").exists())
 
 
-NUM_WORDS = {5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
+NUM_WORDS = dict(enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()))
 
 
 def all_videos():

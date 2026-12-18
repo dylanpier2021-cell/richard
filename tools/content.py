@@ -61,13 +61,23 @@ PROCESS = [
 ]
 
 VIDEOS = [
+    {"slug": "katie", "name": "Katie", "place": "Lexington"},
     {"slug": "diana", "name": "Diana", "place": ""},
+    {"slug": "stokes", "name": "Stokes", "place": ""},
+    {"slug": "gregory", "name": "Gregory", "place": ""},
+    {"slug": "stremming", "name": "Stremming", "place": ""},
+    {"slug": "schnittker", "name": "Schinttker", "place": ""},
+    {"slug": "nicole", "name": "Nicole", "place": ""},
+    {"slug": "jeffrey", "name": "Jeffrey Igana", "place": ""},
+    {"slug": "jacie", "name": "Jacie Miller", "place": ""},
+    {"slug": "sankar", "name": "Sankar", "place": ""},
     {"slug": "jay", "name": "Jay", "place": "Congerville"},
     {"slug": "david", "name": "David", "place": "Gridley"},
     {"slug": "laura", "name": "Laura", "place": ""},
     {"slug": "shankar", "name": "Shankar", "place": ""},
     # Sarah is filmed behind a bubble-wrapped table; kept off the home page.
     {"slug": "sarah", "name": "Sarah", "place": ""},
+    {"slug": "sarah2", "name": "Sarah", "place": ""},
 ]
 # Home page shows these four, in this order. A slot plays once /videos/{slug}.mp4 and its
 # poster (/images/video-{slug}-360.webp, -720.webp) exist; until then the slot is filled from VIDEOS.
